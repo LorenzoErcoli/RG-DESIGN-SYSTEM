@@ -195,8 +195,8 @@ più bassa delle due. Se fossero alte uguali, la prima coprirebbe la seconda.
   campitura: dalla 1.32.0 il testo nero resterebbe comunque leggibile (prima spariva, bianco su
   bianco), ma il foglio perderebbe il segno dell'ambito — che è peggio, perché nessuno se ne accorge.
 - **Accessibilità**: la fascia è un `<p>`, primo figlio del blocco, quindi è la prima cosa letta.
-  Il timbro dentro `rg-step__headline` entra nel nome accessibile del toggle («3 TUTTO IL PRODOTTO
-  Controllo qualità…»): non aggiungere `aria-label` che lo nasconda. Niente `aria-hidden` sul timbro:
+  Il timbro dentro `rg-step__headline` (dopo il titolo, nella riga dei segni: 1.57.2) entra nel nome
+  accessibile del toggle («3 Controllo qualità TUTTO IL PRODOTTO…»): non aggiungere `aria-label` che lo nasconda. Niente `aria-hidden` sul timbro:
   è informazione, non decorazione.
 
 ## Struttura
@@ -240,8 +240,8 @@ timbro e dai filetti forti sopra e sotto. Markup e regole in
     <button class="rg-step__toggle" type="button" id="fase-3-toggle" aria-controls="fase-3" aria-expanded="false">
       <span class="rg-step__num">3</span>
       <span class="rg-step__headline">
-        <span class="rg-scope-mark">Tutto il prodotto</span>
         <span class="rg-step__title">Controllo qualità</span>
+        <span class="rg-cluster"><span class="rg-scope-mark">Tutto il prodotto</span></span>
       </span>
     </button>
   </div>

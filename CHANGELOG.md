@@ -7,6 +7,29 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.57.2 — proposta (ramo `steps-nome-prima`, non rilasciata)
+
+**Patch.** Nessuna classe o token aggiunto, rimosso o rinominato. Cambiano l'ordine raccomandato dei
+figli di `rg-step__headline`, il peso del titolo e la riga sotto i 680 px. Il markup della 1.57.1
+regge (i segni sopra il titolo restano alla loro larghezza), ma è fuori contratto. Se Lorenzo vuole
+contare il nuovo ordine come parte del contratto, il numero diventa 1.58.0; il contenuto non cambia.
+
+### Il nome della fase prima di tutto (`rg-step`)
+
+«Quando ci sono tante fasi e magari colori sopra associati si perde un po' il nome della fase,
+servirebbe renderlo un po' più evidente» (Lorenzo, 2026-11-26). Dentro `rg-step__headline` l'ordine
+diventa `rg-step__title` → **una** riga `rg-cluster` con `rg-step__role`, `rg-scope-mark`,
+`rg-twin-mark` → `rg-step__meta`: il nome sta sulla riga del numero, e pesa **bold** (prima medium).
+I timbri non cambiano misura né colore; dentro la riga dei segni lo spazio è più stretto (4/8 px)
+di un `rg-cluster` normale. Il nome accessibile del toggle comincia dal nome.
+
+**Al telefono** (sotto 680 px) `rg-step__aside` scende sotto il nome, a tutta riga e allineato a
+lui; numero, nome e segno `+`/`−` restano sulla prima riga, col segno ancorato in alto come il
+numero. Prima i badge («2 operazioni», «PDF letto») stringevano il nome a ~100 px: «RICAMO» si
+spezzava e a 375 px la pagina era larga 410. Misurato in Chrome su una riga uguale a quella della
+piattaforma: a 375 px larghezza 375 (prima 420) e nome largo 230 px (prima 103); a 1440 px
+posizione di badge, segno e azioni invariata. [steps](components/steps.md#il-nome-prima-di-tutto-proposta-1572)
+
 ## 1.57.1 — 2026-11-18
 
 **Patch.** Nessuna classe o token aggiunto, rimosso o rinominato; senza la variabile nuova la pagina è

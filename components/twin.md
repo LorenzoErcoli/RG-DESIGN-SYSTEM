@@ -158,8 +158,8 @@ colonna a sinistra dei numeri.
 - **Dove la fascia non ci sta** — un pannello in colonna stretta, un riepilogo — il timbro può stare
   in `rg-phase-panel__name`, sopra la riga «Fase N di M». O l'una o l'altro, mai tutti e due.
 - **Accessibilità**: la fascia è un `<p>`, fra i primi figli del blocco, quindi è fra le prime cose
-  lette. Il timbro dentro `rg-step__headline` entra nel nome accessibile del toggle («2 PARAMETRI
-  UGUALI · DIETRO Taglio laser»): non aggiungere `aria-label` che lo nasconda, e niente
+  lette. Il timbro dentro `rg-step__headline` (dopo il titolo, nella riga dei segni: 1.57.2) entra nel
+  nome accessibile del toggle («2 Taglio laser PARAMETRI UGUALI · DIETRO»): non aggiungere `aria-label` che lo nasconda, e niente
   `aria-hidden` sul timbro — è informazione, non decorazione. Il segno di uguale è un
   pseudo-elemento vuoto: non ha bisogno di essere nascosto.
 
@@ -211,9 +211,11 @@ foglio: una colonna in una tabella di prodotto, dove il timbro in linea è già 
 
 ### 2. Nella riga dell'elenco delle fasi
 
-Il timbro sta in `rg-step__headline`, subito **prima** del titolo e **dopo** l'eventuale
-`rg-step__role`: il ruolo dice dove sei nella sequenza di questa parte, il timbro dice cosa accade
-fuori dalla parte, e il contesto locale si legge per primo.
+Il timbro sta in `rg-step__headline`, **dopo** il titolo, nella riga dei segni (`rg-cluster`) e
+**dopo** l'eventuale `rg-step__role` e l'eventuale `rg-scope-mark`: il ruolo dice dove sei nella
+sequenza di questa parte, il timbro dice cosa accade fuori dalla parte, e il contesto locale si legge
+per primo. Fino alla 1.57.1 stava sopra il titolo: il nome si perdeva sotto i timbri
+([steps](steps.md#il-nome-prima-di-tutto-proposta-1572)).
 
 ```html
 <li class="rg-step">
@@ -221,8 +223,8 @@ fuori dalla parte, e il contesto locale si legge per primo.
     <button class="rg-step__toggle" type="button" id="fase-2-toggle" aria-controls="fase-2" aria-expanded="false">
       <span class="rg-step__num">2</span>
       <span class="rg-step__headline">
-        <span class="rg-twin-mark">Parametri uguali · dietro, fondo</span>
         <span class="rg-step__title">Taglio laser</span>
+        <span class="rg-cluster"><span class="rg-twin-mark">Parametri uguali · dietro, fondo</span></span>
       </span>
     </button>
   </div>

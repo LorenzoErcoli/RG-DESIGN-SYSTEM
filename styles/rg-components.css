@@ -733,8 +733,16 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
 .rg-step__num { position: relative; /* copre il filo della sequenza */ flex: none; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; width: var(--rg-space-8); height: var(--rg-space-8); background: var(--rg-color-white); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-black); border-radius: var(--rg-radius-sm); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-md); font-variant-numeric: tabular-nums; }
 /* Fase aperta: numero invertito. Rinforzo di aria-expanded e del segno, mai unico segnale. */
 .rg-step__toggle[aria-expanded="true"] .rg-step__num { color: var(--rg-color-white); background: var(--rg-color-black); }
+/* IL NOME PRIMA DI TUTTO (proposta 1.57.2). Ordine dei figli di __headline: __title, poi UNA riga
+   rg-cluster coi segni della riga (rg-step__role, rg-scope-mark, rg-twin-mark, in quest'ordine), poi
+   __meta. Prima i segni stavano SOPRA il titolo: con tante fasi e un timbro colorato su ogni riga
+   l'occhio leggeva i timbri e perdeva i nomi («si perde un po' il nome della fase», Lorenzo,
+   2026-11-26). Il nome sta sulla riga del numero e pesa bold: piu' dei timbri, che restano come sono
+   (misura, colore e contorno non cambiano). Il nome accessibile del toggle comincia dal nome. */
 .rg-step__headline { flex: 1 1 auto; min-width: 0; display: grid; gap: var(--rg-space-1); }
-.rg-step__title { font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
+/* La riga dei segni: rg-cluster (rg-layout.css), stretta come la meta perche' si legga un gruppo solo. */
+.rg-step__headline > .rg-cluster { gap: var(--rg-space-1) var(--rg-space-2); }
+.rg-step__title { font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
 .rg-step__meta { display: flex; flex-wrap: wrap; gap: 0 var(--rg-space-2); color: var(--rg-color-text-secondary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-xs); font-variant-numeric: tabular-nums; }
 .rg-step__meta > * + *::before { content: "·"; padding-right: var(--rg-space-2); color: var(--rg-color-neutral-400); }
 .rg-step__aside { flex: none; display: inline-flex; align-items: center; gap: var(--rg-space-2); }
@@ -747,8 +755,21 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
 .rg-step--danger .rg-step__num { color: var(--rg-color-danger); border-width: var(--rg-border-strong); border-color: var(--rg-color-danger); }
 .rg-step--danger .rg-step__toggle[aria-expanded="true"] .rg-step__num { color: var(--rg-color-white); background: var(--rg-color-danger); }
 /* Sotto la soglia mobile le azioni scendono su una riga propria, allineate al titolo, invece
-   di comprimere il titolo della fase. */
-@media (max-width: 680px) { .rg-step__head { flex-wrap: wrap; } .rg-step__toggle { flex-basis: 100%; } .rg-step__actions { margin-left: calc(var(--rg-space-2) + var(--rg-space-8) + var(--rg-space-4)); } }
+   di comprimere il titolo della fase. Dalla 1.57.2 anche __aside: i badge («2 operazioni», «PDF
+   letto») restavano accanto al nome dentro il toggle e lo schiacciavano a ~100 px — «RICAM / O» a
+   375, e la pagina larga 410. Il toggle va a capo: sulla prima riga numero, nome e segno +/− (il
+   ::after ha order 0, __aside order 1, quindi il segno resta sulla prima riga); sotto, i badge a
+   tutta riga e allineati al nome (casella 32 + gap 16). __headline parte da 0 e prende il resto.
+   Il segno si ancora in alto come il numero, alto quanto la casella: centrato sul blocco
+   nome+segni+meta cadrebbe a meta' della meta, lontano dal nome. */
+@media (max-width: 680px) {
+  .rg-step__head { flex-wrap: wrap; }
+  .rg-step__toggle { flex-basis: 100%; flex-wrap: wrap; row-gap: var(--rg-space-2); }
+  .rg-step__headline { flex-basis: 0; }
+  .rg-step__aside { order: 1; flex: 0 0 100%; flex-wrap: wrap; padding-inline-start: calc(var(--rg-space-8) + var(--rg-space-4)); }
+  .rg-step__toggle::after { align-self: flex-start; line-height: var(--rg-space-8); }
+  .rg-step__actions { margin-left: calc(var(--rg-space-2) + var(--rg-space-8) + var(--rg-space-4)); }
+}
 
 /* Gruppo di fasi collegate (v1.16.0) — una fase PRINCIPALE con 1-3 fasi COLLEGATE contigue, prima
    e/o dopo. Il gruppo si dice SENZA annidare rg-step: la lista resta piatta, ogni riga resta una
@@ -779,7 +800,7 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
    del centro del numero (padding fase 4 + padding toggle 12 + meta casella 16). Il numero, che e
    position: relative e viene dopo nel DOM, gli si posa sopra. */
 .rg-steps--grouped > .rg-step--principal > .rg-step__head::before { content: ""; position: absolute; left: var(--rg-space-2); top: calc(var(--rg-space-1) + var(--rg-space-3) + var(--rg-space-4) - var(--rg-border-strong) / 2); width: var(--rg-space-6); height: var(--rg-border-strong); background: var(--rg-color-black); pointer-events: none; }
-/* Ruolo nel gruppo: etichetta identitaria, sopra il titolo. Stesso segno su schermo (rg-step__role,
+/* Ruolo nel gruppo: etichetta identitaria, sotto il titolo e primo della riga dei segni (1.57.2). Stesso segno su schermo (rg-step__role,
    rg-phase-switch__role) e su carta (rg-worksheet-block__role): le stesse parole nei tre posti in
    cui la fase si incontra. Colore label, non secondario: e contenuto, non contorno. */
 .rg-step__role, .rg-phase-switch__role, .rg-worksheet-block__role { color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xs); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
@@ -2755,7 +2776,10 @@ a.rg-icon-button { text-decoration: none; }
    differenza va dichiarata; altrove marcare ogni riga vorrebbe dire non marcarne nessuna. */
 .rg-scope-mark { display: inline-flex; align-items: center; gap: var(--rg-space-1); padding: calc(var(--rg-space-1) / 2) var(--rg-space-2); color: var(--rg-color-scope-text); background: var(--rg-color-scope); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-black); border-radius: var(--rg-radius-sm); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xs); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
 .rg-scope-mark--part { color: var(--rg-color-text-primary); background: var(--rg-color-surface-raised); border-color: var(--rg-color-border-medium); }
-/* Dentro la griglia dell'intestazione di riga il timbro sta alla sua larghezza, non a quella della colonna. */
+/* NELLA RIGA DELL'ELENCO (rg-step) il timbro sta DOPO il titolo, nella riga rg-cluster dei segni,
+   dopo l'eventuale rg-step__role (1.57.2: prima stava sopra il titolo). La regola sotto resta per il
+   markup vecchio, col timbro figlio diretto di __headline, e per rg-phase-panel__name: dentro la
+   griglia il timbro sta alla sua larghezza, non a quella della colonna. */
 .rg-step__headline > .rg-scope-mark, .rg-phase-panel__name > .rg-scope-mark { justify-self: start; }
 
 /* ── LA FASE DI PRODOTTO DENTRO L'ELENCO DELLA PARTE (1.31.0) ──────────────────────────────────────
@@ -2765,8 +2789,9 @@ a.rg-icon-button { text-decoration: none; }
    AL SUO POSTO NELLA SEQUENZA, il filo della sequenza la attraversa come tutte, e il segno deve
    reggere DA SOLO — non c'e' nessuna intestazione che lo spieghi.
    rg-step--product porta due cose, nessuna delle due di solo colore:
-   1) il TIMBRO d'ambito sopra il titolo, nello stesso posto del ruolo di gruppo (rg-step__role): e'
-      la cosa che si vede per prima, ed e' anche l'unica che entra nel nome accessibile del toggle;
+   1) il TIMBRO d'ambito nella riga dei segni sotto il titolo, accanto al ruolo di gruppo
+      (rg-step__role; dalla 1.57.2 il nome viene prima, prima stava sopra): e' l'unica delle due
+      che entra nel nome accessibile del toggle;
    2) i FILETTI FORTI sopra e sotto la riga, al posto del filetto neutro che divide le fasi fra loro:
       la riga si stacca dalle vicine restando in fila, come una riga di totale in una tabella. Se e'
       la prima della lista non ne aggiunge uno: il blocco ha gia' il suo filetto in testa.
@@ -2875,9 +2900,11 @@ a.rg-icon-button { text-decoration: none; }
 /* Una fascia in testa passa il bordo alto a se' stessa: cio' che la segue e' squadrato. */
 .rg-phase-panel > .rg-scope-band ~ .rg-phase-panel__band, .rg-phase-panel > .rg-twin-band ~ .rg-phase-panel__band { border-start-start-radius: 0; border-start-end-radius: 0; }
 
-/* IL TIMBRO IN LINEA — nella riga dell'elenco (rg-step__headline), subito prima del titolo e dopo
-   l'eventuale rg-step__role: il ruolo dice dove sei nella sequenza DI QUESTA parte, il timbro dice
-   cosa accade FUORI dalla parte, e il contesto locale si legge per primo. */
+/* IL TIMBRO IN LINEA — nella riga dell'elenco (rg-step__headline): DOPO il titolo, nella riga
+   rg-cluster dei segni, dopo l'eventuale rg-step__role e dopo il timbro d'ambito (1.57.2: prima
+   stava sopra il titolo). Il ruolo dice dove sei nella sequenza DI QUESTA parte, il timbro dice
+   cosa accade FUORI dalla parte, e il contesto locale si legge per primo. La regola sotto resta per
+   il markup vecchio (timbro figlio diretto di __headline) e per rg-phase-panel__name. */
 .rg-twin-mark { display: inline-flex; align-items: center; gap: var(--rg-space-1); padding: calc(var(--rg-space-1) / 2) var(--rg-space-2); color: var(--rg-color-twin-text); background: var(--rg-color-twin); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-black); border-radius: var(--rg-radius-sm); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xs); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
 .rg-twin-mark::before { width: var(--rg-space-2); }
 .rg-step__headline > .rg-twin-mark, .rg-phase-panel__name > .rg-twin-mark { justify-self: start; }

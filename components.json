@@ -2699,7 +2699,8 @@
           "rg-dept-label__kind",
           "rg-scope-mark",
           "rg-scope-band",
-          "rg-twin-mark"
+          "rg-twin-mark",
+          "rg-cluster"
         ]
       },
       "variants": [
@@ -2720,6 +2721,7 @@
         "--rg-font-identity",
         "--rg-font-mono",
         "--rg-font-size-lg",
+        "--rg-weight-bold",
         "--rg-color-black",
         "--rg-color-neutral-600",
         "--rg-color-surface",
@@ -2734,7 +2736,7 @@
       "rulesRef": "design-rules.md#10-dati-di-ricamo-e-materiali",
       "specimenAnchor": "steps",
       "snippet": "<ol class=\"rg-steps\">\n  <li class=\"rg-step\">\n    <div class=\"rg-step__head\">\n      <button class=\"rg-step__toggle\" type=\"button\" id=\"fase-1-toggle\" aria-controls=\"fase-1\" aria-expanded=\"true\">\n        <span class=\"rg-step__num\">1</span>\n        <span class=\"rg-step__headline\"><span class=\"rg-step__title\">Ricamo piatto</span><span class=\"rg-step__meta\"><span>Ricamo</span><span>densita 4.2 pt/mm</span><span>altezza 2.0 mm</span></span></span>\n        <span class=\"rg-step__aside\"><span class=\"rg-badge rg-badge--count\">4 operazioni</span></span>\n      </button>\n      <div class=\"rg-step__actions\">\n        <button class=\"rg-button rg-button--ghost\" type=\"button\" aria-label=\"Modifica fase 1: Ricamo piatto\">Modifica</button>\n        <button class=\"rg-button rg-button--ghost rg-button--danger\" type=\"button\" aria-label=\"Elimina fase 1: Ricamo piatto\">Elimina</button>\n      </div>\n    </div>\n    <div class=\"rg-step__body\" id=\"fase-1\" role=\"region\" aria-labelledby=\"fase-1-toggle\"><!-- operazioni --></div>\n  </li>\n</ol>",
-      "notes": "Blocco RIGATO: filetto forte nero sopra e sotto la sequenza, filetto neutro fra le fasi (idioma di rg-table), gap zero, nessun bordo perimetrale e nessuno sfondo — un pannello lo trasformerebbe in card. Il separatore sta in testa alla fase seguente perche e la stessa linea che chiude il corpo di una fase aperta. Contenitore di una SEQUENZA, non riga-record: usare rg-list-row/--link quando l'ordine non conta e la voce non contiene altro, rg-disclosure--boxed per una sezione di pagina senza azioni. NON usa <details>/<summary> di proposito: le azioni della fase starebbero dentro il summary (controlli annidati) o dentro il contenuto rivelabile (invisibili a fase chiusa); qui il toggle e un <button> e le azioni sono suoi fratelli. Stato = aria-expanded sul toggle + [hidden] sul corpo, nessuna classe locale. Il segno +/- e il filo verticale che unisce i numeri sono generati dal DS: non aggiungere chevron ne connettori. Numero e segno non sono due indicatori dello stesso fatto (posizione vs apertura) e stanno ai capi opposti del toggle. Non si annida. GRUPPO DI FASI COLLEGATE (1.16.0): una principale con 1-3 collegate contigue si dice SENZA annidare, con modificatori sulla lista piatta. rg-steps--grouped sulla <ol> riserva la colonna della graffa su tutte le righe (numeri in colonna, filo intatto). rg-step--group sulle fasi del gruppo, piu --group-start/--group-end sulla prima e sull'ultima, sempre esplicite perche due gruppi possono essere adiacenti. rg-step--principal sulla principale. rg-step__role sopra il titolo: 'Principale', 'Collegata · prima della N', 'Collegata · dopo la N'. Graffa (filo nero spesso coi capi) e dente (dalla graffa al numero della principale) sono generati dal DS. Niente numerazione 2a/2b (il numero e un dato, il foglio dice 'fase 3 di 4'). Niente li di gruppo con ol interno. Niente badge 'principale' in __aside insieme al ruolo. La collegata porta alla pagina della principale: azione 'Apri nella N'. Il numero della principale non cambia bordo (il bordo forte e il segno di --danger). PROPOSTA 1.21.1: il reparto nella meta e rg-dept-label ('REPARTO PRESSATURA E SOFFIATURA', maiuscolo dal CSS).",
+      "notes": "Blocco RIGATO: filetto forte nero sopra e sotto la sequenza, filetto neutro fra le fasi (idioma di rg-table), gap zero, nessun bordo perimetrale e nessuno sfondo — un pannello lo trasformerebbe in card. Il separatore sta in testa alla fase seguente perche e la stessa linea che chiude il corpo di una fase aperta. Contenitore di una SEQUENZA, non riga-record: usare rg-list-row/--link quando l'ordine non conta e la voce non contiene altro, rg-disclosure--boxed per una sezione di pagina senza azioni. NON usa <details>/<summary> di proposito: le azioni della fase starebbero dentro il summary (controlli annidati) o dentro il contenuto rivelabile (invisibili a fase chiusa); qui il toggle e un <button> e le azioni sono suoi fratelli. Stato = aria-expanded sul toggle + [hidden] sul corpo, nessuna classe locale. Il segno +/- e il filo verticale che unisce i numeri sono generati dal DS: non aggiungere chevron ne connettori. Numero e segno non sono due indicatori dello stesso fatto (posizione vs apertura) e stanno ai capi opposti del toggle. Non si annida. GRUPPO DI FASI COLLEGATE (1.16.0): una principale con 1-3 collegate contigue si dice SENZA annidare, con modificatori sulla lista piatta. rg-steps--grouped sulla <ol> riserva la colonna della graffa su tutte le righe (numeri in colonna, filo intatto). rg-step--group sulle fasi del gruppo, piu --group-start/--group-end sulla prima e sull'ultima, sempre esplicite perche due gruppi possono essere adiacenti. rg-step--principal sulla principale. rg-step__role sotto il titolo (dalla 1.57.2, prima stava sopra): 'Principale', 'Collegata · prima della N', 'Collegata · dopo la N'. Graffa (filo nero spesso coi capi) e dente (dalla graffa al numero della principale) sono generati dal DS. Niente numerazione 2a/2b (il numero e un dato, il foglio dice 'fase 3 di 4'). Niente li di gruppo con ol interno. Niente badge 'principale' in __aside insieme al ruolo. La collegata porta alla pagina della principale: azione 'Apri nella N'. Il numero della principale non cambia bordo (il bordo forte e il segno di --danger). PROPOSTA 1.21.1: il reparto nella meta e rg-dept-label ('REPARTO PRESSATURA E SOFFIATURA', maiuscolo dal CSS). PROPOSTA 1.57.2, IL NOME PRIMA DI TUTTO (Lorenzo 2026-11-26: «con tante fasi e colori sopra si perde il nome della fase»): ordine dei figli di rg-step__headline = rg-step__title, poi UNA riga rg-cluster (rg-layout.css) coi segni in quest'ordine rg-step__role, rg-scope-mark, rg-twin-mark (solo se ce n'e' almeno uno), poi rg-step__meta. Dentro __headline la riga e' piu' stretta (gap 4/8). Titolo in --rg-weight-bold (prima medium); i timbri non cambiano. Il nome accessibile del toggle comincia dal nome. Il markup vecchio (segni figli diretti sopra il titolo) regge ma e' fuori contratto. Sotto 680 px il toggle va a capo: numero, nome e segno +/- sulla prima riga (il segno ancorato in alto, alto quanto la casella), __aside a tutta riga sotto, allineato al nome; prima i badge stringevano il nome a ~100 px e a 375 la pagina era larga 410. Sopra 680 px cambia solo il peso del nome e l'ordine dei segni.",
       "keywords": [
         "fase",
         "fasi",
@@ -2776,7 +2778,17 @@
         "prima",
         "dopo",
         "forno finale",
-        "pressatura iniziale"
+        "pressatura iniziale",
+        "nome della fase",
+        "nome prima",
+        "nome in evidenza",
+        "titolo in grassetto",
+        "timbri sotto il titolo",
+        "riga dei segni",
+        "badge sotto il nome",
+        "telefono",
+        "mobile",
+        "phase name first"
       ]
     },
     {
@@ -6059,7 +6071,7 @@
         "colore d'ambito",
         "timbro ambra"
       ],
-      "snippet": "<li class=\"rg-step rg-step--product\">\n  <div class=\"rg-step__head\">\n    <button class=\"rg-step__toggle\" type=\"button\" id=\"fase-3-toggle\" aria-controls=\"fase-3\" aria-expanded=\"false\">\n      <span class=\"rg-step__num\">3</span>\n      <span class=\"rg-step__headline\">\n        <span class=\"rg-scope-mark\">Tutto il prodotto</span>\n        <span class=\"rg-step__title\">Controllo qualità</span>\n      </span>\n    </button>\n  </div>\n  <div class=\"rg-step__body\" id=\"fase-3\" role=\"region\" aria-labelledby=\"fase-3-toggle\" hidden></div>\n</li>"
+      "snippet": "<li class=\"rg-step rg-step--product\">\n  <div class=\"rg-step__head\">\n    <button class=\"rg-step__toggle\" type=\"button\" id=\"fase-3-toggle\" aria-controls=\"fase-3\" aria-expanded=\"false\">\n      <span class=\"rg-step__num\">3</span>\n      <span class=\"rg-step__headline\">\n        <span class=\"rg-step__title\">Controllo qualità</span>\n        <span class=\"rg-cluster\"><span class=\"rg-scope-mark\">Tutto il prodotto</span></span>\n      </span>\n    </button>\n  </div>\n  <div class=\"rg-step__body\" id=\"fase-3\" role=\"region\" aria-labelledby=\"fase-3-toggle\" hidden></div>\n</li>"
     },
     {
       "id": "twin-band",
@@ -6164,7 +6176,7 @@
       "status": "beta",
       "since": "1.42.0",
       "kind": "component",
-      "role": "Il segno del gemellaggio in misura da etichetta, per la riga dell'elenco delle fasi (dentro rg-step__headline, prima del titolo e dopo l'eventuale rg-step__role), per una cella o per rg-phase-panel__name dove la fascia non ci sta: campitura piena verde (--rg-color-twin) con la parola in NERO, contorno nero e un SEGNO DI UGUALE di due filetti neri davanti alla parola. Il segno di uguale e' cio' che lo distingue dal timbro d'ambito (ambra) quando i due compaiono nello stesso elenco: in fotocopia il verde sta al 75% di grigio e l'ambra al 69%, sei punti che non bastano, e a separarli e' la figura. A differenza di rg-step--product la riga NON prende filetti forti: le gemelle possono essere tre o quattro, e quattro righe listate di nero sarebbero una griglia. Non e' un badge: il badge non si riempie.",
+      "role": "Il segno del gemellaggio in misura da etichetta, per la riga dell'elenco delle fasi (dentro rg-step__headline, dopo il titolo nella riga rg-cluster dei segni, dopo l'eventuale rg-step__role e l'eventuale rg-scope-mark: 1.57.2, prima stava sopra il titolo), per una cella o per rg-phase-panel__name dove la fascia non ci sta: campitura piena verde (--rg-color-twin) con la parola in NERO, contorno nero e un SEGNO DI UGUALE di due filetti neri davanti alla parola. Il segno di uguale e' cio' che lo distingue dal timbro d'ambito (ambra) quando i due compaiono nello stesso elenco: in fotocopia il verde sta al 75% di grigio e l'ambra al 69%, sei punti che non bastano, e a separarli e' la figura. A differenza di rg-step--product la riga NON prende filetti forti: le gemelle possono essere tre o quattro, e quattro righe listate di nero sarebbero una griglia. Non e' un badge: il badge non si riempie.",
       "classes": {
         "base": "rg-twin-mark",
         "related": [
@@ -6228,7 +6240,7 @@
         "ruolo nel gruppo",
         "graffa e timbro"
       ],
-      "snippet": "<li class=\"rg-step\">\n  <div class=\"rg-step__head\">\n    <button class=\"rg-step__toggle\" type=\"button\" id=\"fase-2-toggle\" aria-controls=\"fase-2\" aria-expanded=\"false\">\n      <span class=\"rg-step__num\">2</span>\n      <span class=\"rg-step__headline\">\n        <span class=\"rg-twin-mark\">Parametri uguali · dietro, fondo</span>\n        <span class=\"rg-step__title\">Taglio laser</span>\n      </span>\n    </button>\n  </div>\n  <div class=\"rg-step__body\" id=\"fase-2\" role=\"region\" aria-labelledby=\"fase-2-toggle\" hidden></div>\n</li>"
+      "snippet": "<li class=\"rg-step\">\n  <div class=\"rg-step__head\">\n    <button class=\"rg-step__toggle\" type=\"button\" id=\"fase-2-toggle\" aria-controls=\"fase-2\" aria-expanded=\"false\">\n      <span class=\"rg-step__num\">2</span>\n      <span class=\"rg-step__headline\">\n        <span class=\"rg-step__title\">Taglio laser</span>\n        <span class=\"rg-cluster\"><span class=\"rg-twin-mark\">Parametri uguali · dietro, fondo</span></span>\n      </span>\n    </button>\n  </div>\n  <div class=\"rg-step__body\" id=\"fase-2\" role=\"region\" aria-labelledby=\"fase-2-toggle\" hidden></div>\n</li>"
     },
     {
       "id": "screen-a4",

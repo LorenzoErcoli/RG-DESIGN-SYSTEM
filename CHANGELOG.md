@@ -7,12 +7,19 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
-## 1.57.2 — proposta (ramo `steps-nome-prima`, non rilasciata)
+## 1.57.2 — 2026-11-26
 
 **Patch.** Nessuna classe o token aggiunto, rimosso o rinominato. Cambiano l'ordine raccomandato dei
 figli di `rg-step__headline`, il peso del titolo e la riga sotto i 680 px. Il markup della 1.57.1
 regge (i segni sopra il titolo restano alla loro larghezza), ma è fuori contratto. Se Lorenzo vuole
 contare il nuovo ordine come parte del contratto, il numero diventa 1.58.0; il contenuto non cambia.
+
+**Da guardare dopo il bump, al telefono.** Sotto i 680 px cambia aspetto **ogni** testata di
+`rg-section-card` che ha delle azioni (`rg-section-card__actions`), non solo quella delle fasi: i
+bottoni vanno a capo e, se accanto al titolo non c'è posto, scendono **sotto** il titolo, allineati
+a lui, anche su due righe. Sopra i 680 px non cambia niente. Nella RG Product Suite lo si vede, oltre
+che nelle Fasi, anche in **Materiali** e in **Consumi materiali**. Se una pagina contava sui bottoni
+sempre a destra del titolo (per esempio per allinearli a qualcos'altro), al telefono non è più così.
 
 ### Il nome della fase prima di tutto (`rg-step`)
 

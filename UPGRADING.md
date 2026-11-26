@@ -61,6 +61,19 @@ fra due stati e non fra otto.
 Solo le versioni che richiedono un'azione o un controllo nel consumatore. Le altre sono additive
 e non hanno note: si sale e basta.
 
+### 1.57.2 — il nome della fase prima, la testa della section card a capo al telefono
+
+Patch, con **due cambi d'aspetto** da guardare dopo il bump (nessuna classe o token toccato):
+
+- **Ogni testata di `rg-section-card` con azioni, al telefono.** Sotto i 680 px `__header` e
+  `__actions` vanno a capo: i bottoni possono scendere sotto il titolo e andare a capo fra loro.
+  Sopra i 680 px nulla cambia. Nella RG Product Suite: Fasi, Materiali, Consumi materiali e ogni
+  altra testa con bottoni; guardarle a 375 px.
+- **`rg-step`**: il nome della fase è in bold e va scritto **per primo** dentro
+  `rg-step__headline`, poi una riga `rg-cluster` con `rg-step__role`, `rg-scope-mark`,
+  `rg-twin-mark`, poi `rg-step__meta`. Il markup vecchio (segni sopra il titolo) regge ma è fuori
+  contratto: va portato all'ordine nuovo. Al telefono `rg-step__aside` scende sotto il nome.
+
 ### 1.56.0 — la pagina elenco su una superficie (proposta)
 
 Additiva, con **tre cambi d'aspetto** da guardare dopo il bump (nessuna classe rimossa o rinominata):

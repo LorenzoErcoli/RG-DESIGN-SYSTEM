@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="900" viewBox="0 0 300 900">
+  <!-- Disegno di ricamo finto per la vetrina (tavola 67): alto e stretto, il caso piu comune. -->
+  <rect width="300" height="900" fill="white"/>
+  <g fill="none" stroke="black" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 860 C150 700 120 560 150 420 C175 300 140 180 150 60"/>
+    <path d="M150 720 C90 690 60 640 70 590 C120 600 150 650 150 720Z"/>
+    <path d="M150 560 C210 530 245 480 235 430 C185 440 150 490 150 560Z"/>
+    <path d="M148 400 C90 370 62 320 72 270 C122 280 148 330 148 400Z"/>
+    <path d="M150 240 C205 215 236 170 228 125 C182 135 152 180 150 240Z"/>
+    <circle cx="150" cy="60" r="40"/>
+  </g>
+  <circle cx="150" cy="60" r="16" fill="black"/>
+</svg>

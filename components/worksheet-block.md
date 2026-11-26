@@ -731,6 +731,76 @@ Sotto i 480 px, a schermo, i tre campi della firma vanno in colonna.
 <!-- nessun rg-worksheet-foot dopo il ricamo: la firma e gia dentro -->
 ```
 
+## Il disegno in testata (proposta 1.58.0)
+
+> «Sulla fase iniziale di ricamo una immagine della cosa che facciamo.» — Lorenzo, 2026-11-26
+> (richiesta 12 dell'Assistenza)
+
+Il disegno del ricamo, piccolo, nella testata del blocco: **`rg-worksheet-block__figure`**, un
+`<img>` **figlio diretto** di `rg-worksheet-block__head`, **fra** il campo chiave «Pezzi da fare» e il
+QR della fase. Serve a riconoscere il lavoro a colpo d'occhio, non a leggerlo: per quello c'è la
+scheda. Niente didascalia: il nome lo dice l'`alt`.
+
+| | |
+| --- | --- |
+| altezza | **quanto il QR**: 60 px a schermo (il QR `--small`), **64 px in stampa** nel blocco compatto (~16,9 mm) |
+| larghezza | quella del suo rapporto, **fino a 168 px** (~44,5 mm); oltre, `object-fit: contain` lo rimpicciolisce dentro la scatola, senza tagliarlo e senza deformarlo |
+| contorno | hairline `--rg-color-border-medium`, fondo bianco (le bande del *contain*) |
+| colore in stampa | `print-color-adjust: exact` |
+| posto nella griglia | penultima colonna se c'è il QR (il QR resta l'ultima, dove chi scansiona lo cerca), ultima se non c'è; il campo chiave resta la seconda |
+| gradini di stampa | **fuori dalla scala come il QR** (contro-zoom): alto 64 px a ogni gradino, e non è aria da togliere. Vedi [print-fit](print-fit.md) |
+| sotto i 680 px a schermo | scende in una riga sua, sotto titolo, ruolo e campo chiave, a sinistra |
+
+**La testata non si alza.** L'altezza la detta il QR (64 px) e il disegno è alto come lui. Misurato in
+Chrome, A4, blocco compatto, «RICAMO» con campo chiave e QR: testata **73 px** senza disegno e **73 px**
+con un disegno alto (300 × 900), molto alto (260 × 1400), quadrato o largo (1200 × 400). Con un titolo
+su più righe la testata era già più alta del QR e resta quella che era (132 px con «Ricamo normale —
+base pannello», con e senza disegno). Ai gradini 1 e 4: 69 e 68,6 px, con e senza disegno.
+
+**A cedere è il disegno, non il titolo.** Con il disegno la colonna del titolo diventa
+`minmax(min-content, 1fr)` — non scende sotto la sua parola più lunga — e quella del disegno
+`fit-content(168px)`, con l'immagine a `max-width: 100%`. Quando la riga non basta il disegno si
+rimpicciolisce dentro la sua scatola; «RICAMO» non finisce sotto il campo chiave e il disegno non va
+mai a capo sotto il titolo. Lo spazio vero, su A4 (misurato, fonti di ripiego):
+
+| testata | spazio per il disegno |
+| --- | --- |
+| «RICAMO» + Pezzi da fare + QR | **~79 px (~21 mm)** |
+| «RICAMO NORMALE» (due righe) + Pezzi da fare + QR | ~50 px (~13 mm) |
+| «RICAMO» + QR, senza campo chiave | 168 px, il tetto |
+
+Un disegno **alto e stretto** — il caso più comune — non se ne accorge: a 64 px d'altezza è largo
+13–23 px e ci sta intero. Uno **largo** si ferma a quello che resta.
+
+**Perché non `rg-thumb--drawing`.** È la miniatura del disegno negli elenchi, e ci assomiglia: 64 px, `contain`, fondo bianco. Ma è un **quadrato**: un disegno alto ci starebbe largo 21 px dentro una scatola da 64, cioè 43 px di testata buttati proprio dove sono più cari, e uno largo si fermerebbe a 64 px quando ce ne sono da 79 a 168. Qui la scatola segue il rapporto del disegno. La miniatura resta quella degli elenchi a schermo; questo è un pezzo della testata di carta.
+
+**Limiti dichiarati.**
+
+- Il disegno alto e stretto resta **stretto**: è il suo rapporto a 16,9 mm d'altezza. Per farlo più
+  grande bisognerebbe alzare la testata, cioè la cosa che non si doveva fare.
+- Con il **ruolo** sotto il titolo («Prima di due fasi collegate») la colonna del titolo più stretta
+  manda il ruolo su due righe: misurato **+0,4 px** di testata (73,4 contro 73). Con i font veri va
+  ricontrollato sul fascicolo.
+- Ai gradini 3 e 4 il tetto in larghezza scala con la testata (~42 e ~40 mm); l'altezza no.
+- Un motore senza `:has()` torna alla fila di flex della 1.33.0: il disegno è un elemento in fila,
+  alto 60/64 px, come il QR.
+
+```html
+<header class="rg-worksheet-block__head">
+  <h3 class="rg-worksheet-block__work">Ricamo</h3>
+  <div class="rg-fill-field rg-fill-field--key"><span class="rg-fill-field__label">Pezzi da fare</span><span class="rg-fill-field__line"></span></div>
+  <img class="rg-worksheet-block__figure" src="data:image/jpeg;base64,…" alt="Disegno del ricamo">
+  <figure class="rg-qr rg-qr--small rg-qr--inline">
+    <div class="rg-qr__img"><!-- SVG del QR --></div>
+    <figcaption class="rg-qr__caption">Questa fase</figcaption>
+  </figure>
+</header>
+```
+
+L'ordine nel markup è quello di lettura (titolo, campo, disegno, QR); la griglia mette ciascuno al
+suo posto anche se il campo chiave o il QR mancano. Senza disegno non si scrive niente: nessun `<img>`
+vuoto, nessuna scatola di riserva.
+
 ## Uso e limiti
 
 **È riquadrato, ed è un'eccezione dichiarata.** Le regole (§6) dicono di non incorniciare tutto e

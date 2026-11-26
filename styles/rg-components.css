@@ -2008,6 +2008,40 @@ td.rg-fill-field--cell { display: table-cell; height: var(--rg-space-8); backgro
   .rg-worksheet-block__head:has(> .rg-worksheet-block__work):has(> .rg-fill-field--key):has(> .rg-qr) { grid-template-columns: minmax(0, 1fr) auto; }
   .rg-worksheet-block__head:has(> .rg-worksheet-block__work) > .rg-fill-field--key { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-top: var(--rg-space-2); }
 }
+/* IL DISEGNO IN TESTATA (proposta 1.58.0): rg-worksheet-block__figure, un <img> figlio diretto della
+   testata. «Sulla fase iniziale di ricamo una immagine della cosa che facciamo» (Lorenzo, 2026-11-26,
+   richiesta 12 dell'Assistenza). Il disegno del ricamo, piccolo, FRA «Pezzi da fare» e il QR della fase.
+   - ALTO QUANTO IL QR, NON DI PIU: 60 px a schermo (il QR --small), 64 in stampa nel blocco compatto
+     (rg-utilities.css, ~16,9 mm). La testata la detta il QR e l'immagine ci sta dentro: non la alza.
+   - LARGO QUANTO IL SUO RAPPORTO, fino a 168 px (~44,5 mm). Il disegno e spesso alto e stretto (a 64
+     di altezza resta largo quanto e), a volte largo: allora si ferma a 168 e object-fit: contain lo
+     rimpicciolisce dentro la scatola, senza tagliarlo e senza deformarlo.
+   - IL TITOLO NON SI STRINGE SOTTO LA SUA PAROLA PIU LUNGA. Con il disegno la prima colonna diventa
+     minmax(min-content, 1fr) e quella del disegno fit-content(168 px) con l'immagine a max-width 100%:
+     quando la riga non basta e il DISEGNO a cedere (si rimpicciolisce, contenuto), non «RICAMO» che
+     andrebbe sotto il campo chiave. Il disegno non va mai a capo sotto il titolo: ha una colonna sua.
+   - CONTORNO SOTTILE intermedio (hairline, border-medium): staccare il disegno dal bianco del foglio
+     senza competere con la casella nera di «Pezzi da fare». Fondo bianco: le bande del contain.
+   - NIENTE DIDASCALIA: il nome lo dice l'alt («Disegno del ricamo»), la carta lo dice il disegno.
+   Posto nella griglia: penultima colonna se c'e il QR (che resta l'ultimo, dove chi scansiona lo
+   cerca), ultima se non c'e; il campo chiave resta la seconda. Sotto i 680 px a schermo il disegno
+   scende in una riga sua sotto titolo, ruolo e campo chiave, a sinistra: a 375 px accanto al titolo e
+   al QR resterebbe una striscia. */
+.rg-worksheet-block__figure { display: block; flex: none; align-self: center; box-sizing: border-box; width: auto; max-width: 100%; height: calc(var(--rg-space-12) + var(--rg-space-3)); margin: 0; object-fit: contain; background: var(--rg-color-white); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-medium); }
+.rg-worksheet-block__head:has(> .rg-worksheet-block__work):has(> .rg-worksheet-block__figure) { grid-template-columns: minmax(min-content, 1fr) fit-content(calc(var(--rg-space-24) + var(--rg-space-16) + var(--rg-space-2))); }
+.rg-worksheet-block__head:has(> .rg-worksheet-block__work):has(> .rg-worksheet-block__figure):has(> .rg-qr) { grid-template-columns: minmax(min-content, 1fr) fit-content(calc(var(--rg-space-24) + var(--rg-space-16) + var(--rg-space-2))) auto; }
+.rg-worksheet-block__head:has(> .rg-worksheet-block__work):has(> .rg-worksheet-block__figure):has(> .rg-fill-field--key) { grid-template-columns: minmax(min-content, 1fr) auto fit-content(calc(var(--rg-space-24) + var(--rg-space-16) + var(--rg-space-2))); }
+.rg-worksheet-block__head:has(> .rg-worksheet-block__work):has(> .rg-worksheet-block__figure):has(> .rg-fill-field--key):has(> .rg-qr) { grid-template-columns: minmax(min-content, 1fr) auto fit-content(calc(var(--rg-space-24) + var(--rg-space-16) + var(--rg-space-2))) auto; }
+.rg-worksheet-block__head:has(> .rg-worksheet-block__work) > .rg-worksheet-block__figure { grid-column: -2; grid-row: 1 / -1; }
+.rg-worksheet-block__head:has(> .rg-worksheet-block__work):has(> .rg-qr) > .rg-worksheet-block__figure { grid-column: -3; }
+@media (max-width: 680px) {
+  .rg-worksheet-block__head:has(> .rg-worksheet-block__work):has(> .rg-worksheet-block__figure),
+  .rg-worksheet-block__head:has(> .rg-worksheet-block__work):has(> .rg-worksheet-block__figure):has(> .rg-fill-field--key) { grid-template-columns: minmax(0, 1fr); }
+  .rg-worksheet-block__head:has(> .rg-worksheet-block__work):has(> .rg-worksheet-block__figure):has(> .rg-qr),
+  .rg-worksheet-block__head:has(> .rg-worksheet-block__work):has(> .rg-worksheet-block__figure):has(> .rg-fill-field--key):has(> .rg-qr) { grid-template-columns: minmax(0, 1fr) auto; }
+  .rg-worksheet-block__head:has(> .rg-worksheet-block__work) > .rg-worksheet-block__figure,
+  .rg-worksheet-block__head:has(> .rg-worksheet-block__work):has(> .rg-qr) > .rg-worksheet-block__figure { grid-column: 1 / -1; grid-row: 4; justify-self: start; max-width: min(100%, calc(var(--rg-space-24) + var(--rg-space-16) + var(--rg-space-2))); margin-top: var(--rg-space-2); }
+}
 /* SOTTOTITOLO DI OPERAZIONE dentro il corpo («Piazzamento», «Pressatura», «Sabbiatura automatica»):
    14, un filetto neutro sopra che separa un'operazione dalla precedente. Non e un'etichetta maiuscola
    ripetuta: quella la si toglie quando la sezione e una sola.

@@ -7,6 +7,27 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.58.0 — proposta (ramo `ds/disegno-in-testata`, non rilasciata)
+
+**Minor.** Un elemento nuovo, nessun token, nessuna classe rimossa o rinominata; senza l'`<img>` nuovo la
+testata è identica alla 1.57.1. Chiesto dalla RG Product Suite per il foglio del ricamo nel fascicolo
+«Schede di reparto». Da mostrare a Lorenzo prima del rilascio.
+
+### Il disegno del ricamo nella testata del blocco (`rg-worksheet-block__figure`)
+
+«Sulla fase iniziale di ricamo una immagine della cosa che facciamo» (Lorenzo, 2026-11-26, richiesta 12
+dell'Assistenza). Un `<img>` figlio diretto di `rg-worksheet-block__head`, **fra «Pezzi da fare» e il
+QR**: alto **quanto il QR** (60 px a schermo, **64 px / ~16,9 mm in stampa**), largo quanto il suo
+rapporto fino a **168 px (~44,5 mm)**, `object-fit: contain`, contorno hairline, `print-color-adjust:
+exact`. Nella testata a griglia prende la penultima colonna (il QR resta l'ultima); la colonna del
+titolo non scende sotto la sua parola più lunga e **a cedere è il disegno**, che si rimpicciolisce senza
+tagliarsi e senza andare a capo. Ai gradini di stampa (`rg-print-fit--*`) sta fuori dalla scala come il
+QR. Sotto i 680 px a schermo scende in una riga sua. Misurato in Chrome su A4, blocco compatto: testata
+**73 px con e senza disegno** (alto, molto alto, quadrato, largo); con titolo, campo chiave e QR al
+disegno restano ~79 px (~21 mm), quindi un disegno largo si rimpicciolisce e uno alto ci sta intero.
+[worksheet-block](components/worksheet-block.md#il-disegno-in-testata-proposta-1580) ·
+[print-fit](components/print-fit.md)
+
 ## 1.57.2 — 2026-11-26
 
 **Patch.** Nessuna classe o token aggiunto, rimosso o rinominato. Cambiano l'ordine raccomandato dei

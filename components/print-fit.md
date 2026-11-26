@@ -81,6 +81,7 @@ pone, ed è la risposta migliore — un foglio al 90% si sovrappone a uno al 100
 | --- | --- | --- |
 | ogni `rg-fill-field` (etichetta, riga, nota, firma, casella da spuntare, **Pezzi da fare**) | contro-zoom: `zoom: calc(1 / scala)` | etichetta **10 px**, casella di dato **24**, firma e nota del piede su una riga **32**, nota del blocco 40 (dal gradino 2), Pezzi da fare 48 |
 | il QR (`rg-qr`) | contro-zoom | **64 px, modulo 0,41 mm** (misurato 0,413 a tutti i gradini; regola della 1.40.0) |
+| il disegno in testata (`rg-worksheet-block__figure`, proposta 1.58.0) | contro-zoom, come il QR | **alto 64 px** (~16,9 mm) a ogni gradino; il tetto in larghezza (168 px) è della colonna della testata, che scala: a `--3` e `--4` un disegno largo si ferma a ~42 e ~40 mm |
 | righe di `rg-table--hand` e celle `td.rg-fill-field--cell` | altezza divisa per la scala (una cella con un altro zoom romperebbe la riga) | stop **≥ 32**, sottoriga **24**, cella da compilare delle tabelle compatte **24** |
 
 La scala quindi rimpicciolisce **il dato stampato e l'aria** — titolo, banda, intestazioni di

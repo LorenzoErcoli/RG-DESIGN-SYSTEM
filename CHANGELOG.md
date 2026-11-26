@@ -30,6 +30,17 @@ spezzava e a 375 px la pagina era larga 410. Misurato in Chrome su una riga ugua
 piattaforma: a 375 px larghezza 375 (prima 420) e nome largo 230 px (prima 103); a 1440 px
 posizione di badge, segno e azioni invariata. [steps](components/steps.md#il-nome-prima-di-tutto-proposta-1572)
 
+### La testa della section card va a capo al telefono (`rg-section-card`)
+
+Trovato provando la proposta in piattaforma: a 375 px le righe delle fasi stavano, ma la pagina restava
+larga 402, perché la testa del riquadro Fasi (tre `rg-button--small`: «Usa un preset…», «Copia fasi
+da…», «+ Aggiungi fase») non andava mai a capo (`__actions` con `flex-shrink: 0`). Sotto i 680 px
+`__header` e `__actions` ora vanno a capo: se non c'è posto le azioni scendono sotto il titolo,
+allineate a lui, e vanno a capo fra loro; un bottone non si stringe né si spezza. Misurato in Chrome
+su quella testata: a 375 px larghezza 375 (prima 402), bottoni su due righe; a 1440 identica. Nella
+vetrina a 375 cinque teste con didascalia portano ora le azioni sotto il titolo invece di stringere la
+didascalia in colonna; nessuna sporge. [section-card](components/section-card.md#al-telefono-la-testa-va-a-capo-proposta-1572)
+
 ## 1.57.1 — 2026-11-18
 
 **Patch.** Nessuna classe o token aggiunto, rimosso o rinominato; senza la variabile nuova la pagina è

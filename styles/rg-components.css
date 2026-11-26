@@ -321,6 +321,16 @@ a.rg-segmented__item { display: inline-flex; align-items: center; font-size: var
 .rg-section-card__subtitle { margin: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); line-height: var(--rg-line-height-technical); }
 .rg-section-card__actions { display: inline-flex; flex-shrink: 0; align-items: center; gap: var(--rg-space-2); }
 .rg-section-card__body { padding: var(--rg-space-6); }
+/* Sotto la soglia mobile la testa VA A CAPO (proposta 1.57.2). Prima header e __actions non andavano
+   mai a capo (__actions flex-shrink 0): nella piattaforma la testa delle Fasi, con tre rg-button--small
+   («Usa un preset…», «Copia fasi da…», «+ Aggiungi fase»), allargava la pagina a 402 px su 375.
+   Ora: se titolo e azioni stanno su una riga restano come prima; se no le azioni scendono sotto il
+   titolo, allineate a lui, e vanno a capo fra loro. Non si stringono sotto il bottone piu largo
+   (min-width auto): un bottone non si spezza. */
+@media (max-width: 680px) {
+  .rg-section-card__header { flex-wrap: wrap; row-gap: var(--rg-space-3); }
+  .rg-section-card__actions { flex-wrap: wrap; flex-shrink: 1; }
+}
 /* Corpo a filo (--flush): per un tab il cui corpo È una tabella o una lista rigata che deve
    arrivare ai bordi della card senza un secondo margine; i filetti interni proseguono quelli
    della card. */

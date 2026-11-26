@@ -53,6 +53,16 @@ blocco ricorre in ogni tab di più prodotti (§12 delle regole), è un component
   tabella) su un solo bianco. La barra perde il filetto di sopra e prende i 24 ai lati da sola; non
   serve una variante. Fuori da questo caso la testa resta `__header`.
 
+### Al telefono la testa va a capo (proposta 1.57.2)
+
+Sotto i 680 px `__header` va a capo. Se titolo e azioni stanno su una riga restano come sopra; se
+non ci stanno, le azioni scendono **sotto il titolo**, allineate a lui, e vanno a capo **fra loro**.
+Un bottone non si stringe sotto la sua larghezza e non si spezza. Fino alla 1.57.1 testa e
+`__actions` non andavano mai a capo: nella piattaforma la testa delle Fasi, con tre
+`rg-button--small` («Usa un preset…», «Copia fasi da…», «+ Aggiungi fase»), allargava la pagina a
+402 px su 375. Ora a 375 la pagina è larga 375 e i tre bottoni stanno su due righe. Sopra i 680 px
+non cambia niente. Nessuna classe da aggiungere: lo fa il DS.
+
 ### Enfasi (`--emphasis`) — una sola per vista
 
 `--emphasis` non è uno stato e non significa nulla sul contenuto: dice soltanto *«questo è il

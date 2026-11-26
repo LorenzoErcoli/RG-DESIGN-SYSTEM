@@ -7,7 +7,7 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
-## 1.58.0 — proposta (ramo `ds/disegno-in-testata`, non rilasciata)
+## 1.58.0 — 2026-11-26
 
 **Minor.** Un elemento nuovo, nessun token, nessuna classe rimossa o rinominata; senza l'`<img>` nuovo la
 testata è identica alla 1.57.1. Chiesto dalla RG Product Suite per il foglio del ricamo nel fascicolo

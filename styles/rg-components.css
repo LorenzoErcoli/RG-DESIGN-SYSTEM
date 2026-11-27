@@ -2494,6 +2494,18 @@ td.rg-part-sheet__dept { font-family: var(--rg-font-identity); letter-spacing: v
 .rg-bed-layout__status { display: inline-flex; align-items: center; gap: var(--rg-space-1); margin: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rg-bed-layout__status > .rg-icon { --rg-icon-size: var(--rg-space-3); }
 .rg-bed-layout--over .rg-bed-layout__status { color: var(--rg-color-warning); }
+/* LA DIDASCALIA VA A CAPO AL TELEFONO (proposta 1.58.1). Le due righe sono corte per contratto, ma lo
+   stato porta anche la provenienza del calcolo, e in piattaforma una pressatura scriveva «calcolato:
+   1 prodotto completo per pressata, piano 140×70, margine 1 cm»: 389 px su una riga, il gruppo Resa
+   largo 477 e la pagina 510 a 375 px. Sotto i 680 px titolo e stato vanno a capo (anche dentro una
+   parola che da sola non ci sta, per esempio il nome di una parte): la didascalia resta accanto al
+   disegno, che non si stringe, e prende la larghezza che resta. Sopra i 680 px restano su una riga. */
+@media (max-width: 680px) {
+  .rg-bed-layout { min-width: 0; max-width: 100%; }
+  .rg-bed-layout__title, .rg-bed-layout__status { white-space: normal; overflow-wrap: anywhere; }
+  /* Su due righe l'icona d'avviso sta sulla prima, poggiata sulla linea del testo, non a meta' fra le due. */
+  .rg-bed-layout__status { align-items: baseline; }
+}
 
 /* ==========================================================================================
    AZIONI, ICONE, IDENTITA DELLE PARTI (v1.17.0, seconda tappa)

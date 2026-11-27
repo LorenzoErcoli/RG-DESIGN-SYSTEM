@@ -53,6 +53,35 @@ ammessa nei grafici (regole §4). Il componente non aggiunge token globali: la t
 - **Fuori scala**: il disegno ha l'altezza di un campo, quindi con più di circa 30 posti i pezzi scendono sotto
   i 3 px. Il disegno resta, ma fa fede la didascalia.
 
+### La didascalia al telefono (proposta 1.58.1)
+
+Le due righe sono corte per contratto, e sopra i 680 px restano su **una riga** ciascuna (`white-space:
+nowrap`). In piattaforma però lo stato porta anche la provenienza del calcolo. In una pressatura diceva
+«calcolato: 1 prodotto completo per pressata, piano 140×70, margine 1 cm»: 389 px su una riga. A 375 px il
+gruppo «Resa» diventava largo 477 px e la pagina 510 (491 quella di un forno).
+
+**Sotto i 680 px**:
+
+- **Titolo e stato vanno a capo** (`white-space: normal`). Se una parola da sola non ci sta, per esempio il
+  nome di una parte, si spezza anche lei (`overflow-wrap: anywhere`).
+- **Il disegno non si stringe** (`__plan` resta `flex: none`) e resta a sinistra. La didascalia gli sta
+  accanto e prende la larghezza che resta.
+- **Il campo non supera la riga** (`rg-bed-layout` con `min-width: 0; max-width: 100%`).
+- **L'icona di avviso sta sulla prima riga** dello stato (`align-items: baseline`), non a metà fra due.
+
+Misurato in Chrome con i font di sistema, sul gruppo «Resa» di una pressatura con quel testo:
+
+| Larghezza | Prima | Dopo |
+| --- | --- | --- |
+| 375 px | gruppo largo 477 px, pagina 511 | gruppo 309, **pagina 375**; disegno 80 × 40 a sinistra, didascalia di 221 px su tre righe (titolo 1, stato 2) |
+| 640 px | una riga per titolo e stato | identica (il testo ci sta) |
+| 1440 px | una riga per titolo e stato | **identica** |
+
+Le quattro tavole della vetrina hanno didascalie corte e non cambiano, né a 375 né a 1440 px.
+
+Lo stato resta **corto per contratto**. Il rimedio è per il telefono, non un invito a scrivere frasi
+lunghe: sopra i 680 px una provenienza lunga resta su una riga sola e allarga il campo.
+
 ### Mai nero senza il CSS (ripiego)
 
 Un `<rect>` senza `fill` si riempie di **nero**. Se il foglio di stile manca o è vecchio (cache del browser), il

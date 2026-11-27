@@ -26,6 +26,18 @@ testa, con i font di sistema: a 375 px pagina larga 375 (prima 493), tre gesti s
 una riga sola; a 1008 px identica.
 [phase-switch](components/phase-switch.md#i-gesti-al-telefono-proposta-1581)
 
+### La didascalia del piano va a capo, al telefono (`rg-bed-layout`)
+
+Secondo sforamento trovato a 375 px. `rg-bed-layout__title` e `__status` hanno `white-space: nowrap`, e
+in piattaforma lo stato di una pressatura diceva «calcolato: 1 prodotto completo per pressata, piano
+140×70, margine 1 cm» (389 px). Il gruppo «Resa» diventava largo 477 px e la pagina 510 (491 un forno).
+Sotto i 680 px titolo e stato ora vanno a capo (`white-space: normal; overflow-wrap: anywhere`). Il
+campo non supera la riga (`min-width: 0; max-width: 100%`). L'icona di avviso sta sulla prima riga
+dello stato (`align-items: baseline`). Il disegno non si stringe e la didascalia gli resta accanto.
+Misurato in Chrome sullo stesso gruppo, con i font di sistema: a 375 px pagina 375 (prima 511), gruppo
+309, didascalia di 221 px su tre righe; a 640 e a 1440 px identica. Le tavole della vetrina non cambiano.
+[bed-layout](components/bed-layout.md#la-didascalia-al-telefono-proposta-1581)
+
 ## 1.58.0 — 2026-11-26
 
 **Minor.** Un elemento nuovo, nessun token, nessuna classe rimossa o rinominata; senza l'`<img>` nuovo la

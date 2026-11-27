@@ -980,6 +980,41 @@ la testa, non sposta i fili.
 | fuori dal pannello, sopra | perde il legame con la fase: su una pagina di gruppo con tre pannelli non si capisce di quale fase sia |
 | in un `rg-disclosure` chiuso, col valore nel trigger | leggere è il 95% degli usi: un valore che chiede un gesto per comparire è un valore che non si legge. E aperto, dentro `__body`, finisce sotto le tab |
 
+### I gesti al telefono (proposta 1.58.1)
+
+Misurato nella piattaforma a 375 px: la pagina di una fase dentro un gruppo collegato era larga 473 px
+e scorreva di lato. La causa era una sola: `__gestures` aveva `flex: none`, quindi era larga quanto il
+suo contenuto. Con «Cambia le parti del gruppo» e «Riporta alla parte» (due `rg-button--ghost` con
+icona, un `rg-action-group` di 367 px) e «Elimina» (un `rg-icon-button` in un gruppo suo) arrivava a
+~440 px, in una testa larga ~310. I gruppi andavano già a capo (`rg-action-group` ha `flex-wrap`), ma
+non potevano farlo, perché il loro contenitore non si stringeva.
+
+**Sotto i 680 px**, solo lì:
+
+- **`__gestures` si stringe fino alla larghezza della testa** (`flex: 0 1 auto; min-width: 0`).
+  Quando i gesti ci stanno accanto al titolo restano lì come prima (per esempio la sola icona di
+  «Elimina»). Quando non ci stanno scendono in una riga loro, larga quanto la testa, e i bottoni
+  vanno a capo fra loro. Non si usa `flex: 1 1 100%`, perché manderebbe a capo anche la sola icona,
+  che oggi sta accanto al titolo.
+- **Ogni `rg-action-group` dentro `__gestures`** ha `min-width: 0; max-width: 100%`: non supera mai
+  la riga.
+- **Fra i gruppi non ci sono filetto né rientro**: si toglie il bordo sinistro di
+  `rg-action-group + rg-action-group`, con il suo margine e il suo padding. Quando il secondo gruppo
+  andava a capo, il filetto restava appeso a inizio riga, 8 px dentro, e non separava più niente. Al
+  suo posto lo spazio: fra un gruppo e l'altro 16 px (`column-gap: --rg-space-4`) contro i 4 dentro
+  un gruppo, oppure la riga nuova. «Elimina» resta lontana dagli altri gesti (regole §2). In più ha
+  la conferma, l'icona di cestino e il colore di pericolo.
+
+Misurato in Chrome sulla testa di una fase di gruppo con quei tre gesti, con i font di sistema:
+
+| Larghezza | Prima | Dopo |
+| --- | --- | --- |
+| 375 px | pagina larga 493 px | **375 px**: «Cambia le parti del gruppo», «Riporta alla parte» ed «Elimina» su tre righe, allineati a sinistra, nessun filetto appeso |
+| 640 px | 640 px, gruppi su una riga col filetto | 640 px, gruppi su una riga, 16 px fra loro, senza filetto |
+| 1008 px | gesti a destra del titolo, filetto | **identica** |
+
+Sopra i 680 px non cambia niente: `__gestures` resta `flex: none` e il filetto fra i gruppi resta.
+
 ## Tastiera e accessibilità
 
 
@@ -1051,6 +1086,8 @@ document.addEventListener('keydown', (e) => {
 - **La riga di riepilogo come fila di badge** fuori dal blocco: va in `__meta`, nella testa.
 - **«Elimina fase» nella testata della pagina, fra le azioni del documento, o nel piede del blocco**:
   sta nella testa del blocco, in `__gestures`.
+- **Una larghezza fissa o `flex: none` su `__gestures` o sui suoi gruppi sotto i 680 px** (dalla
+  proposta 1.58.1): i gesti devono poter andare a capo nella testa, altrimenti la pagina scorre di lato.
 - **Il compilatore fra sei bottoni uguali**: è la primaria della sezione Sequenza stop.
 - **Il colore pieno del reparto a schermo** (`rg-dept-band` senza `--quiet`).
 - **La fascia `__band` subito sotto le linguette** (dalla 1.20.0): si legge come il loro bordo. A schermo il reparto sta nella tessera.

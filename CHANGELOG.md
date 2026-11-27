@@ -7,6 +7,25 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.58.1 — proposta (ramo `fase-gesti-telefono`, non rilasciata)
+
+**Patch.** Nessuna classe o token aggiunto, rimosso o rinominato. Cambia solo il comportamento sotto
+i 680 px; sopra non cambia niente.
+
+### I gesti sulla fase stanno nella testa, al telefono (`rg-phase-panel__gestures`)
+
+Misurato nella piattaforma a 375 px: la pagina di una fase dentro un gruppo collegato era larga
+473 px e scorreva di lato. La causa: `__gestures` aveva `flex: none`. Con «Cambia le parti del gruppo»,
+«Riporta alla parte» ed «Elimina» era larga ~440 px, in una testa di ~310, e i `rg-action-group` dentro
+non potevano andare a capo. Sotto i 680 px `__gestures` ora si stringe fino alla larghezza della testa
+(`flex: 0 1 auto; min-width: 0`) e i suoi gruppi non superano la riga (`min-width: 0; max-width:
+100%`). Quando i gesti ci stanno accanto al titolo restano lì, come prima. Fra i gruppi, solo lì, non
+ci sono più filetto né rientro: quando il secondo gruppo andava a capo il filetto restava appeso a
+inizio riga. Li separano 16 px (`column-gap`) oppure la riga nuova. Misurato in Chrome sulla stessa
+testa, con i font di sistema: a 375 px pagina larga 375 (prima 493), tre gesti su tre righe; a 640 px
+una riga sola; a 1008 px identica.
+[phase-switch](components/phase-switch.md#i-gesti-al-telefono-proposta-1581)
+
 ## 1.58.0 — 2026-11-26
 
 **Minor.** Un elemento nuovo, nessun token, nessuna classe rimossa o rinominata; senza l'`<img>` nuovo la

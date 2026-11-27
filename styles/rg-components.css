@@ -1037,6 +1037,17 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
   .rg-phase-panel > .rg-scope-band, .rg-phase-panel > .rg-twin-band { padding-inline: var(--rg-space-4); }
   .rg-phase-panel__department { margin-inline: var(--rg-space-4); }
   .rg-phase-panel__gestures { justify-content: flex-start; margin-inline-start: 0; }
+  /* I GESTI STANNO NELLA TESTA (proposta 1.58.1). Con flex: none i gesti erano larghi quanto il loro
+     contenuto: due bottoni con testo e «Elimina» fanno ~440 px in una testa di ~310, e la pagina di
+     una fase in un gruppo scorreva di lato a 375 px. Qui si possono stringere fino alla larghezza
+     della testa, e i gruppi dentro vanno a capo (rg-action-group ha gia flex-wrap). Se ci stanno
+     accanto al titolo ci restano, come prima. */
+  .rg-phase-panel__gestures { flex: 0 1 auto; min-width: 0; column-gap: var(--rg-space-4); }
+  .rg-phase-panel__gestures > .rg-action-group { min-width: 0; max-width: 100%; }
+  /* Niente filetto ne rientro fra i gruppi: quando il secondo va a capo, il filetto restava appeso a
+     inizio riga, staccato da cio che separa. Li divide lo spazio: 16 px fra i gruppi contro i 4 dentro
+     un gruppo, o la riga nuova. */
+  .rg-phase-panel__gestures > .rg-action-group + .rg-action-group { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; }
 }
 
 /* Modal / dialog — overlay con backdrop; shell riusabile (promosso da product-platform, v0.3.0) */

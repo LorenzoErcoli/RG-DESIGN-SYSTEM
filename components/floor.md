@@ -1,0 +1,102 @@
+# Floor (la schermata del tablet di reparto) — proposta 1.59.0
+
+## Scopo
+
+La schermata che **chi lavora** apre dal QR del fascicolo: un tablet in verticale (~820 px) portato in giro
+per il reparto, o il telefono (375 px). Pilota: **Pressatura**. Nasce dalla bozza approvata da Lorenzo il
+01/12 (`ux/tavole/tablet-reparto-bozza-2.png` nella piattaforma, schermate 1 e 2).
+
+Quattro pezzi in colonna:
+
+1. **la barra in alto**, nera e ferma: la fase («PRESSATURA fase 2 di 10») e, a destra, il bottone col nome
+   di chi lavora («Marco ▾»), che porta a [«Chi sei?»](floor-who.md);
+2. **la testa del prodotto**: foto da 88 px ([`rg-thumb`](thumb.md) ingrandita), titolo grande, una riga piccola;
+3. **il corpo**: i blocchi del lavoro ([prima/dopo](floor-neighbors.md), [righe da cambiare](floor-setting.md),
+   [righe della scheda](floor-card.md), [dati chiusi](floor-locked.md));
+4. **la barra delle azioni**, ferma in **fondo** alla finestra: l'azione principale larga («Fatta») e una o due
+   secondarie strette («Problema», «Pausa»).
+
+Le regole della famiglia `rg-floor*`, che la separano dai componenti d'ufficio:
+
+- **Bersagli da un centimetro.** Si tocca col dito, in piedi, di fretta: 56–64 px, non i 40/44 delle regole
+  §11. 64 è `--rg-space-16`; la barra delle azioni 76 (64 al telefono); i nomi 88.
+- **Poche scritte, valori grandi.** Il valore è il soggetto, l'etichetta gli sta sotto, piccola.
+- **Fondo neutro; colore solo per ciò che è cambiato o manca.** Il giallo del [cambiato](changed.md) e il filetto
+  d'avviso di «da compilare». Nient'altro è colorato.
+- **Tre linee, tre significati.** Filetto **nero**: si cambia qui. Filetto **grigio**: si legge. **Tratteggio**:
+  scritto altrove, chiuso.
+
+«Floor» come *shop floor*, il reparto produttivo. `rg-dept-*` resta il segno del reparto (fascia, tessera).
+
+## Varianti
+
+Nessuna variante della schermata. Gli elementi:
+
+| Elemento | Cosa porta |
+| --- | --- |
+| `rg-floor` | Il contenitore della schermata intera (fondo di pagina, colonna alta almeno quanto la finestra). |
+| `rg-floor__bar` | La barra nera, ferma in alto (`sticky`). Il fuoco qui è **bianco**. |
+| `rg-floor__back` | Facoltativo: il ritorno alle fasi, 56×56, icona `indietro` + testo nascosto. |
+| `rg-floor__phase` | Il nome della fase, maiuscolo grassetto; dentro `rg-floor__step` («fase 2 di 10», tondo, più chiaro). |
+| `rg-floor__who` | Il bottone col nome di chi lavora; la freccia in giù la disegna il DS. Dentro `rg-floor__who-name`. |
+| `rg-floor__product` | La testa del prodotto: un `rg-thumb` (portato a 88) e `rg-floor__heading`. |
+| `rg-floor__heading` | `rg-floor__title` (28 grassetto, è l'`<h1>` della pagina) e `rg-floor__meta` (16, grigio). |
+| `rg-floor__body` | Il corpo: una colonna con 16 px fra i blocchi. |
+| `rg-floor__actions` | La barra delle azioni, `position: fixed` in fondo. Dentro solo `rg-button`. |
+| `rg-floor__main` | Sul `rg-button` principale (di norma `rg-button--primary`): prende lo spazio che resta, testo 28 grassetto. |
+
+## Uso e limiti
+
+- **La barra delle azioni è ferma, e il corpo le lascia lo spazio da solo.** Se `rg-floor` ha
+  `rg-floor__actions` come figlio, si prende in fondo l'altezza della barra (più la *safe area* del telefono);
+  e il documento riserva la stessa altezza a un campo raggiunto col Tab (`scroll-padding`, WCAG 2.4.11).
+  La barra va **figlia diretta** di `rg-floor`, dopo `rg-floor__body`.
+- **L'ordine dei bottoni è quello visivo**: secondarie a sinistra, principale **ultima, a destra**, sotto il
+  pollice. Secondaria stretta: `rg-button--outline` («Problema», grigia: non è il lavoro); terza facoltativa:
+  `rg-button--secondary` («Pausa», nera: è il lavoro).
+- **Al telefono** (≤ 680 px) tutto sta a 16 px dai bordi, la foto scende a 64, il titolo a 20, «fase 2 di 10»
+  va sotto il nome, la barra resta **in fondo e su una riga**, alta 64. Le secondarie non si stringono mai (la
+  parola resta intera); si stringe la principale, che va a capo fra le parole. Con **tre** azioni le
+  secondarie perdono l'icona (è un rinforzo, `aria-hidden`): misurato a 375 px, Problema 94 · Pausa 71 ·
+  Fine ricamo 161, nessuno sforamento.
+- **Il nome di chi lavora** è un collegamento a «Chi sei?», non un menu: un testo nascosto davanti dice «Chi
+  lavora:». Un nome lungo si tronca con i puntini (il bottone non supera metà barra).
+- **Senza barra delle azioni** («Chi sei?») la schermata non riserva niente in fondo.
+- **Icone.** `conferma` per «Fatta», `avviso` per «Problema», `indietro` per il ritorno. **Mancano nel set**
+  (rg-icons) la **pausa** e il **lucchetto**: «Pausa» va per ora col solo testo; vedi [icons](icons.md).
+- **Non è una pagina d'ufficio.** Al computer la piattaforma resta com'è; quello che l'ufficio vede dei cambi
+  del reparto è il [foglio dei cambi](change-sheet.md) e l'[avviso nel prodotto](change-notice.md).
+
+## Struttura
+
+```html
+<div class="rg-floor">
+  <header class="rg-floor__bar">
+    <a class="rg-floor__back" href="/reparto/prodotti/441"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-indietro"></use></svg><span class="rg-u-visually-hidden">Tutte le fasi</span></a>
+    <p class="rg-floor__phase">Pressatura<span class="rg-floor__step">fase 2 di 10</span></p>
+    <a class="rg-floor__who" href="/reparto/chi-sei"><span class="rg-u-visually-hidden">Chi lavora: </span><span class="rg-floor__who-name">Marco</span></a>
+  </header>
+
+  <div class="rg-floor__product">
+    <img class="rg-thumb" src="/products/441/miniatura" alt="">
+    <div class="rg-floor__heading">
+      <h1 class="rg-floor__title">MAGIC SHOPPER LARGE · OCELOT</h1>
+      <p class="rg-floor__meta">tutto il prodotto · 1 prodotto per pressata</p>
+    </div>
+  </div>
+
+  <main class="rg-floor__body">
+    <!-- rg-floor-neighbors, rg-floor-settings, rg-floor-card, rg-floor-locked … -->
+  </main>
+
+  <div class="rg-floor__actions">
+    <a class="rg-button rg-button--outline" href="/reparto/fasi/88/problema"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-avviso"></use></svg>Problema</a>
+    <button class="rg-button rg-button--primary rg-floor__main" type="submit" form="fatta"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-conferma"></use></svg>Fatta</button>
+  </div>
+</div>
+```
+
+Con la terza azione: `<button class="rg-button rg-button--secondary" type="button">Pausa</button>` fra le due.
+
+Le pagine intere: `examples/rg-floor.html` (Pressatura), `examples/rg-floor-chi-sei.html`,
+`examples/rg-floor-tre-azioni.html` (tre azioni e una card in modifica).

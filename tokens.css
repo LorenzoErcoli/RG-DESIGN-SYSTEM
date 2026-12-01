@@ -105,6 +105,27 @@
      non ha print-color-adjust, quindi su carta il colore cade e resta la parola. Vedi
      components/twin.md. */
   --rg-color-twin: #58d6a0; --rg-color-twin-text: var(--rg-color-black);
+  /* CAMBIATO DAL REPARTO (proposta 1.59.0) — il valore che chi lavora ha scritto o corretto sul tablet di
+     reparto, e che l'ufficio non ha ancora guardato. UN valore solo, --rg-color-changed: il fondo e il
+     filetto ne sono DERIVATI qui sotto e non sono due decisioni, cosi il giallo della card del tablet e
+     quello del foglio dei cambi dell'ufficio non possono divergere. Chi cambia il giallo cambia questa riga.
+     NON E UNO STATO D'ERRORE ne un avviso: il valore e giusto ed e gia sulla scheda («quello che scrive il
+     reparto e giusto»). Dice «guarda qui: e cambiato». Per questo non riusa --rg-color-warning (avviso dei
+     moduli E category-4, Strass) ne --rg-color-scope (l'ambito: un'appartenenza, un ruolo solo).
+     IL VALORE. #f2c200, tinta 48°: 10° dall'ambra dell'ambito (38°) verso il giallo, saturazione piena.
+     Non si usa mai PIENO su una superficie: il fondo e il 25% nel bianco (#fcf0bf), il filetto il 65% nel
+     nero (#9d7e00). Cosi l'ambito resta l'unico blocco caldo PIENO della pagina (regole §4, «vicinanze da
+     verificare»): il cambiato e un fondo chiaro con un filetto, l'ambito una campitura col contorno nero.
+     Unica eccezione, il pallino da 12 px dell'avviso nel prodotto (rg-change-notice), tondo e con il filetto.
+     CONTRASTI (misurati). Testo «era 180» in --rg-color-text-label (neutral-800) sul fondo: 12,9:1; unita in
+     --rg-color-text-secondary sul fondo: 5,4:1 (AA). Filetto sul bianco 3,9:1 e sul fondo 3,4:1: sopra il
+     3:1 degli oggetti grafici (WCAG 1.4.11). Il giallo PIENO sul bianco fa 1,7:1, ed e per questo che non
+     fa mai da linea ne da testo. Mai da solo: il cambiato porta sempre la parola «era …».
+     FOTOCOPIA. Il fondo va quasi a bianco (87%), il filetto resta un grigio scuro: in B/N restano il
+     filetto da 2 px e la parola. E un segno da SCHERMO, non ha print-color-adjust. */
+  --rg-color-changed: #f2c200;
+  --rg-color-changed-fill: color-mix(in srgb, var(--rg-color-changed) 25%, var(--rg-color-white));
+  --rg-color-changed-edge: color-mix(in srgb, var(--rg-color-changed) 65%, var(--rg-color-black));
   --rg-color-accent-sage: var(--rg-color-perugino-sage); --rg-color-accent-blue: var(--rg-color-perugino-powder-blue);
   --rg-color-accent-sand: var(--rg-color-perugino-sand-ochre);
 

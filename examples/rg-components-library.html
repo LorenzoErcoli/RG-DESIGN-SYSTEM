@@ -64,6 +64,10 @@
     /* Finestra da telefono ALTA (tavola 63): il pannello dei filtri aperto e la riga del risultato sotto.
        Piano con lo spazio per un pannello SOSPESO aperto (tavola 63, cella 4). Solo presentazione. */
     .specimen-viewport--tall { height: 760px; }
+    /* Finestra da TABLET in verticale (tavole 68-69, proposta 1.59.0): 820 px, la larghezza del tablet di
+       reparto; --short per la schermata senza barra in fondo. Solo presentazione della tavola. */
+    .specimen-viewport--tablet { width: 820px; height: 1000px; }
+    .specimen-viewport--short { height: 760px; }
     /* Finestra da DESKTOP rimpicciolita (tavola 65): la pagina vera a 1440 px, scalata a 2/3, perche lo split
        di revisione ha due colonne solo da 1200 px di finestra. Solo presentazione della tavola. */
     .specimen-desk { width: 960px; max-width: 100%; height: 587px; overflow: hidden; border: 1px solid var(--rg-color-border-strong); background: var(--rg-color-white); }
@@ -113,7 +117,7 @@
   <div class="specimen-shell">
     <nav class="specimen-nav" aria-label="Indice componenti"><ol>
       <li><a href="#typography">Typography</a></li><li><a href="#colors">Colors</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#inputs">Inputs</a></li><li><a href="#tables">Tables</a></li><li><a href="#cards">Cards</a></li><li><a href="#badges">Badges</a></li><li><a href="#navigation">Navigation</a></li><li><a href="#alerts">Alerts</a></li><li><a href="#data">Technical Data</a></li><li><a href="#forms">Control Groups</a></li><li><a href="#layout">Layout Blocks</a></li><li><a href="#modal">Modal</a></li><li><a href="#chips">Chips</a></li><li><a href="#folders">Folders</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#appshell">App-shell</a></li><li><a href="#lightbox">Lightbox</a></li><li><a href="#lists">Lists</a></li><li><a href="#steps">Steps</a></li><li><a href="#tool-panel">Tool panel</a></li><li><a href="#section-card">Section card</a></li><li><a href="#materials-row">Materiali</a></li><li><a href="#file-card">File card</a></li><li><a href="#worksheet-block">Blocco stampabile</a></li><li><a href="#dept-band">Banda di reparto</a></li><li><a href="#dept-mark">Segno del reparto</a></li><li><a href="#fill-field">Campo a penna</a></li><li><a href="#operation-row">Sequenza compilabile</a></li><li><a href="#phase-switch">Fasi e pannello</a></li><li><a href="#page-header">Testata di pagina</a></li><li><a href="#form-row">Riga di campi</a></li><li><a href="#icons">Icone</a></li><li><a href="#action-group">Azioni</a></li><li><a href="#part-mark">Identità delle parti</a></li><li><a href="#document">Documento</a></li><li><a href="#operation-sequence">Sequenza di operazioni</a></li><li><a href="#worksheet-compact">Fascicolo compatto</a></li><li><a href="#worksheet-compact-v2">Fascicolo, seconda versione</a></li><li><a href="#bed-layout">Gruppi e pezzi sul piano</a></li>
-    <li><a href="#proposal">Proposte di modifica</a></li><li><a href="#scope">Ambito della fase</a></li><li><a href="#worksheet-foot">Piede del gruppo</a></li><li><a href="#worksheet-head">Testata a tre zone</a></li><li><a href="#worksheet-fields">Campi in quattro colonne</a></li><li><a href="#worksheet-note">Nota con l’etichetta dentro</a></li><li><a href="#table-hand">Tabella da scrivere a mano</a></li><li><a href="#topbar-mobile">La barra sul telefono</a></li><li><a href="#twin">Fasi gemelle</a></li><li><a href="#phase-purpose">Titoletto della fase</a></li><li><a href="#screen-a4">Il foglio a schermo</a></li><li><a href="#lookup">Il campo che chiede all&#8217;archivio</a></li><li><a href="#drawer">Il pannello laterale</a></li><li><a href="#chat">La conversazione</a></li><li><a href="#lookup-groups">L&#8217;archivio a gruppi</a></li><li><a href="#worksheet-key">Il campo chiave</a></li><li><a href="#table-sub">La sottoriga di carta</a></li><li><a href="#worksheet-wide">Il campo largo</a></li><li><a href="#thumb">La foto in testa alla riga</a></li><li><a href="#pdf-frame">Il PDF incorporato</a></li><li><a href="#print-fit">I gradini di stampa</a></li><li><a href="#worksheet-sign">Il piede del ricamo</a></li><li><a href="#filter-bar">La barra dei filtri</a></li><li><a href="#list-page">La pagina elenco</a></li><li><a href="#review-split">Lo split di revisione</a></li><li><a href="#hotspots">I riquadri sulla pagina</a></li><li><a href="#worksheet-figure">Il disegno in testata</a></li></ol></nav>
+    <li><a href="#proposal">Proposte di modifica</a></li><li><a href="#scope">Ambito della fase</a></li><li><a href="#worksheet-foot">Piede del gruppo</a></li><li><a href="#worksheet-head">Testata a tre zone</a></li><li><a href="#worksheet-fields">Campi in quattro colonne</a></li><li><a href="#worksheet-note">Nota con l’etichetta dentro</a></li><li><a href="#table-hand">Tabella da scrivere a mano</a></li><li><a href="#topbar-mobile">La barra sul telefono</a></li><li><a href="#twin">Fasi gemelle</a></li><li><a href="#phase-purpose">Titoletto della fase</a></li><li><a href="#screen-a4">Il foglio a schermo</a></li><li><a href="#lookup">Il campo che chiede all&#8217;archivio</a></li><li><a href="#drawer">Il pannello laterale</a></li><li><a href="#chat">La conversazione</a></li><li><a href="#lookup-groups">L&#8217;archivio a gruppi</a></li><li><a href="#worksheet-key">Il campo chiave</a></li><li><a href="#table-sub">La sottoriga di carta</a></li><li><a href="#worksheet-wide">Il campo largo</a></li><li><a href="#thumb">La foto in testa alla riga</a></li><li><a href="#pdf-frame">Il PDF incorporato</a></li><li><a href="#print-fit">I gradini di stampa</a></li><li><a href="#worksheet-sign">Il piede del ricamo</a></li><li><a href="#filter-bar">La barra dei filtri</a></li><li><a href="#list-page">La pagina elenco</a></li><li><a href="#review-split">Lo split di revisione</a></li><li><a href="#hotspots">I riquadri sulla pagina</a></li><li><a href="#worksheet-figure">Il disegno in testata</a></li><li><a href="#floor">Il tablet di reparto</a></li><li><a href="#floor-who">Chi sei?</a></li><li><a href="#floor-neighbors">Prima e dopo</a></li><li><a href="#floor-setting">La riga da cambiare</a></li><li><a href="#floor-card">La riga a valori grandi</a></li><li><a href="#floor-locked">Scritto altrove, chiuso</a></li><li><a href="#changed">Il cambiato dal reparto</a></li><li><a href="#change-sheet">Il foglio dei cambi</a></li><li><a href="#change-notice">L&#8217;avviso sottile</a></li></ol></nav>
     <main class="specimen-main">
       <header class="specimen-intro"><p class="rg-label">RG / System foundation</p><h1>Componenti per strumenti di ricerca, ricamo e manifattura tessile.</h1><p>Una tavola tecnica di primitive riutilizzabili. Il nero e il bianco costruiscono la gerarchia; i colori Perugino annotano informazioni secondarie senza definire l'identità permanente.</p><div class="specimen-index">12 FAMIGLIE · 70+ ESEMPI · HTML/CSS · FRAMEWORK AGNOSTIC</div></header>
 
@@ -4148,6 +4152,168 @@ Ho gi&#224; provato a ricaricare la pagina.</p></div>
         </div>
         <p class="specimen-note"><strong>La testata non si alza.</strong> L&#8217;altezza la detta il QR e il disegno &#232; alto come lui: 60 px a schermo, 64 in stampa. Misurato in Chrome su A4, blocco compatto: 73 px con il disegno e 73 senza, per un disegno alto, quadrato o largo. Ai gradini di stampa il disegno sta fuori dalla scala come il QR.</p>
         <p class="specimen-note"><strong>A cedere &#232; il disegno, non il titolo.</strong> La colonna del titolo non scende sotto la sua parola pi&#249; lunga; quella del disegno prende ci&#242; che resta, fino a 168 px. Con titolo, campo chiave e QR su A4 restano ~79 px per &#171;RICAMO&#187; (~21 mm): un disegno alto ci sta intero, uno largo si rimpicciolisce. Sotto i 680 px a schermo il disegno scende in una riga sua, a sinistra.</p>
+      </section>
+      <section class="specimen-section" id="floor">
+        <div class="specimen-section__head"><span class="specimen-section__index">68</span><h2>Il tablet di reparto (proposta 1.59.0)</h2><p>La schermata che chi lavora apre dal QR, su un tablet in verticale (~820 px) o sul telefono. <code class="rg-mono">rg-floor</code>: barra nera ferma in alto (fase e «Marco ▾»), testa del prodotto (foto 88, titolo 28), corpo, e la <strong>barra delle azioni ferma in fondo</strong> (76 px, 64 al telefono) con l’azione principale larga a destra. Bersagli da un centimetro, poche scritte, valori grandi; colore solo per ciò che è cambiato o manca. Vedi components/floor.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">1 · Pressatura a 820 px — la bozza approvata, con i componenti del DS (<a href="rg-floor.html">aprila a tutta finestra</a>)</span><div class="specimen-stage specimen-stage--page"><iframe class="specimen-viewport specimen-viewport--tablet" src="rg-floor.html" title="Tablet di reparto, Pressatura, 820 px" loading="lazy"></iframe></div></div>
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">2 · La stessa a 375 px — la barra resta in fondo, «fase 2 di 10» va sotto il nome</span><div class="specimen-stage specimen-stage--page"><iframe class="specimen-viewport specimen-viewport--tall" src="rg-floor.html" title="Tablet di reparto, Pressatura, 375 px" loading="lazy"></iframe></div></div>
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">3 · Tre azioni a 375 px — «Pausa» in mezzo; le secondarie perdono l’icona, la parola resta intera (<a href="rg-floor-tre-azioni.html">aprila</a>)</span><div class="specimen-stage specimen-stage--page"><iframe class="specimen-viewport specimen-viewport--tall" src="rg-floor-tre-azioni.html" title="Tablet di reparto, tre azioni, 375 px" loading="lazy"></iframe></div></div>
+        </div>
+        <p class="specimen-note"><strong>La barra in fondo è <code class="rg-mono">fixed</code>, e il corpo le lascia lo spazio da solo</strong>: <code class="rg-mono">rg-floor</code> con <code class="rg-mono">rg-floor__actions</code> come figlio si prende in fondo l’altezza della barra, e il documento la riserva a un campo raggiunto col Tab. Le secondarie non si stringono mai; si stringe la principale. Misurato a 375 px: Problema 126 · Fatta 209; con tre azioni Problema 94 · Pausa 71 · Fine ricamo 161, nessuno sforamento.</p>
+        <p class="specimen-note"><strong>Icone che mancano nel set</strong>: la <strong>pausa</strong> e il <strong>lucchetto</strong>. «Pausa» va col solo testo; il blocco chiuso dice «chiuso» col tratteggio e il grigio.</p>
+      </section>
+      <section class="specimen-section" id="floor-who">
+        <div class="specimen-section__head"><span class="specimen-section__index">69</span><h2>Chi sei? (proposta 1.59.0)</h2><p>La prima schermata dopo il QR. <code class="rg-mono">rg-floor-who</code>: i nomi in bottoni da 88 (due colonne, nome a 28 grassetto), chi ha lavorato per ultimo in <strong>nero pieno</strong> (<code class="rg-mono">--current</code> + <code class="rg-mono">aria-current</code>); sotto il bottone tratteggiato che apre il campo e «Aggiungi». Vedi components/floor-who.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">1 · A 820 px (<a href="rg-floor-chi-sei.html">aprila a tutta finestra</a>)</span><div class="specimen-stage specimen-stage--page"><iframe class="specimen-viewport specimen-viewport--tablet specimen-viewport--short" src="rg-floor-chi-sei.html" title="Chi sei, 820 px" loading="lazy"></iframe></div></div>
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">2 · A 375 px</span><div class="specimen-stage specimen-stage--page"><iframe class="specimen-viewport specimen-viewport--tall" src="rg-floor-chi-sei.html" title="Chi sei, 375 px" loading="lazy"></iframe></div></div>
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">3 · «Non ci sei?» aperto — il campo da 64 e «Aggiungi»</span><div class="specimen-stage specimen-stage--page">
+            <section class="rg-floor-who" aria-labelledby="spec-chi-sei">
+              <h3 class="rg-floor-who__title" id="spec-chi-sei">Chi sei?</h3>
+              <ul class="rg-floor-who__names">
+                <li><button class="rg-floor-who__name rg-floor-who__name--current" type="button" aria-current="true">Marco</button></li>
+                <li><button class="rg-floor-who__name" type="button">Luca</button></li>
+              </ul>
+              <details class="rg-floor-who__add" open>
+                <summary><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-aggiungi"></use></svg>Non ci sei? Scrivi il tuo nome</summary>
+                <div class="rg-floor-who__new">
+                  <label class="rg-u-visually-hidden" for="spec-nome-nuovo">Il tuo nome</label>
+                  <input class="rg-input" id="spec-nome-nuovo" autocomplete="off" autocapitalize="words" placeholder="Il tuo nome">
+                  <button class="rg-button rg-button--primary" type="button">Aggiungi</button>
+                </div>
+              </details>
+              <p class="rg-floor-who__note">Il nome scritto qui resta nell’elenco di questo tablet.</p>
+            </section>
+          </div></div>
+        </div>
+      </section>
+      <section class="specimen-section" id="floor-neighbors">
+        <div class="specimen-section__head"><span class="specimen-section__index">70</span><h2>Prima e dopo (proposta 1.59.0)</h2><p><code class="rg-mono">rg-floor-neighbors</code>: le due fasi accanto, da leggere — filetto <strong>grigio</strong>. Etichetta maiuscola piccola, la fase a 20, e una nota facoltativa in colore d’avviso, che è una frase e non un colore. Uno sotto l’altro al telefono. Vedi components/floor-neighbors.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">1 · Prima con la nota, dopo senza</span><div class="specimen-stage specimen-stage--page">
+            <div class="rg-floor-neighbors">
+              <div class="rg-floor-neighbors__item"><p class="rg-floor-neighbors__label">Prima</p><p class="rg-floor-neighbors__name">Ricamo · non segnata</p><p class="rg-floor-neighbors__note">Con «Fatta» la segni fatta anche lei</p></div>
+              <div class="rg-floor-neighbors__item"><p class="rg-floor-neighbors__label">Dopo</p><p class="rg-floor-neighbors__name">Sabbiatura e soffiatura</p></div>
+            </div>
+          </div></div>
+        </div>
+      </section>
+      <section class="specimen-section" id="floor-setting">
+        <div class="specimen-section__head"><span class="specimen-section__index">71</span><h2>La riga corta da cambiare (proposta 1.59.0)</h2><p><code class="rg-mono">rg-floor-setting</code> in <code class="rg-mono">rg-floor-settings</code>: etichetta maiuscola piccola, valore a parole in grassetto, «Cambia» a destra alto 56. Filetto <strong>nero</strong>: si cambia qui. Due colonne, una al telefono. Vedi components/floor-setting.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">1 · Scopo e pressa; a destra lo scopo cambiato dal reparto</span><div class="specimen-stage specimen-stage--page">
+            <div class="rg-floor-settings">
+              <div class="rg-floor-setting"><p class="rg-floor-setting__label" id="spec-set-pressa">Pressa</p><p class="rg-floor-setting__value">a cassetto</p><a class="rg-button rg-button--secondary rg-floor-setting__change" href="#floor-setting" aria-describedby="spec-set-pressa">Cambia</a></div>
+              <div class="rg-floor-setting rg-changed"><p class="rg-floor-setting__label" id="spec-set-scopo">Scopo</p><p class="rg-floor-setting__value">rimozione garze</p><a class="rg-button rg-button--secondary rg-floor-setting__change" href="#floor-setting" aria-describedby="spec-set-scopo">Cambia</a><p class="rg-changed__was">era <del>fissaggio</del></p></div>
+            </div>
+          </div></div>
+        </div>
+      </section>
+      <section class="specimen-section" id="floor-card">
+        <div class="specimen-section__head"><span class="specimen-section__index">72</span><h2>Una riga della scheda, a valori grandi (proposta 1.59.0)</h2><p><code class="rg-mono">rg-floor-card</code>: titoletto maiuscolo, valori mono a 36 con l’unità piccola e l’etichetta <strong>sotto</strong>, tre per riga (due al telefono), azione larga sotto. Il valore: normale, <strong>cambiato</strong> (<code class="rg-mono">rg-changed</code> + «era <del>180</del>»), <strong>vuoto</strong> (trattino). La card: <strong>da compilare</strong> (<code class="rg-mono">--todo</code>) e <strong>in modifica</strong> (<code class="rg-mono">--editing</code>, campi da 64 col testo a 20). Vedi components/floor-card.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">1 · Normale, col tempo cambiato dal reparto</span><div class="specimen-stage specimen-stage--page">
+            <section class="rg-floor-card" aria-labelledby="spec-p1">
+              <h3 class="rg-floor-card__title" id="spec-p1">Pressata 1 · davanti</h3>
+              <dl class="rg-floor-card__values">
+                <div class="rg-floor-card__value"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number">155<span class="rg-floor-card__unit">°C</span></dd></div>
+                <div class="rg-floor-card__value"><dt class="rg-floor-card__label">pressione</dt><dd class="rg-floor-card__number">0,6<span class="rg-floor-card__unit">bar</span></dd></div>
+                <div class="rg-floor-card__value rg-changed"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number">200<span class="rg-floor-card__unit">s</span></dd><dd class="rg-changed__was">era <del>180</del></dd></div>
+              </dl>
+              <div class="rg-floor-card__actions"><a class="rg-button rg-button--secondary" href="#floor-card" aria-describedby="spec-p1">Cambia</a></div>
+            </section>
+          </div></div>
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">2 · Da compilare — la scheda non ha i valori</span><div class="specimen-stage specimen-stage--page">
+            <section class="rg-floor-card rg-floor-card--todo" aria-labelledby="spec-p2">
+              <h3 class="rg-floor-card__title" id="spec-p2">Pressata 2 · dietro</h3>
+              <p class="rg-floor-card__alert"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>La scheda non ha i valori: scrivili tu.</p>
+              <dl class="rg-floor-card__values">
+                <div class="rg-floor-card__value rg-floor-card__value--empty"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">°C</span></dd></div>
+                <div class="rg-floor-card__value rg-floor-card__value--empty"><dt class="rg-floor-card__label">pressione</dt><dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">bar</span></dd></div>
+                <div class="rg-floor-card__value rg-floor-card__value--empty"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">s</span></dd></div>
+              </dl>
+              <div class="rg-floor-card__actions"><a class="rg-button rg-button--primary" href="#floor-card" aria-describedby="spec-p2">Scrivi i valori</a></div>
+            </section>
+          </div></div>
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">3 · In modifica — campi da 64, testo a 20, «Annulla» e «Salva»</span><div class="specimen-stage specimen-stage--page">
+            <section class="rg-floor-card rg-floor-card--editing" aria-labelledby="spec-p2e">
+              <h3 class="rg-floor-card__title" id="spec-p2e">Pressata 2 · dietro</h3>
+              <form class="rg-floor-card__form" action="#floor-card" onsubmit="return false">
+                <div class="rg-floor-card__fields">
+                  <div class="rg-field"><label class="rg-field__label" for="spec-p2-t">temperatura</label><div class="rg-field-with-unit"><input class="rg-input rg-input--numeric" id="spec-p2-t" inputmode="decimal" value="160"><span>°C</span></div></div>
+                  <div class="rg-field"><label class="rg-field__label" for="spec-p2-p">pressione</label><div class="rg-field-with-unit"><input class="rg-input rg-input--numeric" id="spec-p2-p" inputmode="decimal" value="0,6"><span>bar</span></div></div>
+                  <div class="rg-field"><label class="rg-field__label" for="spec-p2-s">tempo</label><div class="rg-field-with-unit"><input class="rg-input rg-input--numeric" id="spec-p2-s" inputmode="decimal"><span>s</span></div></div>
+                  <div class="rg-field"><label class="rg-field__label" for="spec-p2-l">lato</label><select class="rg-select" id="spec-p2-l"><option>davanti</option><option selected>dietro</option></select></div>
+                </div>
+                <div class="rg-floor-card__actions"><a class="rg-button rg-button--secondary" href="#floor-card">Annulla</a><button class="rg-button rg-button--primary" type="submit">Salva</button></div>
+              </form>
+            </section>
+          </div></div>
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">4 · Svuotato dal reparto — cambiato e vuoto insieme</span><div class="specimen-stage specimen-stage--page">
+            <section class="rg-floor-card" aria-labelledby="spec-p3">
+              <h3 class="rg-floor-card__title" id="spec-p3">Pressata 1 · davanti</h3>
+              <dl class="rg-floor-card__values">
+                <div class="rg-floor-card__value"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number">155<span class="rg-floor-card__unit">°C</span></dd></div>
+                <div class="rg-floor-card__value rg-floor-card__value--empty rg-changed"><dt class="rg-floor-card__label">pressione</dt><dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">bar</span></dd><dd class="rg-changed__was">era <del>0,6</del></dd></div>
+                <div class="rg-floor-card__value"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number">180<span class="rg-floor-card__unit">s</span></dd></div>
+              </dl>
+              <div class="rg-floor-card__actions"><a class="rg-button rg-button--secondary" href="#floor-card" aria-describedby="spec-p3">Cambia</a></div>
+            </section>
+          </div></div>
+        </div>
+      </section>
+      <section class="specimen-section" id="floor-locked">
+        <div class="specimen-section__head"><span class="specimen-section__index">73</span><h2>Scritto altrove, chiuso (proposta 1.59.0)</h2><p><code class="rg-mono">rg-floor-locked</code>: dati che la fase usa ma non scrive. <strong>Tratteggio</strong>, tutto in grigio, titolo con la provenienza, «Modifica» discreto a destra (bersaglio da 56), tabellina nome / valore mono a destra. Vedi components/floor-locked.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">1 · Misure delle parti, dal ricamo</span><div class="specimen-stage specimen-stage--page">
+            <section class="rg-floor-locked" aria-labelledby="spec-misure">
+              <div class="rg-floor-locked__head"><h3 class="rg-floor-locked__title" id="spec-misure">Misure delle parti · dal ricamo</h3><a class="rg-floor-locked__edit" href="#floor-locked" aria-describedby="spec-misure">Modifica</a></div>
+              <table class="rg-floor-locked__table"><tbody>
+                <tr><th scope="row">DAVANTI - DIETRO</th><td>46,7 × 85,4 cm</td></tr>
+                <tr><th scope="row">LATO · 2 pezzi</th><td>19,8 × 34,4 cm</td></tr>
+                <tr><th scope="row">TASCA DAVANTI</th><td>27,3 × 22,2 cm</td></tr>
+                <tr><th scope="row">e altre 2 parti</th><td></td></tr>
+              </tbody></table>
+            </section>
+          </div></div>
+        </div>
+      </section>
+      <section class="specimen-section" id="changed">
+        <div class="specimen-section__head"><span class="specimen-section__index">74</span><h2>Il cambiato dal reparto (proposta 1.59.0)</h2><p>Un segno solo, <code class="rg-mono">rg-changed</code> + <code class="rg-mono">rg-changed__was</code>, e un token solo, <code class="rg-mono">--rg-color-changed</code>: fondo e filetto ne sono derivati. Lo portano la card del tablet e il foglio dell’ufficio, quindi il giallo è lo stesso per costruzione. Mai da solo: «era <del>180</del>» o «era vuoto». Vedi components/changed.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell"><span class="specimen-label">1 · I tre valori del token</span><div class="specimen-stage"><div class="rg-swatches"><div class="rg-swatch"><div class="rg-swatch__color" style="--swatch:var(--rg-color-changed)"></div><div class="rg-swatch__name">changed</div><div class="rg-swatch__value">#F2C200</div></div><div class="rg-swatch"><div class="rg-swatch__color" style="--swatch:var(--rg-color-changed-fill)"></div><div class="rg-swatch__name">changed-fill</div><div class="rg-swatch__value">25% · #FCF0BF</div></div><div class="rg-swatch"><div class="rg-swatch__color" style="--swatch:var(--rg-color-changed-edge)"></div><div class="rg-swatch__name">changed-edge</div><div class="rg-swatch__value">65% · #9D7E00</div></div></div></div></div>
+          <div class="specimen-cell"><span class="specimen-label">2 · Accanto all’ambito: campitura piena col contorno nero contro fondo chiaro col filetto e la parola</span><div class="specimen-stage specimen-column"><span class="rg-scope-mark">Tutto il prodotto</span><dl class="rg-change-sheet__cells" style="--rg-change-sheet-cols: 1"><div class="rg-change-sheet__cell rg-changed"><dt class="rg-change-sheet__label">Tempo</dt><dd class="rg-change-sheet__value">200 s</dd><dd class="rg-changed__was">era <del>180 s</del></dd></div></dl></div></div>
+          <div class="specimen-cell"><span class="specimen-label">3 · In bianco e nero — restano il filetto scuro e la parola</span><div class="specimen-stage specimen-stage--grayscale specimen-column"><span class="rg-scope-mark">Tutto il prodotto</span><dl class="rg-change-sheet__cells" style="--rg-change-sheet-cols: 1"><div class="rg-change-sheet__cell rg-changed"><dt class="rg-change-sheet__label">Tempo</dt><dd class="rg-change-sheet__value">200 s</dd><dd class="rg-changed__was">era <del>180 s</del></dd></div></dl></div></div>
+        </div>
+      </section>
+      <section class="specimen-section" id="change-sheet">
+        <div class="specimen-section__head"><span class="specimen-section__index">75</span><h2>Il foglio dei cambi, per l’ufficio (proposta 1.59.0)</h2><p><code class="rg-mono">rg-change-sheet</code>: la fase intera al computer. Testata con chi l’ha fatta e quando, legenda, una riga per riga della scheda (nome maiuscolo a sinistra, celle in quattro colonne fisse), le celle cambiate con <strong>lo stesso giallo</strong> del tablet e «era …», le righe senza cambi in grigio; piede con «Scrivi al reparto» e «Ho visto i cambi». Al telefono le celle vanno a capo. Vedi components/change-sheet.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">1 · Pressatura: tempo cambiato nella pressata 1, pressata 2 scritta tutta dal reparto, misure uguali</span><div class="specimen-stage specimen-stage--page">
+            <section class="rg-change-sheet" aria-labelledby="spec-cambi">
+              <header class="rg-change-sheet__head"><h3 class="rg-change-sheet__title" id="spec-cambi">Pressatura · fase 2 · MAGIC SHOPPER LARGE · OCELOT</h3><p class="rg-change-sheet__meta">fatta da Marco · oggi 10:14</p></header>
+              <ul class="rg-change-sheet__legend"><li class="rg-change-sheet__key rg-change-sheet__key--changed">cambiato dal reparto, sotto com’era</li><li class="rg-change-sheet__key">uguale a prima</li></ul>
+              <div class="rg-change-sheet__row rg-change-sheet__row--same"><p class="rg-change-sheet__name">Parametri</p><dl class="rg-change-sheet__cells"><div class="rg-change-sheet__cell"><dt class="rg-change-sheet__label">Scopo</dt><dd class="rg-change-sheet__value">rimozione garze</dd></div><div class="rg-change-sheet__cell"><dt class="rg-change-sheet__label">Pressa</dt><dd class="rg-change-sheet__value">a cassetto</dd></div></dl></div>
+              <div class="rg-change-sheet__row"><p class="rg-change-sheet__name">Pressata 1 · davanti</p><dl class="rg-change-sheet__cells"><div class="rg-change-sheet__cell"><dt class="rg-change-sheet__label">Temperatura</dt><dd class="rg-change-sheet__value">155 °C</dd></div><div class="rg-change-sheet__cell"><dt class="rg-change-sheet__label">Pressione</dt><dd class="rg-change-sheet__value">0,6 bar</dd></div><div class="rg-change-sheet__cell rg-changed"><dt class="rg-change-sheet__label">Tempo</dt><dd class="rg-change-sheet__value">200 s</dd><dd class="rg-changed__was">era <del>180 s</del></dd></div></dl></div>
+              <div class="rg-change-sheet__row"><p class="rg-change-sheet__name">Pressata 2 · dietro</p><dl class="rg-change-sheet__cells"><div class="rg-change-sheet__cell rg-changed"><dt class="rg-change-sheet__label">Temperatura</dt><dd class="rg-change-sheet__value">160 °C</dd><dd class="rg-changed__was">era vuoto</dd></div><div class="rg-change-sheet__cell rg-changed"><dt class="rg-change-sheet__label">Pressione</dt><dd class="rg-change-sheet__value">0,6 bar</dd><dd class="rg-changed__was">era vuoto</dd></div><div class="rg-change-sheet__cell rg-changed"><dt class="rg-change-sheet__label">Tempo</dt><dd class="rg-change-sheet__value">150 s</dd><dd class="rg-changed__was">era vuoto</dd></div></dl></div>
+              <div class="rg-change-sheet__row rg-change-sheet__row--same"><p class="rg-change-sheet__name">Misure · dal ricamo</p><dl class="rg-change-sheet__cells"><div class="rg-change-sheet__cell"><dt class="rg-change-sheet__label">DAVANTI - DIETRO</dt><dd class="rg-change-sheet__value">46,7 × 85,4</dd></div><div class="rg-change-sheet__cell"><dt class="rg-change-sheet__label">LATO · 2</dt><dd class="rg-change-sheet__value">19,8 × 34,4</dd></div><div class="rg-change-sheet__cell"><dt class="rg-change-sheet__label">TASCA DAVANTI</dt><dd class="rg-change-sheet__value">27,3 × 22,2</dd></div><div class="rg-change-sheet__cell"><dt class="rg-change-sheet__label">e altre 2</dt><dd class="rg-change-sheet__value">uguali</dd></div></dl></div>
+              <footer class="rg-change-sheet__foot"><p class="rg-change-sheet__note">Quello che scrive il reparto è giusto ed è già sulla scheda. «Ho visto» spegne il giallo e scrive chi ha guardato.</p><div class="rg-change-sheet__actions"><a class="rg-button rg-button--secondary" href="#change-sheet">Scrivi al reparto</a><button class="rg-button rg-button--primary" type="button"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-conferma"></use></svg>Ho visto i cambi</button></div></footer>
+            </section>
+          </div></div>
+        </div>
+      </section>
+      <section class="specimen-section" id="change-notice">
+        <div class="specimen-section__head"><span class="specimen-section__index">76</span><h2>L’avviso sottile nel prodotto (proposta 1.59.0)</h2><p><code class="rg-mono">rg-change-notice</code>: <strong>una riga</strong>, tutta collegamento, al posto del riquadro di <code class="rg-mono">rg-proposal-notice</code> quando c’è solo da guardare. Pallino giallo, fase in grassetto, il resto in grigio, «Guarda ›» a destra. Più fasi: <code class="rg-mono">rg-change-notice-list</code>. Vedi components/change-notice.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">1 · Una fase, poi due fasi in elenco</span><div class="specimen-stage specimen-stage--page specimen-column">
+            <a class="rg-change-notice" href="#change-sheet"><span class="rg-change-notice__dot" aria-hidden="true"></span><span class="rg-change-notice__phase">Pressatura</span><span class="rg-change-notice__text">DAVANTI - DIETRO · 4 valori cambiati dal reparto · Marco, oggi 10:14</span><span class="rg-change-notice__go">Guarda<svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-apri"></use></svg></span></a>
+            <ul class="rg-change-notice-list">
+              <li><a class="rg-change-notice" href="#change-sheet"><span class="rg-change-notice__dot" aria-hidden="true"></span><span class="rg-change-notice__phase">Ricamo</span><span class="rg-change-notice__text">DAVANTI - DIETRO · 1 valore cambiato dal reparto · Giulia, ieri 16:40</span><span class="rg-change-notice__go">Guarda<svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-apri"></use></svg></span></a></li>
+              <li><a class="rg-change-notice" href="#change-sheet"><span class="rg-change-notice__dot" aria-hidden="true"></span><span class="rg-change-notice__phase">Pressatura</span><span class="rg-change-notice__text">tutto il prodotto · 4 valori cambiati dal reparto · Marco, oggi 10:14</span><span class="rg-change-notice__go">Guarda<svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-apri"></use></svg></span></a></li>
+            </ul>
+          </div></div>
+        </div>
       </section>
     </main>
   </div>

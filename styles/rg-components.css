@@ -3529,3 +3529,252 @@ a.rg-icon-button { text-decoration: none; }
   .rg-hotspots__line { color: var(--rg-color-black); }
 }
 @media print { .rg-hotspots__layer, .rg-hotspots__preview { display: none !important; } }
+
+/* ==========================================================================================
+   IL TABLET DI REPARTO (proposta 1.59.0) — rg-floor e la sua famiglia
+   ==========================================================================================
+   La schermata che chi lavora apre dal QR del fascicolo, su un tablet in verticale (~820 px) portato in
+   giro per il reparto, o sul telefono (375). Pilota: Pressatura. Bozza approvata da Lorenzo il 01/12.
+   Quattro regole valgono per tutta la famiglia, e sono il motivo per cui non bastavano i componenti
+   d'ufficio:
+   1) BERSAGLI DA UN CENTIMETRO. Si tocca col dito, in piedi, spesso di fretta: 56-64 px (~1 cm) e non
+      i 40/44 delle regole §11. 64 = --rg-space-16; 76 la barra delle azioni; 88 i nomi.
+   2) POCHE SCRITTE, VALORI GRANDI. Il valore e il soggetto (mono 36), l'etichetta gli sta sotto, piccola.
+   3) FONDO NEUTRO, COLORE SOLO PER CIO CHE E CAMBIATO O MANCA. Il giallo del cambiato (rg-changed, col
+      token --rg-color-changed) e il filetto d'avviso di «da compilare». Nient'altro e colorato.
+   4) TRE LINEE, TRE SIGNIFICATI. Filetto NERO = si cambia qui (rg-floor-setting, rg-floor-card); filetto
+      GRIGIO = si legge (rg-floor-neighbors); TRATTEGGIO = scritto altrove, chiuso (rg-floor-locked).
+   Nome: «floor» come shop floor, il reparto produttivo. rg-dept-* resta il segno del reparto (fascia,
+   tessera), che e un'altra cosa. */
+
+/* ── IL CAMBIATO: rg-changed — sta IN FONDO alla famiglia, vedi l'ultimo blocco. ── */
+
+/* ── LA SCHERMATA: rg-floor ─────────────────────────────────────────────────────────────────────────
+   Quattro pezzi in colonna: __bar (scura, ferma in alto: la fase e chi lavora), __product (foto, titolo,
+   una riga), __body (il lavoro), __actions (ferma in FONDO: l'azione principale larga a destra, sotto il
+   pollice). La barra in fondo e position: fixed, non sticky: la schermata e la pagina intera e la barra
+   non deve mai andarsene. Il corpo le lascia lo spazio (padding-bottom della schermata, solo se la barra
+   c'e) e il documento riserva la stessa altezza a un campo raggiunto col Tab (scroll-padding, WCAG 2.4.11). */
+.rg-floor { --rg-floor-action: calc(var(--rg-space-16) + var(--rg-space-3)); display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; color: var(--rg-color-text-primary); background: var(--rg-color-background); }
+.rg-floor:has(> .rg-floor__actions) { padding-bottom: calc(var(--rg-floor-action) + 2 * var(--rg-space-4) + var(--rg-border-hairline) + var(--rg-space-4) + env(safe-area-inset-bottom)); }
+:root:has(.rg-floor__actions) { scroll-padding-block-end: calc(var(--rg-space-16) + var(--rg-space-3) + 3 * var(--rg-space-4)); }
+/* La barra in alto: nero pieno come rg-topbar, ferma. Il fuoco qui e BIANCO: un anello nero su nero
+   non si vedrebbe (regole §11: focus visibile nero/bianco). */
+.rg-floor__bar { position: sticky; top: 0; z-index: var(--rg-z-sticky); display: flex; align-items: center; gap: var(--rg-space-3); min-height: calc(var(--rg-space-16) + var(--rg-space-2)); padding: var(--rg-space-2) var(--rg-space-6); color: var(--rg-color-white); background: var(--rg-color-black); }
+.rg-floor__bar :focus-visible { outline-color: var(--rg-color-white); }
+.rg-floor__back { display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: calc(var(--rg-space-12) + var(--rg-space-2)); min-height: calc(var(--rg-space-12) + var(--rg-space-2)); margin-inline-start: calc(-1 * var(--rg-space-3)); color: inherit; text-decoration: none; border-radius: var(--rg-radius-md); }
+.rg-floor__back > .rg-icon { --rg-icon-size: var(--rg-space-6); }
+.rg-floor__back:hover { background: var(--rg-color-neutral-800); }
+/* Nome della fase in grassetto, «fase 2 di 10» accanto in tondo e piu chiaro (neutral-200 sul nero 15,6:1). */
+.rg-floor__phase { flex: 1 1 auto; min-width: 0; margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-heading); letter-spacing: var(--rg-letter-label); text-transform: uppercase; overflow-wrap: anywhere; }
+.rg-floor__step { margin-inline-start: var(--rg-space-2); color: var(--rg-color-neutral-200); font-weight: var(--rg-weight-regular); white-space: nowrap; }
+/* Chi lavora: un collegamento col nome, che porta a «Chi sei?». La freccia in giu la disegna il DS
+   (due filetti, come il chevron di rg-list-row--link): il set non ha un'icona «apri il menu». */
+.rg-floor__who { display: inline-flex; flex: none; align-items: center; gap: var(--rg-space-3); min-height: calc(var(--rg-space-12) + var(--rg-space-2)); max-width: 50%; padding: 0 var(--rg-space-4); color: var(--rg-color-white); background: transparent; border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-white); border-radius: var(--rg-radius-md); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-medium); text-decoration: none; cursor: pointer; }
+.rg-floor__who::after { content: ""; flex: none; width: var(--rg-space-2); height: var(--rg-space-2); margin-top: calc(-1 * var(--rg-space-1)); border-right: var(--rg-border-strong) var(--rg-border-style) currentColor; border-bottom: var(--rg-border-strong) var(--rg-border-style) currentColor; transform: rotate(45deg); }
+.rg-floor__who:hover { color: var(--rg-color-black); background: var(--rg-color-white); }
+.rg-floor__who-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* La testa del prodotto: foto 88 (rg-thumb ingrandita), titolo 28 grassetto, una riga piccola. */
+.rg-floor__product { display: flex; align-items: center; gap: var(--rg-space-4); padding: var(--rg-space-4) var(--rg-space-6); background: var(--rg-color-surface-raised); border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+.rg-floor__product > .rg-thumb { width: calc(var(--rg-space-16) + var(--rg-space-6)); height: calc(var(--rg-space-16) + var(--rg-space-6)); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+.rg-floor__heading { display: grid; gap: var(--rg-space-1); min-width: 0; }
+.rg-floor__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xl); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
+.rg-floor__meta { margin: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); }
+.rg-floor__body { display: grid; flex: 1 0 auto; align-content: start; gap: var(--rg-space-4); min-width: 0; padding: var(--rg-space-6); }
+/* LA BARRA DELLE AZIONI. Bottoni rg-button alti 76; quello principale (rg-floor__main, di norma
+   rg-button--primary, l'ultimo a destra) prende tutto lo spazio che resta, gli altri sono larghi quanto
+   la parola. Filetto nero sopra, come rg-action-bar: la stacca dal contenuto che le scorre sotto, senza
+   ombra. Sopra il fondo del telefono senza tasto (safe-area, che vale 0 dove non c'e). */
+.rg-floor__actions { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--rg-z-sticky); display: flex; align-items: stretch; gap: var(--rg-space-3); padding: var(--rg-space-4) var(--rg-space-6) calc(var(--rg-space-4) + env(safe-area-inset-bottom)); background: var(--rg-color-surface-raised); border-top: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-strong); }
+/* Le secondarie non si stringono mai (la parola resta intera); si stringe solo la principale, che va a
+   capo fra le parole e, solo se una parola da sola non ci sta, dentro la parola. */
+.rg-floor__actions > .rg-button { flex: none; min-height: var(--rg-floor-action); padding: var(--rg-space-2) var(--rg-space-6); font-size: var(--rg-font-size-lg); line-height: var(--rg-line-height-heading); text-align: center; }
+.rg-floor__actions > .rg-button > .rg-icon { --rg-icon-size: var(--rg-space-6); }
+.rg-floor__actions > .rg-floor__main { flex: 1 1 0; min-width: 0; font-size: var(--rg-font-size-xl); font-weight: var(--rg-weight-bold); overflow-wrap: anywhere; }
+/* AL TELEFONO. Tutto a 16 dai bordi; foto 64 e titolo a 20; la barra resta in fondo e su UNA riga: i
+   bottoni si stringono (min-width 0) e la parola va a capo dentro il bottone invece di sforare. */
+@media (max-width: 680px) {
+  .rg-floor { --rg-floor-action: var(--rg-space-16); }
+  .rg-floor__bar { padding-inline: var(--rg-space-4); }
+  .rg-floor__phase, .rg-floor__who { font-size: var(--rg-font-size-md); }
+  .rg-floor__step { display: block; margin-inline-start: 0; }
+  .rg-floor__product { gap: var(--rg-space-3); padding: var(--rg-space-3) var(--rg-space-4); }
+  .rg-floor__product > .rg-thumb { width: var(--rg-space-16); height: var(--rg-space-16); }
+  .rg-floor__title { font-size: var(--rg-font-size-lg); }
+  .rg-floor__meta { font-size: var(--rg-font-size-sm); }
+  .rg-floor__body { padding: var(--rg-space-4); }
+  .rg-floor__actions { gap: var(--rg-space-2); padding-inline: var(--rg-space-4); }
+  .rg-floor__actions > .rg-button { padding-inline: var(--rg-space-3); font-size: var(--rg-font-size-md); }
+  .rg-floor__actions > .rg-floor__main { font-size: var(--rg-font-size-lg); }
+  /* Con TRE azioni le secondarie perdono l'icona (che e solo un rinforzo, aria-hidden): la parola resta. */
+  .rg-floor__actions:has(> .rg-button:nth-child(3)) > .rg-button:not(.rg-floor__main) > .rg-icon { display: none; }
+}
+
+/* ── PRIMA / DOPO: rg-floor-neighbors ──────────────────────────────────────────────────────────────
+   Le due fasi accanto a questa, da leggere: filetto GRIGIO (si legge, non si cambia qui). La nota sotto
+   e in colore d'avviso (--rg-color-warning, 6,4:1 sul bianco), ma e una frase: il colore non e il
+   segnale. Al telefono uno sotto l'altro. Se il riquadro e un collegamento (<a>), diventa nero
+   all'hover e porta il fuoco globale. */
+.rg-floor-neighbors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rg-space-3); margin: 0; }
+.rg-floor-neighbors__item { display: grid; align-content: start; gap: var(--rg-space-1); min-width: 0; padding: var(--rg-space-3) var(--rg-space-4); color: inherit; text-decoration: none; background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-medium); border-radius: var(--rg-radius-md); }
+a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
+.rg-floor-neighbors__label { margin: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
+.rg-floor-neighbors__name { margin: 0; font-size: var(--rg-font-size-lg); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
+.rg-floor-neighbors__note { margin: 0; color: var(--rg-color-warning); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); }
+@media (max-width: 680px) { .rg-floor-neighbors { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── RIGA CORTA DA CAMBIARE: rg-floor-setting ──────────────────────────────────────────────────────
+   Scopo, tipo di pressa: etichetta, valore a parole e il bottone «Cambia» a destra, alto 56. Filetto
+   NERO: si cambia qui. rg-floor-settings le mette in due colonne (una al telefono). */
+.rg-floor-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rg-space-3); }
+.rg-floor-setting { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label change" "value change"; align-items: center; column-gap: var(--rg-space-3); min-width: 0; padding: var(--rg-space-3) var(--rg-space-3) var(--rg-space-3) var(--rg-space-4); background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-strong); border-radius: var(--rg-radius-md); }
+.rg-floor-setting__label { grid-area: label; align-self: end; margin: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
+.rg-floor-setting__value { grid-area: value; align-self: start; margin: 0; font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
+.rg-floor-setting__change { grid-area: change; min-height: calc(var(--rg-space-12) + var(--rg-space-2)); font-size: var(--rg-font-size-md); }
+/* Cambiato dal reparto: rg-changed sulla riga, e «era …» sotto il valore, nella colonna del testo. */
+.rg-floor-setting > .rg-changed__was { grid-column: 1; margin-top: var(--rg-space-1); font-size: var(--rg-font-size-md); }
+@media (max-width: 680px) { .rg-floor-settings { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── UNA RIGA DELLA SCHEDA: rg-floor-card ──────────────────────────────────────────────────────────
+   «Pressata 1 · davanti»: un titoletto e i suoi VALORI GRANDI, tre per riga (due al telefono), e sotto
+   l'azione larga. Un valore e un <div> dentro un <dl>: <dt> etichetta, <dd> numero con l'unita; il numero
+   sta SOPRA l'etichetta (order), il lettore di schermo legge prima l'etichetta.
+   Stati del valore: normale; CAMBIATO (+ rg-changed e la riga rg-changed__was); VUOTO (--empty: il DS
+   disegna il trattino grigio, l'app scrive «vuoto» nascosto). Stati della card: --todo (la scheda non ha
+   i valori: filetto d'avviso a sinistra e __alert in testa), --editing (al posto dei valori __form, campi
+   da 64 col testo a 20, «Annulla» e «Salva»; filetto nero da 2 px: e la cosa che si sta facendo). */
+.rg-floor-card { display: grid; gap: var(--rg-space-4); min-width: 0; margin: 0; padding: var(--rg-space-4) var(--rg-space-4) var(--rg-space-4) var(--rg-space-6); background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-strong); border-radius: var(--rg-radius-md); }
+.rg-floor-card__title { margin: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-md); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-heading); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
+.rg-floor-card__alert { display: flex; align-items: flex-start; gap: var(--rg-space-2); margin: 0; padding: var(--rg-space-2) var(--rg-space-3); border-left: var(--rg-space-1) var(--rg-border-style) var(--rg-color-warning); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); }
+.rg-floor-card__alert > .rg-icon { --rg-icon-size: calc(var(--rg-space-4) + var(--rg-space-1)); margin-top: calc(var(--rg-space-1) / 2); color: var(--rg-color-warning); }
+.rg-floor-card__values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rg-space-2); margin: 0; }
+.rg-floor-card__value { display: flex; flex-direction: column; min-width: 0; padding: var(--rg-space-2) var(--rg-space-3); border-radius: var(--rg-radius-md); }
+.rg-floor-card__value > dt, .rg-floor-card__value > dd { margin: 0; }
+.rg-floor-card__number { order: 1; color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-2xl); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-tight); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rg-floor-card__unit { margin-inline-start: var(--rg-space-1); color: var(--rg-color-text-secondary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-regular); }
+.rg-floor-card__label { order: 2; margin-top: var(--rg-space-1); color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); }
+.rg-floor-card__value > .rg-changed__was { order: 3; margin-top: var(--rg-space-1); font-size: var(--rg-font-size-md); }
+.rg-floor-card__value--empty .rg-floor-card__number { color: var(--rg-color-text-secondary); font-weight: var(--rg-weight-regular); }
+.rg-floor-card__value--empty .rg-floor-card__number::before { content: "\2014"; content: "\2014" / ""; }
+.rg-floor-card__actions { display: flex; gap: var(--rg-space-3); }
+.rg-floor-card__actions > .rg-button { flex: 1 1 0; min-width: 0; min-height: var(--rg-space-16); font-size: var(--rg-font-size-lg); }
+.rg-floor-card__actions > .rg-button--primary:not(:only-child) { flex-grow: 2; }
+.rg-floor-card--todo { border-left: var(--rg-space-1) var(--rg-border-style) var(--rg-color-warning); }
+.rg-floor-card--editing { outline: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-strong); }
+.rg-floor-card__form { display: grid; gap: var(--rg-space-4); margin: 0; }
+.rg-floor-card__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rg-space-3); }
+.rg-floor-card__fields .rg-field__label { color: var(--rg-color-text-label); font-family: var(--rg-font-body); font-size: var(--rg-font-size-md); font-weight: var(--rg-weight-regular); }
+.rg-floor-card__fields :is(.rg-input, .rg-select) { min-height: var(--rg-space-16); font-size: var(--rg-font-size-lg); }
+/* Il campo con unita prende la colonna intera (la traccia da 12ch di rg-field-with-unit, piu l'unita a 16,
+   sforava la colonna al telefono); l'unita e larga quanto la sua parola. */
+.rg-floor-card__fields .rg-field-with-unit { grid-template-columns: minmax(0, 1fr) auto; }
+.rg-floor-card__fields .rg-field-with-unit > span { min-width: var(--rg-space-12); padding-inline: var(--rg-space-3); font-size: var(--rg-font-size-md); }
+@media (max-width: 680px) {
+  .rg-floor-card { padding-left: var(--rg-space-4); }
+  .rg-floor-card__values, .rg-floor-card__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rg-floor-card__actions > .rg-button { font-size: var(--rg-font-size-md); }
+}
+
+/* ── CHI SEI: rg-floor-who ─────────────────────────────────────────────────────────────────────────
+   I nomi di chi lavora su questo tablet, bottoni da 88 in due colonne, nome a 28 grassetto. Chi ha
+   lavorato per ultimo e PIENO nero (--current, con aria-current): la differenza e di figura, non di
+   tinta. Sotto, un <details>: il bottone TRATTEGGIATO (come rg-chip--add: si aggiunge) che apre il
+   campo e «Aggiungi». La nota piccola in fondo dice che il nome resta. */
+.rg-floor-who { display: grid; gap: var(--rg-space-4); }
+.rg-floor-who__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-2xl); font-weight: var(--rg-weight-heading); line-height: var(--rg-line-height-heading); }
+.rg-floor-who__names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rg-space-3); margin: 0; padding: 0; list-style: none; }
+.rg-floor-who__names > li { display: grid; min-width: 0; }
+.rg-floor-who__name { display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; min-height: calc(var(--rg-space-16) + var(--rg-space-6)); padding: var(--rg-space-2) var(--rg-space-4); color: var(--rg-color-text-primary); background: var(--rg-color-surface-raised); border: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-border-strong); border-radius: var(--rg-radius-lg); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xl); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-heading); text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; }
+.rg-floor-who__name:hover { background: var(--rg-color-neutral-50); }
+.rg-floor-who__name--current, .rg-floor-who__name[aria-current="true"] { color: var(--rg-color-white); background: var(--rg-color-black); }
+.rg-floor-who__name--current:hover, .rg-floor-who__name[aria-current="true"]:hover { background: var(--rg-color-neutral-800); }
+.rg-floor-who__add > summary { display: flex; align-items: center; justify-content: center; gap: var(--rg-space-2); min-height: calc(var(--rg-space-16) + var(--rg-space-3)); padding: var(--rg-space-2) var(--rg-space-4); color: var(--rg-color-text-secondary); background: var(--rg-color-surface-raised); border: var(--rg-border-strong) dashed var(--rg-color-border-medium); border-radius: var(--rg-radius-lg); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); text-align: center; list-style: none; cursor: pointer; }
+.rg-floor-who__add > summary::-webkit-details-marker { display: none; }
+.rg-floor-who__add > summary:hover, .rg-floor-who__add[open] > summary { color: var(--rg-color-text-primary); border-color: var(--rg-color-black); }
+.rg-floor-who__add > summary > .rg-icon { --rg-icon-size: var(--rg-space-6); }
+.rg-floor-who__new { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--rg-space-3); margin: var(--rg-space-3) 0 0; }
+.rg-floor-who__new > .rg-input { min-height: var(--rg-space-16); font-size: var(--rg-font-size-lg); }
+.rg-floor-who__new > .rg-button { min-height: var(--rg-space-16); padding-inline: var(--rg-space-6); font-size: var(--rg-font-size-lg); }
+.rg-floor-who__note { margin: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); }
+@media (max-width: 680px) {
+  .rg-floor-who__title { font-size: var(--rg-font-size-xl); }
+  .rg-floor-who__name { min-height: calc(var(--rg-space-16) + var(--rg-space-2)); font-size: var(--rg-font-size-lg); }
+  .rg-floor-who__new { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── SCRITTO ALTROVE, CHIUSO: rg-floor-locked ──────────────────────────────────────────────────────
+   Dati che questa fase usa ma non scrive («Misure delle parti · dal ricamo»): TRATTEGGIO, tutto in
+   grigio, valori mono allineati a destra. Si cambiano solo con un gesto in piu, il link discreto
+   «Modifica»: piccolo a vedersi, ma il bersaglio e alto 56. Fondo bianco come le altre card (una
+   superficie rientrante non si posa sul fondo di pagina, regole §6): il «chiuso» lo dicono il
+   tratteggio, il grigio e il titolo. Un'icona davanti al titolo (__title > .rg-icon) e prevista. */
+.rg-floor-locked { display: grid; gap: var(--rg-space-2); min-width: 0; margin: 0; padding: var(--rg-space-3) var(--rg-space-4) var(--rg-space-4); background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) dashed var(--rg-color-border-medium); border-radius: var(--rg-radius-md); }
+.rg-floor-locked__head { display: flex; align-items: center; justify-content: space-between; gap: var(--rg-space-3); }
+.rg-floor-locked__title { display: flex; align-items: center; gap: var(--rg-space-2); min-width: 0; margin: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
+.rg-floor-locked__edit { display: inline-flex; flex: none; align-items: center; min-height: calc(var(--rg-space-12) + var(--rg-space-2)); margin-inline-end: calc(-1 * var(--rg-space-2)); padding-inline: var(--rg-space-2); color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); text-decoration: underline; text-underline-offset: var(--rg-space-1); }
+.rg-floor-locked__edit:hover { color: var(--rg-color-text-primary); }
+.rg-floor-locked__table { width: 100%; border-collapse: collapse; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); }
+.rg-floor-locked__table :is(th, td) { padding: var(--rg-space-1) 0; font-weight: var(--rg-weight-regular); text-align: left; vertical-align: baseline; }
+.rg-floor-locked__table td { padding-inline-start: var(--rg-space-3); font-family: var(--rg-font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* ── IL FOGLIO DEI CAMBI DI UNA FASE, PER L'UFFICIO: rg-change-sheet ───────────────────────────────
+   Al computer, alla larghezza della piattaforma. La fase INTERA, non una scheda per valore: testata
+   (titolo + «fatta da Marco · oggi 10:14»), legenda, una riga per riga della scheda (nome a sinistra,
+   maiuscolo piccolo; celle a destra), piede con una frase e i bottoni. Le celle cambiate portano
+   rg-changed, lo STESSO segno del tablet; le righe senza cambi (--same) vanno in grigio. Le celle stanno
+   in quattro colonne fisse, cosi si allineano da una riga all'altra (--rg-change-sheet-cols per
+   cambiarne il numero); al telefono il nome va sopra e le celle in due colonne. */
+.rg-change-sheet { --rg-change-sheet-cols: 4; min-width: 0; background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-medium); border-radius: var(--rg-radius-md); }
+.rg-change-sheet__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--rg-space-2) var(--rg-space-4); padding: var(--rg-space-4) var(--rg-space-6); border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+.rg-change-sheet__title { min-width: 0; margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
+.rg-change-sheet__meta { margin: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); }
+.rg-change-sheet__legend { display: flex; flex-wrap: wrap; gap: var(--rg-space-2) var(--rg-space-6); margin: 0; padding: var(--rg-space-3) var(--rg-space-6); color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); list-style: none; border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+.rg-change-sheet__key { display: inline-flex; align-items: center; gap: var(--rg-space-2); }
+.rg-change-sheet__key::before { content: ""; flex: none; width: var(--rg-space-4); height: var(--rg-space-4); background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-medium); border-radius: var(--rg-radius-sm); }
+.rg-change-sheet__key--changed::before { background: var(--rg-color-changed-fill); border: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-changed-edge); }
+.rg-change-sheet__row { display: grid; grid-template-columns: calc(var(--rg-space-24) * 2 + var(--rg-space-2)) minmax(0, 1fr); align-items: stretch; border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+.rg-change-sheet__name { align-self: center; margin: 0; padding: var(--rg-space-3) var(--rg-space-6); color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; overflow-wrap: anywhere; }
+.rg-change-sheet__cells { display: grid; grid-template-columns: repeat(var(--rg-change-sheet-cols), minmax(0, 1fr)); margin: 0; }
+.rg-change-sheet__cell { display: grid; align-content: start; gap: var(--rg-space-1); min-width: 0; padding: var(--rg-space-3) var(--rg-space-4); }
+.rg-change-sheet__cell > dt, .rg-change-sheet__cell > dd { margin: 0; }
+.rg-change-sheet__label { color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); line-height: var(--rg-line-height-technical); }
+.rg-change-sheet__value { color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-lg); line-height: var(--rg-line-height-heading); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rg-change-sheet__row--same .rg-change-sheet__value { color: var(--rg-color-text-secondary); }
+.rg-change-sheet__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rg-space-3) var(--rg-space-6); padding: var(--rg-space-4) var(--rg-space-6); }
+.rg-change-sheet__note { flex: 1 1 calc(var(--rg-space-24) * 3); max-width: 60ch; margin: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); }
+.rg-change-sheet__actions { display: flex; flex-wrap: wrap; gap: var(--rg-space-3); }
+@media (max-width: 680px) {
+  .rg-change-sheet__head, .rg-change-sheet__legend, .rg-change-sheet__foot { padding-inline: var(--rg-space-4); }
+  .rg-change-sheet__row { grid-template-columns: minmax(0, 1fr); }
+  .rg-change-sheet__name { padding: var(--rg-space-3) var(--rg-space-4) 0; }
+  .rg-change-sheet__cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rg-change-sheet__actions, .rg-change-sheet__actions > .rg-button { flex: 1 1 auto; }
+}
+
+/* ── AVVISO SOTTILE NEL PRODOTTO: rg-change-notice ─────────────────────────────────────────────────
+   UNA riga-link al posto del riquadro di rg-proposal-notice, quando c'e solo da guardare e non da
+   decidere: pallino giallo, nome della fase in grassetto, il resto in grigio («4 valori cambiati dal
+   reparto · Marco, oggi 10:14»), «Guarda ›» a destra. Tutta la riga e il collegamento, al foglio dei
+   cambi. Filetto sinistro nel filetto del cambiato. Piu fasi: una riga per fase in rg-change-notice-list. */
+.rg-change-notice-list { display: grid; gap: var(--rg-space-2); margin: 0; padding: 0; list-style: none; }
+.rg-change-notice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-space-1) var(--rg-space-3); min-height: var(--rg-space-12); padding: var(--rg-space-2) var(--rg-space-4); color: var(--rg-color-text-secondary); text-decoration: none; background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); border-left: var(--rg-space-1) var(--rg-border-style) var(--rg-color-changed-edge); border-radius: var(--rg-radius-md); font-size: var(--rg-font-size-sm); }
+.rg-change-notice:hover { border-color: var(--rg-color-black); border-left-color: var(--rg-color-changed-edge); }
+.rg-change-notice:focus-visible { outline: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-focus); outline-offset: var(--rg-border-strong); }
+.rg-change-notice__dot { flex: none; width: var(--rg-space-3); height: var(--rg-space-3); background: var(--rg-color-changed); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-changed-edge); border-radius: 50%; }
+.rg-change-notice__phase { color: var(--rg-color-text-primary); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-md); font-weight: var(--rg-weight-bold); }
+.rg-change-notice__text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.rg-change-notice__go { display: inline-flex; flex: none; align-items: center; gap: var(--rg-space-1); margin-inline-start: auto; color: var(--rg-color-text-secondary); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-md); }
+.rg-change-notice:hover .rg-change-notice__go { color: var(--rg-color-text-primary); text-decoration: underline; text-underline-offset: var(--rg-space-1); }
+@media (pointer: coarse) { .rg-change-notice { min-height: calc(var(--rg-space-12) + var(--rg-space-2)); } }
+
+/* ── IL CAMBIATO: rg-changed (proposta 1.59.0) ─────────────────────────────────────────────────────
+   UN segno solo per «questo valore l'ha cambiato il reparto», sul tablet (rg-floor-card) e nel foglio
+   dei cambi dell'ufficio (rg-change-sheet): stessa classe, quindi stesso giallo per costruzione. Fondo
+   chiaro + filetto da 2 px (outline con offset negativo: non sposta niente, e in forced-colors resta una
+   linea di sistema) + la riga «era <del>180</del>» sotto. La riga non e facoltativa: e lei a dire il
+   cambio a chi non vede il giallo. «era vuoto» se prima non c'era niente (senza <del>).
+   STA IN FONDO di proposito: si posa su contenitori che hanno un fondo loro (rg-floor-setting e bianco)
+   e, a parita di peso, deve vincere lui. */
+.rg-changed { background: var(--rg-color-changed-fill); outline: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-changed-edge); outline-offset: calc(-1 * var(--rg-border-strong)); }
+.rg-changed__was { margin: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-body); font-size: var(--rg-font-size-sm); line-height: var(--rg-line-height-technical); }
+.rg-changed__was del { font-family: var(--rg-font-mono); font-variant-numeric: tabular-nums; text-decoration-thickness: var(--rg-border-hairline); }

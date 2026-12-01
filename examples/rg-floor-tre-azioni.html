@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RG — tablet di reparto: tre azioni in fondo</title>
+  <!-- Base RG importata nello stesso ordine richiesto alle applicazioni. Qui NON c'e CSS locale.
+       La barra delle azioni del tablet di reparto (proposta 1.59.0) con la TERZA azione facoltativa
+       («Pausa», nel ricamo), e un valore che dentro una card in modifica. Si guarda a 375 px: i tre
+       bottoni stanno su una riga e la parola va a capo dentro il bottone invece di sforare.
+       «Pausa» e senza icona: il set rg-icons non ha ancora la pausa. -->
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles/rg-core.css">
+  <link rel="stylesheet" href="../styles/rg-typography.css">
+  <link rel="stylesheet" href="../styles/rg-components.css">
+  <link rel="stylesheet" href="../styles/rg-layout.css">
+  <link rel="stylesheet" href="../styles/rg-utilities.css">
+</head>
+<body>
+<div class="rg-floor">
+
+  <header class="rg-floor__bar">
+    <a class="rg-floor__back" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-indietro"></use></svg><span class="rg-u-visually-hidden">Tutte le fasi</span></a>
+    <p class="rg-floor__phase">Ricamo<span class="rg-floor__step">fase 1 di 10</span></p>
+    <a class="rg-floor__who" href="rg-floor-chi-sei.html"><span class="rg-u-visually-hidden">Chi lavora: </span><span class="rg-floor__who-name">Giulia</span></a>
+  </header>
+
+  <div class="rg-floor__product">
+    <img class="rg-thumb" src="rg-floor-prodotto.svg" alt="">
+    <div class="rg-floor__heading">
+      <h1 class="rg-floor__title">MAGIC SHOPPER LARGE · OCELOT</h1>
+      <p class="rg-floor__meta">DAVANTI - DIETRO · 31 stop</p>
+    </div>
+  </div>
+
+  <main class="rg-floor__body">
+    <section class="rg-floor-card rg-floor-card--editing" aria-labelledby="stop-22">
+      <h2 class="rg-floor-card__title" id="stop-22">Stop 22 · ago 70</h2>
+      <form class="rg-floor-card__form" method="post" action="#">
+        <div class="rg-floor-card__fields">
+          <div class="rg-field">
+            <label class="rg-field__label" for="st-vel">velocità</label>
+            <div class="rg-field-with-unit"><input class="rg-input rg-input--numeric" id="st-vel" name="velocita" inputmode="decimal" value="750"><span>p/min</span></div>
+          </div>
+          <div class="rg-field">
+            <label class="rg-field__label" for="st-pmi">punto morto inf.</label>
+            <input class="rg-input rg-input--numeric" id="st-pmi" name="pmi" inputmode="decimal" value="1,9">
+          </div>
+          <div class="rg-field">
+            <label class="rg-field__label" for="st-tip">tipologia ago</label>
+            <select class="rg-select" id="st-tip" name="tipologia"><option>70</option><option selected>75</option><option>90</option></select>
+          </div>
+        </div>
+        <div class="rg-floor-card__actions">
+          <a class="rg-button rg-button--secondary" href="#">Annulla</a>
+          <button class="rg-button rg-button--primary" type="submit">Salva</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="rg-floor__actions">
+    <a class="rg-button rg-button--outline" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Problema</a>
+    <button class="rg-button rg-button--secondary" type="button">Pausa</button>
+    <button class="rg-button rg-button--primary rg-floor__main" type="button">Fine ricamo</button>
+  </div>
+
+</div>
+</body>
+</html>

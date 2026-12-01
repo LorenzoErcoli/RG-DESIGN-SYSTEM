@@ -128,6 +128,26 @@ mai azione/navigazione/focus/testo/stato, mai da solo, testo nero in coppia col 
   il segno d'ambito sul foglio dice l'opposto: un timbro somigliante accanto invita l'inferenza
   sbagliata. Il gemellaggio è un fatto d'ufficio e vive a schermo.
 
+### Il colore del cambiato (proposta 1.59.0)
+
+`--rg-color-changed` dice **«questo valore l'ha cambiato il reparto, e l'ufficio non l'ha ancora
+guardato»** ([changed](components/changed.md)). Nasce col tablet di reparto: chi lavora corregge la scheda e
+ha ragione, il valore è già sulla scheda, e l'ufficio deve solo **vederlo**.
+
+- **Un valore solo.** Il fondo (`--rg-color-changed-fill`, 25% nel bianco) e il filetto
+  (`--rg-color-changed-edge`, 65% nel nero) sono **derivati** in `tokens.css`: il giallo del tablet e quello del
+  foglio dell'ufficio non possono divergere, perché vengono dalla stessa riga e dalla stessa classe.
+- **Non è uno stato d'errore né un avviso**, e per questo non riusa `--rg-color-warning` (avviso dei moduli
+  **e** reparto Strass). Non è nemmeno un ambito: non riusa `--rg-color-scope`, che vale per un ruolo solo.
+- **Mai pieno su una superficie.** Il giallo è a 10° di tinta dall'ambra dell'ambito: i due si separano per
+  **figura** — l'ambito è la campitura piena col contorno nero, il cambiato un fondo chiaro con un filetto e
+  la parola «era …». L'unico giallo pieno è il pallino da 12 px di `rg-change-notice`, tondo e col filetto.
+- **Mai da solo**: la riga «era <del>180</del>» (o «era vuoto») è obbligatoria. In bianco e nero il fondo va a
+  bianco; restano il filetto scuro (3,4:1 sul fondo) e la parola.
+- **Mai testo, mai linea in giallo pieno** (1,7:1 sul bianco). Il testo sul fondo è `--rg-color-text-label`
+  (12,9:1).
+- **Segno da schermo**: sul foglio stampato il cambio non si segna.
+
 ### Identità delle parti (dalla 1.17.0)
 
 Le parti di un prodotto (DAVANTI, DIETRO, LATO, FONDO, MANICO…) sono oggetti pari-ordinati: la
@@ -257,7 +277,7 @@ Il tono è editoriale-tecnico: titoli netti, descrizioni concise, dettagli mater
 
 ## 11. Accessibilità e comportamento
 
-Target interattivi minimi 40×40 px; **44×44 su dispositivi touch** (`pointer: coarse`), dove anche i campi di testo salgono a 16 px perché iOS non ingrandisca la pagina al tocco (1.30.0, [forms](components/forms.md#touch-campi-a-16-px-e-bersagli-da-44-130)). Focus visibile nero/bianco ad alto contrasto. Contrasto testo conforme almeno a WCAG AA. Ordine di tabulazione coerente con l'ordine visivo. Animazioni brevi e funzionali, disattivabili con `prefers-reduced-motion`.
+Target interattivi minimi 40×40 px; **44×44 su dispositivi touch** (`pointer: coarse`), dove anche i campi di testo salgono a 16 px perché iOS non ingrandisca la pagina al tocco (1.30.0, [forms](components/forms.md#touch-campi-a-16-px-e-bersagli-da-44-130)). Sul **tablet di reparto** (proposta 1.59.0, [floor](components/floor.md)) si lavora in piedi, col dito e di fretta: lì i bersagli sono di **un centimetro**, 56–64 px, e la barra delle azioni 76. Focus visibile nero/bianco ad alto contrasto. Contrasto testo conforme almeno a WCAG AA. Ordine di tabulazione coerente con l'ordine visivo. Animazioni brevi e funzionali, disattivabili con `prefers-reduced-motion`.
 
 ## 12. Eccezioni
 

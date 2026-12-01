@@ -1,0 +1,123 @@
+# Floor card (una riga della scheda) — proposta 1.59.0
+
+## Scopo
+
+Sul [tablet di reparto](floor.md), **una riga della scheda** della fase — «Pressata 1 · davanti» — con i suoi
+**valori grandi** (temperatura, pressione, tempo) e sotto l'azione larga «Cambia». È il soggetto della
+schermata: chi lavora la guarda da un metro, col pezzo in mano.
+
+Valori in mono a 36 px con l'unità piccola accanto e l'etichetta **sotto**; tre per riga (due al telefono).
+Filetto **nero**: si cambia qui.
+
+## Varianti
+
+| Classe | Stato | Cosa cambia |
+| --- | --- | --- |
+| `rg-floor-card` | normale | Valori e «Cambia». |
+| `rg-floor-card--todo` | **da compilare**: la scheda non ha i valori | Filetto d'avviso a sinistra; in testa `rg-floor-card__alert` («La scheda non ha i valori: scrivili tu.»); i valori vuoti; l'azione diventa principale («Scrivi i valori»). |
+| `rg-floor-card--editing` | **in modifica** | Al posto dei valori `rg-floor-card__form`: campi da 64 px col testo a 20, `<select>` per le scelte, «Annulla» e «Salva». Filetto nero da 2 px. |
+
+Stati del **singolo valore** (`rg-floor-card__value`):
+
+| Classe | Stato | Segno |
+| --- | --- | --- |
+| *(nessuna)* | normale | Numero nero. |
+| `rg-changed` | **cambiato dal reparto** | Fondo giallo chiaro, filetto da 2 px, e sotto `rg-changed__was`: «era <del>180</del>». Vedi [changed](changed.md). |
+| `rg-floor-card__value--empty` | **vuoto** | Il DS disegna un trattino grigio al posto del numero; l'unità resta. L'app scrive «vuoto» in testo nascosto. |
+
+| Elemento | Cosa porta |
+| --- | --- |
+| `rg-floor-card__title` | «Pressata 1 · davanti», maiuscolo 16 (`<h2>`). |
+| `rg-floor-card__alert` | Solo in `--todo`: icona `avviso` + la frase. |
+| `rg-floor-card__values` | Il `<dl>` dei valori: tre colonne, due al telefono. |
+| `rg-floor-card__value` | Un valore: `<div>` con `<dt>` e `<dd>`. |
+| `rg-floor-card__label` | Il `<dt>`, «temperatura»: 16, grigio, **sotto** il numero (lo mette sotto il CSS, il lettore lo legge prima). |
+| `rg-floor-card__number` | Il `<dd>`: mono 36 grassetto, cifre tabulari. |
+| `rg-floor-card__unit` | Dentro il numero: «°C», mono 20, grigio. |
+| `rg-floor-card__actions` | I bottoni sotto: uno largo tutto, o due («Annulla» 1/3, «Salva» 2/3), alti 64. |
+| `rg-floor-card__form` | In `--editing`: il `<form>`. |
+| `rg-floor-card__fields` | La griglia dei `rg-field` (tre colonne, due al telefono); dentro, `rg-input`/`rg-select` alti 64 col testo a 20 e l'etichetta a 16. |
+
+## Uso e limiti
+
+- **Il valore si scrive con la sua unità** (regole §8): sempre `rg-floor-card__unit`, anche quando è vuoto.
+- **Il numero è come lo scrive la scheda** («0,6», virgola): l'app non arrotonda.
+- **Cambiato e vuoto non si sommano**: un valore che il reparto ha **svuotato** è cambiato, e si scrive «era
+  <del>180</del>» con il trattino al posto del numero (le due classi insieme).
+- **In modifica** i campi numerici sono `rg-input rg-input--numeric` (mono, a destra) con `inputmode="decimal"`;
+  l'unità va nel [campo con unità](forms.md) (`rg-field-with-unit`); le scelte sono `rg-select`. «Salva» è
+  l'ultimo, a destra, come «Fatta» nella barra.
+- **Una card in modifica per volta**: il filetto da 2 px dice quale. La barra delle azioni in fondo resta;
+  cosa fa «Fatta» con una card aperta lo decide l'app.
+- **Non è `rg-key-value`**: quello è dato denso a 14 px per l'ufficio. Questa è la stessa informazione per chi
+  la legge in piedi.
+
+## Struttura
+
+```html
+<section class="rg-floor-card" aria-labelledby="pressata-1">
+  <h2 class="rg-floor-card__title" id="pressata-1">Pressata 1 · davanti</h2>
+  <dl class="rg-floor-card__values">
+    <div class="rg-floor-card__value">
+      <dt class="rg-floor-card__label">temperatura</dt>
+      <dd class="rg-floor-card__number">155<span class="rg-floor-card__unit">°C</span></dd>
+    </div>
+    <div class="rg-floor-card__value">
+      <dt class="rg-floor-card__label">pressione</dt>
+      <dd class="rg-floor-card__number">0,6<span class="rg-floor-card__unit">bar</span></dd>
+    </div>
+    <div class="rg-floor-card__value rg-changed">
+      <dt class="rg-floor-card__label">tempo</dt>
+      <dd class="rg-floor-card__number">200<span class="rg-floor-card__unit">s</span></dd>
+      <dd class="rg-changed__was">era <del>180</del></dd>
+    </div>
+  </dl>
+  <div class="rg-floor-card__actions">
+    <a class="rg-button rg-button--secondary" href="?modifica=pressata-1" aria-describedby="pressata-1">Cambia</a>
+  </div>
+</section>
+```
+
+Da compilare:
+
+```html
+<section class="rg-floor-card rg-floor-card--todo" aria-labelledby="pressata-2">
+  <h2 class="rg-floor-card__title" id="pressata-2">Pressata 2 · dietro</h2>
+  <p class="rg-floor-card__alert"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-avviso"></use></svg>La scheda non ha i valori: scrivili tu.</p>
+  <dl class="rg-floor-card__values">
+    <div class="rg-floor-card__value rg-floor-card__value--empty">
+      <dt class="rg-floor-card__label">temperatura</dt>
+      <dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">°C</span></dd>
+    </div>
+    <!-- pressione, tempo … -->
+  </dl>
+  <div class="rg-floor-card__actions">
+    <a class="rg-button rg-button--primary" href="?modifica=pressata-2" aria-describedby="pressata-2">Scrivi i valori</a>
+  </div>
+</section>
+```
+
+In modifica:
+
+```html
+<section class="rg-floor-card rg-floor-card--editing" aria-labelledby="pressata-2">
+  <h2 class="rg-floor-card__title" id="pressata-2">Pressata 2 · dietro</h2>
+  <form class="rg-floor-card__form" method="post" action="/reparto/fasi/88/righe/2">
+    <div class="rg-floor-card__fields">
+      <div class="rg-field">
+        <label class="rg-field__label" for="p2-temp">temperatura</label>
+        <div class="rg-field-with-unit"><input class="rg-input rg-input--numeric" id="p2-temp" name="temperatura" inputmode="decimal"><span>°C</span></div>
+      </div>
+      <!-- pressione, tempo … -->
+      <div class="rg-field">
+        <label class="rg-field__label" for="p2-lato">lato</label>
+        <select class="rg-select" id="p2-lato" name="lato"><option>davanti</option><option selected>dietro</option></select>
+      </div>
+    </div>
+    <div class="rg-floor-card__actions">
+      <a class="rg-button rg-button--secondary" href="?">Annulla</a>
+      <button class="rg-button rg-button--primary" type="submit">Salva</button>
+    </div>
+  </form>
+</section>
+```

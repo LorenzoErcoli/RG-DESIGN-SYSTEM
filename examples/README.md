@@ -42,3 +42,14 @@ Le classi seguono una convenzione sistematica (`.rg-button`, `.rg-card`, `.rg-ta
 `rg-dashboard-preview.html` è una prova di contesto: dimostra come i **componenti** RG si compongano in una schermata Consumption Assistant, ma non è la fonte primaria dei componenti (quella è la Components Library). Le interfacce applicative saranno progettate componendo e specializzando gli elementi presenti nella Components Library.
 
 La specimen importa `tokens.css` e tutti i moduli `styles/*.css` nello stesso ordine richiesto alle applicazioni. Non copiare stili dalla pagina HTML: importare i moduli e usare le classi `.rg-*`.
+
+## Il tablet di reparto (proposta 1.59.0)
+
+Tre pagine senza CSS locale, perché la barra delle azioni è ferma in fondo alla **finestra** e si guarda solo
+in una finestra sua (nella components library stanno dentro iframe da 820 e da 375 px):
+
+- [`rg-floor.html`](rg-floor.html) — la Pressatura, la bozza approvata;
+- [`rg-floor-chi-sei.html`](rg-floor-chi-sei.html) — «Chi sei?», senza barra in fondo;
+- [`rg-floor-tre-azioni.html`](rg-floor-tre-azioni.html) — tre azioni e una card in modifica.
+
+`rg-floor-prodotto.svg` è il segnaposto della foto del prodotto, non un'icona del set.

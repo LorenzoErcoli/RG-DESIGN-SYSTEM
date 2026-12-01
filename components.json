@@ -7193,6 +7193,776 @@
       "variantsSince": {
         "pagina stretta (--rg-hotspots-page-width)": "1.57.1"
       }
+    },
+    {
+      "id": "floor",
+      "title": "Floor — la schermata del tablet di reparto",
+      "role": "La schermata che chi lavora apre dal QR su un tablet in verticale (~820 px) o sul telefono: barra nera ferma in alto con la fase e il nome di chi lavora, testa del prodotto (foto 88, titolo 28), corpo, barra delle azioni ferma in fondo (76 px, 64 al telefono) con l'azione principale larga a destra. Bersagli da un centimetro.",
+      "status": "beta",
+      "since": "1.59.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-floor",
+        "variants": [],
+        "elements": [
+          "rg-floor__bar",
+          "rg-floor__back",
+          "rg-floor__phase",
+          "rg-floor__step",
+          "rg-floor__who",
+          "rg-floor__who-name",
+          "rg-floor__product",
+          "rg-floor__heading",
+          "rg-floor__title",
+          "rg-floor__meta",
+          "rg-floor__body",
+          "rg-floor__actions",
+          "rg-floor__main"
+        ],
+        "related": [
+          "rg-thumb",
+          "rg-button",
+          "rg-button--primary",
+          "rg-button--secondary",
+          "rg-button--outline",
+          "rg-icon",
+          "rg-u-visually-hidden"
+        ]
+      },
+      "variants": [
+        "due azioni (secondaria + principale)",
+        "tre azioni (+ terza secondaria, es. Pausa): al telefono le secondarie perdono l'icona",
+        "senza barra delle azioni (Chi sei?): niente spazio riservato in fondo",
+        "con o senza __back"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible (bianco sulla barra nera, nero altrove)",
+        "telefono <= 680 px",
+        "safe-area del telefono"
+      ],
+      "tokens": [
+        "--rg-color-black",
+        "--rg-color-white",
+        "--rg-color-neutral-200",
+        "--rg-color-neutral-800",
+        "--rg-color-background",
+        "--rg-color-surface-raised",
+        "--rg-color-border",
+        "--rg-color-border-strong",
+        "--rg-color-text-primary",
+        "--rg-color-text-secondary",
+        "--rg-font-identity",
+        "--rg-font-size-md",
+        "--rg-font-size-lg",
+        "--rg-font-size-xl",
+        "--rg-space-2",
+        "--rg-space-3",
+        "--rg-space-4",
+        "--rg-space-6",
+        "--rg-space-12",
+        "--rg-space-16",
+        "--rg-z-sticky",
+        "--rg-radius-md",
+        "--rg-border-hairline",
+        "--rg-border-strong",
+        "--rg-letter-label",
+        "--rg-weight-bold"
+      ],
+      "doc": "components/floor.md",
+      "rulesRef": "design-rules.md#11-accessibilità-e-comportamento",
+      "specimenAnchor": "floor",
+      "snippet": "<div class=\"rg-floor\"><header class=\"rg-floor__bar\"><p class=\"rg-floor__phase\">Pressatura<span class=\"rg-floor__step\">fase 2 di 10</span></p><a class=\"rg-floor__who\" href=\"/reparto/chi-sei\"><span class=\"rg-u-visually-hidden\">Chi lavora: </span><span class=\"rg-floor__who-name\">Marco</span></a></header><div class=\"rg-floor__product\"><img class=\"rg-thumb\" src=\"/products/441/miniatura\" alt=\"\"><div class=\"rg-floor__heading\"><h1 class=\"rg-floor__title\">MAGIC SHOPPER LARGE · OCELOT</h1><p class=\"rg-floor__meta\">tutto il prodotto · 1 prodotto per pressata</p></div></div><main class=\"rg-floor__body\"></main><div class=\"rg-floor__actions\"><a class=\"rg-button rg-button--outline\" href=\"#\"><svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/ds/icons/rg-icons.svg#rg-icon-avviso\"></use></svg>Problema</a><button class=\"rg-button rg-button--primary rg-floor__main\" type=\"submit\"><svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/ds/icons/rg-icons.svg#rg-icon-conferma\"></use></svg>Fatta</button></div></div>",
+      "notes": "PROPOSTA 1.59.0, ramo tablet-reparto: tablet di reparto della RG Product Suite, pilota Pressatura, bozza approvata da Lorenzo il 01/12. Famiglia rg-floor* (shop floor); rg-dept-* resta il segno del reparto. Regole della famiglia: bersagli 56-64 px (~1 cm), poche scritte e valori grandi, colore solo per cambiato (rg-changed) o mancante (--todo), filetto nero = si cambia, grigio = si legge, tratteggio = chiuso. __bar sticky in alto, fuoco bianco. __actions position: fixed in fondo, figlia diretta di rg-floor: rg-floor:has(> __actions) si prende in fondo l'altezza della barra + safe-area, e :root riserva scroll-padding (WCAG 2.4.11). Bottoni rg-button alti 76 (64 sotto 680 px); le secondarie flex none (parola intera), la principale rg-floor__main flex 1 1 0 e min-width 0, ultima a destra. Con tre azioni sotto 680 px le secondarie perdono l'icona. Misurato a 375 px: Problema 126 / Fatta 209; Problema 94 / Pausa 71 / Fine ricamo 161, pagina 375. __who e un collegamento a Chi sei? con chevron disegnato dal DS; nome lungo troncato, massimo meta barra. Icone mancanti nel set: pausa e lucchetto. Pagine: examples/rg-floor.html, rg-floor-chi-sei.html, rg-floor-tre-azioni.html.",
+      "keywords": [
+        "tablet",
+        "tablet di reparto",
+        "reparto",
+        "shop floor",
+        "floor",
+        "schermata di reparto",
+        "chi lavora",
+        "operatore",
+        "QR",
+        "pressatura",
+        "ricamo",
+        "barra azioni in fondo",
+        "barra fissa",
+        "bottom bar",
+        "sticky footer",
+        "fixed action bar",
+        "Fatta",
+        "Problema",
+        "Pausa",
+        "fine ricamo",
+        "azione principale",
+        "touch",
+        "dito",
+        "bersagli grandi",
+        "1 cm",
+        "mobile",
+        "telefono",
+        "verticale",
+        "portrait",
+        "testa del prodotto",
+        "foto prodotto",
+        "fase N di M",
+        "safe-area"
+      ]
+    },
+    {
+      "id": "floor-neighbors",
+      "title": "Floor neighbors — prima / dopo",
+      "role": "Sul tablet di reparto, le due fasi accanto a quella in corso (prima e dopo), da leggere, con una nota facoltativa in colore d'avviso.",
+      "status": "beta",
+      "since": "1.59.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-floor-neighbors",
+        "variants": [],
+        "elements": [
+          "rg-floor-neighbors__item",
+          "rg-floor-neighbors__label",
+          "rg-floor-neighbors__name",
+          "rg-floor-neighbors__note"
+        ],
+        "related": [
+          "rg-floor"
+        ]
+      },
+      "variants": [
+        "con nota",
+        "senza nota",
+        "riquadro collegamento (<a>)"
+      ],
+      "states": [
+        "default",
+        "hover (solo <a>)",
+        "focus-visible",
+        "telefono: uno sotto l'altro"
+      ],
+      "tokens": [
+        "--rg-color-surface-raised",
+        "--rg-color-border-medium",
+        "--rg-color-text-label",
+        "--rg-color-warning",
+        "--rg-font-identity",
+        "--rg-font-size-sm",
+        "--rg-font-size-md",
+        "--rg-font-size-lg",
+        "--rg-space-1",
+        "--rg-space-3",
+        "--rg-space-4",
+        "--rg-radius-md",
+        "--rg-letter-label"
+      ],
+      "doc": "components/floor-neighbors.md",
+      "specimenAnchor": "floor-neighbors",
+      "snippet": "<div class=\"rg-floor-neighbors\"><div class=\"rg-floor-neighbors__item\"><p class=\"rg-floor-neighbors__label\">Prima</p><p class=\"rg-floor-neighbors__name\">Ricamo · non segnata</p><p class=\"rg-floor-neighbors__note\">Con «Fatta» la segni fatta anche lei</p></div><div class=\"rg-floor-neighbors__item\"><p class=\"rg-floor-neighbors__label\">Dopo</p><p class=\"rg-floor-neighbors__name\">Sabbiatura e soffiatura</p></div></div>",
+      "notes": "PROPOSTA 1.59.0. Filetto grigio intermedio: si legge, non si cambia. Due colonne, una sotto 680 px. La nota e --rg-color-warning (6,4:1 su bianco) ma e una frase: il colore non e il segnale. Senza fase prima/dopo il riquadro resta e lo dice (E la prima fase).",
+      "keywords": [
+        "prima",
+        "dopo",
+        "fase precedente",
+        "fase successiva",
+        "previous",
+        "next",
+        "neighbors",
+        "fasi vicine",
+        "sequenza",
+        "tablet",
+        "reparto",
+        "nota",
+        "avviso",
+        "non segnata"
+      ]
+    },
+    {
+      "id": "floor-setting",
+      "title": "Floor setting — riga corta da cambiare",
+      "role": "Sul tablet di reparto, un valore a parole (scopo, tipo di pressa) con etichetta piccola e il bottone Cambia a destra, in griglia a due colonne.",
+      "status": "beta",
+      "since": "1.59.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-floor-setting",
+        "variants": [],
+        "elements": [
+          "rg-floor-settings",
+          "rg-floor-setting__label",
+          "rg-floor-setting__value",
+          "rg-floor-setting__change"
+        ],
+        "related": [
+          "rg-button",
+          "rg-button--secondary",
+          "rg-changed",
+          "rg-changed__was"
+        ]
+      },
+      "variants": [
+        "normale",
+        "cambiato dal reparto (+ rg-changed e rg-changed__was sotto il valore)"
+      ],
+      "states": [
+        "default",
+        "hover/focus del bottone",
+        "changed",
+        "telefono: una colonna"
+      ],
+      "tokens": [
+        "--rg-color-surface-raised",
+        "--rg-color-border-strong",
+        "--rg-color-text-label",
+        "--rg-font-identity",
+        "--rg-font-size-sm",
+        "--rg-font-size-md",
+        "--rg-font-size-lg",
+        "--rg-space-3",
+        "--rg-space-4",
+        "--rg-space-12",
+        "--rg-space-2",
+        "--rg-radius-md",
+        "--rg-letter-label",
+        "--rg-weight-bold"
+      ],
+      "doc": "components/floor-setting.md",
+      "specimenAnchor": "floor-setting",
+      "snippet": "<div class=\"rg-floor-settings\"><div class=\"rg-floor-setting\"><p class=\"rg-floor-setting__label\" id=\"set-scopo\">Scopo</p><p class=\"rg-floor-setting__value\">rimozione garze</p><a class=\"rg-button rg-button--secondary rg-floor-setting__change\" href=\"#\" aria-describedby=\"set-scopo\">Cambia</a></div></div>",
+      "notes": "PROPOSTA 1.59.0. Filetto nero: si cambia qui. Griglia label/value a sinistra, change a destra (alto 56). Solo valori brevi a parole; un numero con unita va in rg-floor-card. Cambia apre una scelta a bottoni grandi, non un select in riga. aria-describedby verso l'etichetta.",
+      "keywords": [
+        "scopo",
+        "pressa",
+        "tipo di pressa",
+        "cambia",
+        "riga",
+        "impostazione",
+        "setting",
+        "valore modificabile",
+        "editable row",
+        "tablet",
+        "reparto",
+        "parametro a parole"
+      ]
+    },
+    {
+      "id": "floor-card",
+      "title": "Floor card — una riga della scheda a valori grandi",
+      "role": "Sul tablet di reparto, una riga della scheda della fase (es. Pressata 1 · davanti) con i valori grandi (mono 36, unita piccola, etichetta sotto), tre per riga, e l'azione larga sotto; stati del valore normale/cambiato/vuoto, stati della card da compilare e in modifica.",
+      "status": "beta",
+      "since": "1.59.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-floor-card",
+        "variants": [
+          "rg-floor-card--todo",
+          "rg-floor-card--editing",
+          "rg-floor-card__value--empty"
+        ],
+        "elements": [
+          "rg-floor-card__title",
+          "rg-floor-card__alert",
+          "rg-floor-card__values",
+          "rg-floor-card__value",
+          "rg-floor-card__label",
+          "rg-floor-card__number",
+          "rg-floor-card__unit",
+          "rg-floor-card__actions",
+          "rg-floor-card__form",
+          "rg-floor-card__fields"
+        ],
+        "related": [
+          "rg-changed",
+          "rg-changed__was",
+          "rg-field",
+          "rg-field__label",
+          "rg-field-with-unit",
+          "rg-input",
+          "rg-input--numeric",
+          "rg-select",
+          "rg-button--primary",
+          "rg-button--secondary"
+        ]
+      },
+      "variants": [
+        "normale",
+        "valore cambiato (rg-changed + rg-changed__was)",
+        "valore vuoto (--empty: trattino del DS)",
+        "cambiato e vuoto insieme (svuotato dal reparto)",
+        "--todo (da compilare: filetto d'avviso + __alert, azione principale)",
+        "--editing (campi da 64, testo 20, Annulla/Salva)"
+      ],
+      "states": [
+        "default",
+        "changed",
+        "empty",
+        "todo",
+        "editing",
+        "focus dei campi e dei bottoni",
+        "telefono: due valori per riga"
+      ],
+      "tokens": [
+        "--rg-color-surface-raised",
+        "--rg-color-border-strong",
+        "--rg-color-text-label",
+        "--rg-color-text-primary",
+        "--rg-color-text-secondary",
+        "--rg-color-warning",
+        "--rg-font-mono",
+        "--rg-font-body",
+        "--rg-font-identity",
+        "--rg-font-size-md",
+        "--rg-font-size-lg",
+        "--rg-font-size-2xl",
+        "--rg-space-1",
+        "--rg-space-2",
+        "--rg-space-3",
+        "--rg-space-4",
+        "--rg-space-6",
+        "--rg-space-12",
+        "--rg-space-16",
+        "--rg-radius-md",
+        "--rg-border-hairline",
+        "--rg-letter-label",
+        "--rg-weight-bold"
+      ],
+      "doc": "components/floor-card.md",
+      "specimenAnchor": "floor-card",
+      "snippet": "<section class=\"rg-floor-card\" aria-labelledby=\"pressata-1\"><h2 class=\"rg-floor-card__title\" id=\"pressata-1\">Pressata 1 · davanti</h2><dl class=\"rg-floor-card__values\"><div class=\"rg-floor-card__value\"><dt class=\"rg-floor-card__label\">temperatura</dt><dd class=\"rg-floor-card__number\">155<span class=\"rg-floor-card__unit\">°C</span></dd></div><div class=\"rg-floor-card__value rg-changed\"><dt class=\"rg-floor-card__label\">tempo</dt><dd class=\"rg-floor-card__number\">200<span class=\"rg-floor-card__unit\">s</span></dd><dd class=\"rg-changed__was\">era <del>180</del></dd></div></dl><div class=\"rg-floor-card__actions\"><a class=\"rg-button rg-button--secondary\" href=\"#\" aria-describedby=\"pressata-1\">Cambia</a></div></section>",
+      "notes": "PROPOSTA 1.59.0. dl > div > dt (etichetta) + dd (numero): il numero sta sopra con order, il lettore legge prima l'etichetta. Numero mono 36 bold tabulare, unita mono 20 grigia, etichetta 16 grigia. Tre colonne, due sotto 680 px. Vuoto: il DS disegna il trattino (content con testo alternativo vuoto), l'app scrive 'vuoto' in rg-u-visually-hidden; l'unita resta. --todo: border-left 4 px warning + __alert con icona avviso; l'azione diventa rg-button--primary 'Scrivi i valori'. --editing: outline nero in piu (2 px totali), __form > __fields con rg-field, rg-input--numeric inputmode decimal, rg-field-with-unit (qui a colonna intera, unita a 16), rg-select; input/select 64 px testo 20, etichetta 16; __actions Annulla (secondaria) e Salva (primaria, ultima, 2/3). Valore cambiato: rg-changed sul __value, rg-changed__was come terzo dd.",
+      "keywords": [
+        "card",
+        "riga della scheda",
+        "pressata",
+        "valori grandi",
+        "big numbers",
+        "temperatura",
+        "pressione",
+        "tempo",
+        "unita",
+        "mono",
+        "valore cambiato",
+        "era",
+        "vuoto",
+        "da compilare",
+        "scrivi i valori",
+        "todo",
+        "in modifica",
+        "editing",
+        "campi grandi",
+        "salva",
+        "annulla",
+        "tablet",
+        "reparto",
+        "parametri"
+      ]
+    },
+    {
+      "id": "floor-who",
+      "title": "Floor who — Chi sei?",
+      "role": "La prima schermata del tablet di reparto: i nomi di chi lavora in bottoni grandi (due colonne, 88 px), l'ultimo in nero pieno, e un bottone tratteggiato che apre il campo per aggiungere il proprio nome.",
+      "status": "beta",
+      "since": "1.59.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-floor-who",
+        "variants": [
+          "rg-floor-who__name--current"
+        ],
+        "elements": [
+          "rg-floor-who__title",
+          "rg-floor-who__names",
+          "rg-floor-who__name",
+          "rg-floor-who__add",
+          "rg-floor-who__new",
+          "rg-floor-who__note"
+        ],
+        "related": [
+          "rg-floor",
+          "rg-input",
+          "rg-button--primary",
+          "rg-icon",
+          "rg-u-visually-hidden"
+        ]
+      },
+      "variants": [
+        "nome normale",
+        "nome attuale/ultimo (--current o aria-current=true, nero pieno)",
+        "aggiungi chiuso",
+        "aggiungi aperto (details[open])"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "current",
+        "open",
+        "telefono: nomi 72 px a 20"
+      ],
+      "tokens": [
+        "--rg-color-black",
+        "--rg-color-white",
+        "--rg-color-neutral-50",
+        "--rg-color-neutral-800",
+        "--rg-color-surface-raised",
+        "--rg-color-border-strong",
+        "--rg-color-border-medium",
+        "--rg-color-text-primary",
+        "--rg-color-text-secondary",
+        "--rg-font-identity",
+        "--rg-font-size-md",
+        "--rg-font-size-lg",
+        "--rg-font-size-xl",
+        "--rg-font-size-2xl",
+        "--rg-space-2",
+        "--rg-space-3",
+        "--rg-space-4",
+        "--rg-space-6",
+        "--rg-space-16",
+        "--rg-radius-lg",
+        "--rg-border-strong",
+        "--rg-weight-bold",
+        "--rg-weight-heading"
+      ],
+      "doc": "components/floor-who.md",
+      "specimenAnchor": "floor-who",
+      "snippet": "<section class=\"rg-floor-who\" aria-labelledby=\"chi-sei\"><h1 class=\"rg-floor-who__title\" id=\"chi-sei\">Chi sei?</h1><form method=\"post\" action=\"/reparto/chi-sei\"><ul class=\"rg-floor-who__names\"><li><button class=\"rg-floor-who__name rg-floor-who__name--current\" type=\"submit\" name=\"nome\" value=\"Marco\" aria-current=\"true\">Marco</button></li><li><button class=\"rg-floor-who__name\" type=\"submit\" name=\"nome\" value=\"Luca\">Luca</button></li></ul></form><details class=\"rg-floor-who__add\"><summary><svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/ds/icons/rg-icons.svg#rg-icon-aggiungi\"></use></svg>Non ci sei? Scrivi il tuo nome</summary><form class=\"rg-floor-who__new\" method=\"post\" action=\"/reparto/chi-sei/nuovo\"><label class=\"rg-u-visually-hidden\" for=\"nome-nuovo\">Il tuo nome</label><input class=\"rg-input\" id=\"nome-nuovo\" name=\"nome\" autocomplete=\"off\" autocapitalize=\"words\"><button class=\"rg-button rg-button--primary\" type=\"submit\">Aggiungi</button></form></details><p class=\"rg-floor-who__note\">Il nome scritto qui resta nell'elenco di questo tablet.</p></section>",
+      "notes": "PROPOSTA 1.59.0. Senza JavaScript: i nomi sono bottoni submit di un form, il details si apre da solo. Nome 88 px (72 al telefono), bordo nero 2 px, radius lg, testo 28 bold (20 al telefono); due colonne anche al telefono. Ultimo/attuale: nero pieno (figura, non tinta) + aria-current. Summary tratteggiato 2 px border-medium, alto 76, icona aggiungi: tratteggio = si aggiunge, come rg-chip--add (diverso da rg-floor-locked, riquadro di dati). __new: input 64 + Aggiungi 64, in colonna al telefono.",
+      "keywords": [
+        "chi sei",
+        "chi lavora",
+        "operatore",
+        "nome",
+        "scelta del nome",
+        "login semplice",
+        "who are you",
+        "user picker",
+        "persona",
+        "aggiungi nome",
+        "non ci sei",
+        "tablet",
+        "reparto",
+        "ultimo che ha lavorato",
+        "aria-current"
+      ]
+    },
+    {
+      "id": "floor-locked",
+      "title": "Floor locked — scritto altrove, chiuso",
+      "role": "Sul tablet di reparto, i dati che la fase usa ma non scrive (es. misure delle parti dal ricamo): riquadro tratteggiato, tutto in grigio, titolo con la provenienza, link discreto Modifica, tabellina nome/valore mono a destra.",
+      "status": "beta",
+      "since": "1.59.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-floor-locked",
+        "variants": [],
+        "elements": [
+          "rg-floor-locked__head",
+          "rg-floor-locked__title",
+          "rg-floor-locked__edit",
+          "rg-floor-locked__table"
+        ],
+        "related": [
+          "rg-floor",
+          "rg-icon"
+        ]
+      },
+      "variants": [
+        "con icona nel titolo (quando il set avra il lucchetto)",
+        "senza icona"
+      ],
+      "states": [
+        "default",
+        "hover/focus del link"
+      ],
+      "tokens": [
+        "--rg-color-surface-raised",
+        "--rg-color-border-medium",
+        "--rg-color-text-label",
+        "--rg-color-text-secondary",
+        "--rg-color-text-primary",
+        "--rg-font-identity",
+        "--rg-font-mono",
+        "--rg-font-size-sm",
+        "--rg-font-size-md",
+        "--rg-space-1",
+        "--rg-space-2",
+        "--rg-space-3",
+        "--rg-space-4",
+        "--rg-space-12",
+        "--rg-radius-md",
+        "--rg-border-hairline",
+        "--rg-letter-label"
+      ],
+      "doc": "components/floor-locked.md",
+      "specimenAnchor": "floor-locked",
+      "snippet": "<section class=\"rg-floor-locked\" aria-labelledby=\"misure\"><div class=\"rg-floor-locked__head\"><h2 class=\"rg-floor-locked__title\" id=\"misure\">Misure delle parti · dal ricamo</h2><a class=\"rg-floor-locked__edit\" href=\"#\" aria-describedby=\"misure\">Modifica</a></div><table class=\"rg-floor-locked__table\"><tbody><tr><th scope=\"row\">DAVANTI - DIETRO</th><td>46,7 × 85,4 cm</td></tr></tbody></table></section>",
+      "notes": "PROPOSTA 1.59.0. Bordo hairline tratteggiato border-medium, fondo bianco (non rientrante: non si posa sul fondo di pagina, regole 6). Titolo maiuscolo 14 con la provenienza. Modifica: 16 grigio sottolineato, bersaglio alto 56. Tabella: th nome, td mono tabulare a destra nowrap, tutto text-secondary (6,1:1). Lucchetto mancante nel set: previsto come primo figlio di __title.",
+      "keywords": [
+        "chiuso",
+        "sola lettura",
+        "read only",
+        "bloccato",
+        "locked",
+        "lucchetto",
+        "scritto altrove",
+        "dal ricamo",
+        "misure delle parti",
+        "misure",
+        "tratteggio",
+        "modifica",
+        "dati di un'altra fase",
+        "tablet",
+        "reparto"
+      ]
+    },
+    {
+      "id": "changed",
+      "title": "Changed — il cambiato dal reparto",
+      "role": "Segnare un valore cambiato dal reparto e non ancora guardato dall'ufficio: fondo giallo chiaro, filetto da 2 px e la riga 'era <del>X</del>' (o 'era vuoto'). Un token solo, --rg-color-changed, condiviso fra tablet e foglio dell'ufficio.",
+      "status": "beta",
+      "since": "1.59.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-changed",
+        "variants": [],
+        "elements": [
+          "rg-changed__was"
+        ],
+        "related": [
+          "rg-floor-card__value",
+          "rg-floor-setting",
+          "rg-change-sheet__cell",
+          "rg-change-sheet__key--changed",
+          "rg-change-notice__dot"
+        ]
+      },
+      "variants": [
+        "era <del>valore</del>",
+        "era vuoto"
+      ],
+      "states": [
+        "changed",
+        "forced-colors (outline resta)",
+        "bianco e nero (filetto e parola)"
+      ],
+      "tokens": [
+        "--rg-color-changed",
+        "--rg-color-changed-fill",
+        "--rg-color-changed-edge",
+        "--rg-color-text-label",
+        "--rg-font-body",
+        "--rg-font-mono",
+        "--rg-font-size-sm",
+        "--rg-border-strong",
+        "--rg-border-hairline"
+      ],
+      "doc": "components/changed.md",
+      "rulesRef": "design-rules.md#il-colore-del-cambiato-proposta-1590",
+      "specimenAnchor": "changed",
+      "snippet": "<div class=\"rg-floor-card__value rg-changed\"><dt class=\"rg-floor-card__label\">tempo</dt><dd class=\"rg-floor-card__number\">200<span class=\"rg-floor-card__unit\">s</span></dd><dd class=\"rg-changed__was\">era <del>180</del></dd></div>",
+      "notes": "PROPOSTA 1.59.0, TOKEN NUOVO: --rg-color-changed #F2C200 (tinta 48, 10 dall'ambra di scope) con due derivati in tokens.css, non decisioni a parte: --rg-color-changed-fill = color-mix 25% nel bianco (#FCF0BF), --rg-color-changed-edge = 65% nel nero (#9D7E00). Contrasti: text-label su fill 12,9:1, text-secondary su fill 5,4:1, edge su bianco 3,9:1 e su fill 3,4:1; giallo pieno su bianco 1,7:1, mai linea ne testo. Non e stato ne avviso (non riusa warning) ne ambito (non riusa scope). Mai pieno su superficie, salvo il pallino di rg-change-notice. Filetto = outline 2 px offset -2 (non sposta, resta in forced-colors). La riga 'era' e obbligatoria. Il blocco CSS sta in fondo alla famiglia per vincere sul fondo dei contenitori (rg-floor-setting). Segno da schermo.",
+      "keywords": [
+        "cambiato",
+        "modificato",
+        "changed",
+        "diff",
+        "differenza",
+        "era",
+        "prima era",
+        "valore precedente",
+        "giallo",
+        "evidenziato",
+        "highlight",
+        "cambiato dal reparto",
+        "da vedere",
+        "non ancora visto",
+        "tablet",
+        "ufficio",
+        "foglio dei cambi",
+        "token changed"
+      ]
+    },
+    {
+      "id": "change-sheet",
+      "title": "Change sheet — il foglio dei cambi di una fase",
+      "role": "Per l'ufficio al computer: la fase intera con i valori cambiati dal reparto in giallo e com'erano sotto, righe senza cambi in grigio, legenda, e i bottoni Scrivi al reparto / Ho visto i cambi.",
+      "status": "beta",
+      "since": "1.59.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-change-sheet",
+        "variants": [
+          "rg-change-sheet__row--same",
+          "rg-change-sheet__key--changed"
+        ],
+        "elements": [
+          "rg-change-sheet__head",
+          "rg-change-sheet__title",
+          "rg-change-sheet__meta",
+          "rg-change-sheet__legend",
+          "rg-change-sheet__key",
+          "rg-change-sheet__row",
+          "rg-change-sheet__name",
+          "rg-change-sheet__cells",
+          "rg-change-sheet__cell",
+          "rg-change-sheet__label",
+          "rg-change-sheet__value",
+          "rg-change-sheet__foot",
+          "rg-change-sheet__note",
+          "rg-change-sheet__actions"
+        ],
+        "related": [
+          "rg-changed",
+          "rg-changed__was",
+          "rg-button--primary",
+          "rg-button--secondary",
+          "rg-change-notice"
+        ]
+      },
+      "variants": [
+        "riga con cambi",
+        "riga uguale (--same, grigia)",
+        "cella cambiata (rg-changed)",
+        "era vuoto",
+        "--rg-change-sheet-cols per il numero di colonne (default 4)"
+      ],
+      "states": [
+        "default",
+        "changed",
+        "same",
+        "focus dei bottoni",
+        "telefono: nome sopra, celle in due colonne"
+      ],
+      "tokens": [
+        "--rg-color-surface-raised",
+        "--rg-color-border",
+        "--rg-color-border-medium",
+        "--rg-color-text-primary",
+        "--rg-color-text-secondary",
+        "--rg-color-text-label",
+        "--rg-color-changed-fill",
+        "--rg-color-changed-edge",
+        "--rg-font-identity",
+        "--rg-font-mono",
+        "--rg-font-size-sm",
+        "--rg-font-size-lg",
+        "--rg-space-1",
+        "--rg-space-2",
+        "--rg-space-3",
+        "--rg-space-4",
+        "--rg-space-6",
+        "--rg-space-24",
+        "--rg-radius-md",
+        "--rg-radius-sm",
+        "--rg-border-hairline",
+        "--rg-border-strong",
+        "--rg-letter-label"
+      ],
+      "doc": "components/change-sheet.md",
+      "specimenAnchor": "change-sheet",
+      "snippet": "<section class=\"rg-change-sheet\" aria-labelledby=\"cambi-88\"><header class=\"rg-change-sheet__head\"><h2 class=\"rg-change-sheet__title\" id=\"cambi-88\">Pressatura · fase 2 · MAGIC SHOPPER LARGE · OCELOT</h2><p class=\"rg-change-sheet__meta\">fatta da Marco · oggi 10:14</p></header><ul class=\"rg-change-sheet__legend\"><li class=\"rg-change-sheet__key rg-change-sheet__key--changed\">cambiato dal reparto, sotto com'era</li><li class=\"rg-change-sheet__key\">uguale a prima</li></ul><div class=\"rg-change-sheet__row\"><p class=\"rg-change-sheet__name\">Pressata 1 · davanti</p><dl class=\"rg-change-sheet__cells\"><div class=\"rg-change-sheet__cell\"><dt class=\"rg-change-sheet__label\">Temperatura</dt><dd class=\"rg-change-sheet__value\">155 °C</dd></div><div class=\"rg-change-sheet__cell rg-changed\"><dt class=\"rg-change-sheet__label\">Tempo</dt><dd class=\"rg-change-sheet__value\">200 s</dd><dd class=\"rg-changed__was\">era <del>180 s</del></dd></div></dl></div><footer class=\"rg-change-sheet__foot\"><p class=\"rg-change-sheet__note\">Quello che scrive il reparto è giusto ed è già sulla scheda.</p><div class=\"rg-change-sheet__actions\"><a class=\"rg-button rg-button--secondary\" href=\"#\">Scrivi al reparto</a><button class=\"rg-button rg-button--primary\" type=\"submit\"><svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/ds/icons/rg-icons.svg#rg-icon-conferma\"></use></svg>Ho visto i cambi</button></div></footer></section>",
+      "notes": "PROPOSTA 1.59.0. Sostituisce la pagina 'Chi ha scritto cosa' (una scheda per valore, tutte uguali): la fase intera, niente da approvare, solo da vedere. Riga = griglia [nome 200 px | celle]; celle in --rg-change-sheet-cols colonne fisse (4) per allinearsi fra righe; sotto 680 px nome sopra e celle in 2 colonne, bottoni larghi. Cella cambiata = rg-changed (lo stesso giallo del tablet, per costruzione) + rg-changed__was. Righe --same: valori text-secondary. Legenda: quadratino 16 px, il --changed col fill e l'edge del token. Primaria ultima a destra.",
+      "keywords": [
+        "foglio dei cambi",
+        "cambi",
+        "modifiche",
+        "diff",
+        "differenze",
+        "chi ha scritto cosa",
+        "ho visto",
+        "visto",
+        "presa visione",
+        "ufficio",
+        "capo campionario",
+        "revisione",
+        "storico",
+        "era",
+        "cambiato dal reparto",
+        "scrivi al reparto",
+        "legenda",
+        "fase intera",
+        "change log",
+        "changes"
+      ]
+    },
+    {
+      "id": "change-notice",
+      "title": "Change notice — avviso sottile: cambi dal reparto",
+      "role": "Nella pagina del prodotto, una riga-link sottile (pallino giallo, fase in grassetto, testo grigio, Guarda a destra) che porta al foglio dei cambi, al posto del riquadro rg-proposal-notice quando c'e solo da guardare.",
+      "status": "beta",
+      "since": "1.59.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-change-notice",
+        "variants": [],
+        "elements": [
+          "rg-change-notice-list",
+          "rg-change-notice__dot",
+          "rg-change-notice__phase",
+          "rg-change-notice__text",
+          "rg-change-notice__go"
+        ],
+        "related": [
+          "rg-proposal-notice",
+          "rg-change-sheet",
+          "rg-icon"
+        ]
+      },
+      "variants": [
+        "una riga",
+        "piu righe in rg-change-notice-list"
+      ],
+      "states": [
+        "default",
+        "hover (filetto nero, Guarda sottolineato)",
+        "focus-visible",
+        "touch (56 px)"
+      ],
+      "tokens": [
+        "--rg-color-changed",
+        "--rg-color-changed-edge",
+        "--rg-color-surface-raised",
+        "--rg-color-border",
+        "--rg-color-black",
+        "--rg-color-focus",
+        "--rg-color-text-primary",
+        "--rg-color-text-secondary",
+        "--rg-font-identity",
+        "--rg-font-size-sm",
+        "--rg-font-size-md",
+        "--rg-space-1",
+        "--rg-space-2",
+        "--rg-space-3",
+        "--rg-space-4",
+        "--rg-space-12",
+        "--rg-radius-md",
+        "--rg-border-hairline",
+        "--rg-border-strong",
+        "--rg-weight-bold"
+      ],
+      "doc": "components/change-notice.md",
+      "specimenAnchor": "change-notice",
+      "snippet": "<a class=\"rg-change-notice\" href=\"/prodotti/441/fasi/88/cambi\"><span class=\"rg-change-notice__dot\" aria-hidden=\"true\"></span><span class=\"rg-change-notice__phase\">Pressatura</span><span class=\"rg-change-notice__text\">DAVANTI - DIETRO · 4 valori cambiati dal reparto · Marco, oggi 10:14</span><span class=\"rg-change-notice__go\">Guarda<svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/ds/icons/rg-icons.svg#rg-icon-apri\"></use></svg></span></a>",
+      "notes": "PROPOSTA 1.59.0. Non e una variante di rg-proposal-notice: quello e un riquadro section con numero grande e righe, filetto info (lavoro da decidere); questo e UN <a>, segno del cambiato, niente da decidere. Alta almeno 48 (56 su pointer coarse), filetto sinistro 4 px changed-edge, pallino 12 px giallo pieno col filetto (l'unico giallo pieno, tondo). Va a capo al telefono. Sparisce dopo Ho visto i cambi. Se ci sono anche proposte, rg-proposal-notice sopra.",
+      "keywords": [
+        "avviso",
+        "notice",
+        "riga sottile",
+        "cambi dal reparto",
+        "valori cambiati",
+        "guarda",
+        "pagina del prodotto",
+        "banner leggero",
+        "link",
+        "pallino",
+        "giallo",
+        "proposal notice leggero",
+        "notifica",
+        "tablet",
+        "ufficio"
+      ]
     }
   ]
 }

@@ -7,6 +7,51 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.59.0 — proposta (ramo `tablet-reparto`, non rilasciata)
+
+**Minor.** Un token nuovo (`--rg-color-changed`, con due derivati) e nove componenti nuovi, tutti additivi:
+nessuna classe o token esistente cambia. `dsVersion` resta 1.58.0 fino al rilascio.
+
+### Il tablet di reparto (`rg-floor` e famiglia)
+
+La schermata che chi lavora apre dal QR, su un tablet in verticale (~820 px) o sul telefono; pilota la
+Pressatura. Dalla bozza approvata da Lorenzo il 01/12. Bersagli da un centimetro (56–64 px, barra delle
+azioni 76), poche scritte e valori grandi, fondo neutro; colore solo per ciò che è cambiato o manca. Filetto
+nero = si cambia, grigio = si legge, tratteggio = chiuso.
+
+- `rg-floor` — la schermata: barra nera ferma in alto (fase, «fase N di M», il nome di chi lavora), testa del
+  prodotto (`rg-thumb` a 88, titolo 28), corpo, **barra delle azioni ferma in fondo** (`position: fixed`; il
+  corpo le lascia lo spazio da solo, e il documento la riserva al Tab). Principale `rg-floor__main` larga a
+  destra; secondarie strette che non si stringono. Al telefono la barra resta su una riga: misurato a 375 px,
+  Problema 126 · Fatta 209; con tre azioni Problema 94 · Pausa 71 · Fine ricamo 161, pagina 375.
+  [floor](components/floor.md)
+- `rg-floor-neighbors` — prima / dopo, con la nota d'avviso facoltativa. [floor-neighbors](components/floor-neighbors.md)
+- `rg-floor-setting` (in `rg-floor-settings`) — riga corta a parole con «Cambia». [floor-setting](components/floor-setting.md)
+- `rg-floor-card` — una riga della scheda a valori grandi (mono 36), tre per riga; valore normale, cambiato,
+  vuoto; card `--todo` (da compilare) e `--editing` (campi da 64 col testo a 20, Annulla/Salva).
+  [floor-card](components/floor-card.md)
+- `rg-floor-who` — «Chi sei?»: nomi in bottoni da 88, l'ultimo in nero pieno, aggiunta col tratteggio.
+  [floor-who](components/floor-who.md)
+- `rg-floor-locked` — dati scritti altrove, chiusi: tratteggio, grigio, «Modifica» discreto.
+  [floor-locked](components/floor-locked.md)
+
+### Il cambiato dal reparto, e cosa ne vede l'ufficio
+
+- **Token `--rg-color-changed`** (`#f2c200`) con i derivati `--rg-color-changed-fill` (25% nel bianco) e
+  `--rg-color-changed-edge` (65% nel nero): un valore solo, così il giallo del tablet e quello dell'ufficio non
+  possono divergere. Testo sul fondo 12,9:1, filetto 3,4–3,9:1; mai pieno su una superficie (l'ambito resta
+  l'unica campitura calda piena). [Regole §4](design-rules.md#il-colore-del-cambiato-proposta-1590)
+- `rg-changed` + `rg-changed__was` — il segno: fondo, filetto da 2 px, «era <del>180</del>» (o «era vuoto»).
+  [changed](components/changed.md)
+- `rg-change-sheet` — il foglio dei cambi di una fase per l'ufficio: tutta la fase, celle cambiate in giallo
+  con com'erano, righe uguali in grigio, «Scrivi al reparto» e «Ho visto i cambi». [change-sheet](components/change-sheet.md)
+- `rg-change-notice` (e `rg-change-notice-list`) — la riga sottile nella pagina del prodotto, al posto di
+  `rg-proposal-notice` quando c'è solo da guardare. Componente a sé, non variante: altro elemento, altro stato,
+  altro colore. [change-notice](components/change-notice.md)
+
+**Icone che mancano nel set**: pausa e lucchetto ([icons](components/icons.md)). Pagine nuove:
+`examples/rg-floor.html`, `rg-floor-chi-sei.html`, `rg-floor-tre-azioni.html`; vetrina, tavole 68–76.
+
 ## 1.58.1 — proposta (ramo `fase-gesti-telefono`, non rilasciata)
 
 **Patch.** Nessuna classe o token aggiunto, rimosso o rinominato. Cambia solo il comportamento sotto

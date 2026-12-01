@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RG — tablet di reparto: chi sei?</title>
+  <!-- Base RG importata nello stesso ordine richiesto alle applicazioni. Qui NON c'e CSS locale.
+       La prima schermata del tablet di reparto (proposta 1.59.0), subito dopo il QR: chi lavora.
+       Senza barra delle azioni in fondo: si sceglie toccando un nome. -->
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles/rg-core.css">
+  <link rel="stylesheet" href="../styles/rg-typography.css">
+  <link rel="stylesheet" href="../styles/rg-components.css">
+  <link rel="stylesheet" href="../styles/rg-layout.css">
+  <link rel="stylesheet" href="../styles/rg-utilities.css">
+</head>
+<body>
+<div class="rg-floor">
+
+  <header class="rg-floor__bar">
+    <p class="rg-floor__phase">Pressatura e soffiatura</p>
+  </header>
+
+  <div class="rg-floor__product">
+    <img class="rg-thumb" src="rg-floor-prodotto.svg" alt="">
+    <div class="rg-floor__heading">
+      <p class="rg-floor__title">MAGIC SHOPPER LARGE · OCELOT</p>
+      <p class="rg-floor__meta">FENDI · DAVANTI - DIETRO</p>
+    </div>
+  </div>
+
+  <main class="rg-floor__body">
+    <section class="rg-floor-who" aria-labelledby="chi-sei">
+      <h1 class="rg-floor-who__title" id="chi-sei">Chi sei?</h1>
+      <form method="post" action="#">
+        <ul class="rg-floor-who__names">
+          <li><button class="rg-floor-who__name rg-floor-who__name--current" type="submit" name="nome" value="Marco" aria-current="true">Marco</button></li>
+          <li><button class="rg-floor-who__name" type="submit" name="nome" value="Luca">Luca</button></li>
+          <li><button class="rg-floor-who__name" type="submit" name="nome" value="Sara">Sara</button></li>
+          <li><button class="rg-floor-who__name" type="submit" name="nome" value="Paolo">Paolo</button></li>
+          <li><button class="rg-floor-who__name" type="submit" name="nome" value="Anna">Anna</button></li>
+          <li><button class="rg-floor-who__name" type="submit" name="nome" value="Davide">Davide</button></li>
+        </ul>
+      </form>
+      <details class="rg-floor-who__add">
+        <summary><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-aggiungi"></use></svg>Non ci sei? Scrivi il tuo nome</summary>
+        <form class="rg-floor-who__new" method="post" action="#">
+          <label class="rg-u-visually-hidden" for="nome-nuovo">Il tuo nome</label>
+          <input class="rg-input" id="nome-nuovo" name="nome" autocomplete="off" autocapitalize="words" placeholder="Il tuo nome">
+          <button class="rg-button rg-button--primary" type="submit">Aggiungi</button>
+        </form>
+      </details>
+      <p class="rg-floor-who__note">Il nome scritto qui resta nell'elenco di questo tablet. In nero chi ha lavorato per ultimo. Per cambiare persona si tocca il nome in alto.</p>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>

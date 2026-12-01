@@ -23,8 +23,16 @@ quello che cerca, e «Elimina» sta a un bottone di distanza da «Costi».
   Etichette, Costi). L'azione primaria non entra in un gruppo di icone: resta icona + testo.
 - **L'azione distruttiva sta in un gruppo suo**, l'ultimo, separato dal filetto (§2 delle regole).
   In testata di pagina ha il testo («Elimina»). A sola icona dove si applica a **un solo oggetto
-  a vista**, con la conferma: in una riga di tabella, perché si ripete, e nella testa del blocco della
-  fase («Elimina la fase N», dalla 1.19.0), perché numero e nome sono a pochi centimetri.
+  a vista** e si ripete, con la conferma: in una riga di tabella. Nella testa del blocco della fase
+  è stata a sola icona dalla 1.19.0 alla 1.59.0; **dalla 1.59.1 ha di nuovo il testo** («Elimina la
+  fase», `rg-button rg-button--danger`), perché accanto a bottoni col bordo e col nome un cestino
+  muto non si leggeva come un bottone.
+- **Nella testa della fase** (`rg-phase-panel__gestures`, dalla 1.59.1) i gruppi sono di bottoni
+  `rg-button--secondary` con icona e testo, non di icone: sono gesti rari e con conseguenze, e senza
+  un segno universale. La fila sta in una riga sua sotto il titolo, tutti i bottoni alti 40 (44 al
+  tocco), l'ultimo gruppo — quello di «Elimina la fase» — a destra sopra i 680 px, e il filetto fra i
+  gruppi non resta mai appeso a inizio riga. Vedi
+  [phase-switch](phase-switch.md#la-testa-della-fase-i-gesti-in-una-riga-loro-1591).
 - **Menu «Altre azioni» solo per azioni secondarie e non distruttive**, di uso raro: Nuovo proto,
   Copia parti. Non ci vanno l'azione primaria, un'eliminazione o qualunque azione senza la quale la
   pagina non si usa (regola della disclosure: nessuna azione critica nascosta). Il trigger ha sempre

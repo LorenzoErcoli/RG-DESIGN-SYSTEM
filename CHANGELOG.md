@@ -7,6 +7,56 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.59.1 — 2026-12-01 (proposta, ramo `fase-testata`)
+
+**Patch.** Nessuna classe o token aggiunto, rimosso o rinominato. Cambia la disposizione della testa del blocco
+della fase (`rg-phase-panel__head`) e la riga «Fase N di M» (`__kind`). Il ramo `tablet-compatto` (proposta
+1.60.0, solo `rg-floor*`, `rg-side-mark`, `rg-bed-layout`) non è toccato.
+
+### La testa della fase: i gesti in una riga loro
+
+Giudizio sulla 1.59.0, a ~1150 px: «quei bottoni sembra che volino e non si capiscono nemmeno che sono
+cliccabili; alcune scritte si spezzano altre no, le altezze non sono uguali».
+
+- **`__heading` e `__gestures` a riga intera** (`flex: 1 1 100%`; erano `1 1 32ch` e `none`), e `__head` allinea in
+  alto (`align-items: flex-start`, era `center`): i gesti non si centrano più su un titolo alto tre righe, e il
+  titolo non perde larghezza per far posto ai gesti. `__gestures` è rientrata sul filo del titolo come `__meta` e
+  `__purpose`. Ordine visivo = ordine del markup: titolo, gesti, titoletto, riepilogo, documento.
+- **Tutti i bottoni della fila alti 40 px** (44 su `pointer: coarse`): `rg-button` e `rg-icon-button` dentro
+  `__gestures`, compresi i `<summary>` dei menu, gli `<a>` e un eventuale `--small`. Prima: 41 i bottoni di testo
+  (interlinea del corpo), 40 l'icona, 32 i piccoli.
+- **«Elimina la fase» in fondo a destra** sopra i 680 px: l'ultimo `rg-action-group`, se contiene
+  `rg-button--danger` o `rg-icon-button--danger`, ha `margin-inline-start: auto` e niente filetto. Il controllo sul
+  pericolo (`:has`) evita che, senza il gruppo dell'eliminazione, «Cambia tipo…» finisca a destra da solo.
+- **Il filetto fra i gruppi resta, ma non resta mai appeso a inizio riga.** Ogni gruppo della fila lo porta fuori
+  dal suo filo (margine negativo = filetto + 12 px) e una striscia del colore del pannello larga un filetto copre la
+  colonna dove cade quello di un gruppo a inizio riga. Misurato a 1150 px con quattro gruppi: prima della
+  correzione il gruppo 2 e il 3 andavano a capo col filetto in testa e i bottoni a x 106 invece di 85; dopo, tutti
+  a 85. A 1700 px i gruppi 1 e 2 stanno sulla stessa riga col filetto fra loro.
+- **Sotto i 680 px un bottone per riga**, a tutta larghezza, testo a sinistra; 16 px fra i gruppi e 4 dentro,
+  niente filetto (dalla 1.58.1, resta). Una voce più lunga della riga va a capo dentro il suo bottone. Misurato a
+  375 px: pagina 375 su 375, dieci bottoni larghi 309 e alti 40; a 280 px «Fasi doppie nelle altre parti · 8» va
+  su due righe (57 px) e la pagina resta 280.
+- **Nel markup** (lo cambia la piattaforma, il DS non lo impone): gesti `rg-button rg-button--secondary` con icona
+  e testo invece di `--ghost`; «Elimina la fase» `rg-button rg-button--danger` con icona e testo invece del
+  `rg-icon-button` a sola icona della 1.19.0. Gruppi nell'ordine: fasi di questa parte, altre parti, questa
+  fase, eliminare.
+
+### «Fase N di M»: il punto in coda (`rg-phase-panel__kind`)
+
+Il separatore «·» era il `::before` della voce dopo: quando quella andava a capo il punto andava con lei e
+compariva a inizio riga. Ora è l'`::after` di ogni voce tranne l'ultima, attaccato alla sua ultima parola: chiude
+una riga, non ne apre mai una. Ogni voce va a capo intera finché ci sta e si spezza dentro di sé solo se è più
+lunga della riga (`overflow-wrap: anywhere`, niente `nowrap`). Stessa luce di prima (8 · 8);
+`__kind > .rg-dept-label` resta nero.
+
+**Pagina nuova**: `examples/rg-phase-head.html`. Vetrina, tavola 78. Doc: [phase-switch](components/phase-switch.md#la-testa-della-fase-i-gesti-in-una-riga-loro-1591),
+[action-group](components/action-group.md).
+
+**Per chi aggiorna**: il markup vecchio (gesti `--ghost`, cestino a sola icona) continua a funzionare, ma ora sta in
+una riga sua sotto il titolo e non più accanto. Il markup nuovo **non** va usato col CSS 1.59.0: misurato a
+1150 px, la fila intera resta accanto al titolo e la pagina si allarga a 2027 px.
+
 ## 1.59.0 — 2026-12-01
 
 **Minor.** Un token nuovo (`--rg-color-changed`, con due derivati) e dieci componenti nuovi, tutti additivi:

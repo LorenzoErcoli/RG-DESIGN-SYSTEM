@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RG — la testa della fase, coi gesti in una riga loro</title>
+  <!-- Base RG importata nello stesso ordine richiesto alle applicazioni. Qui NON c'e CSS locale.
+       La testa del blocco della fase (1.59.1): titolo a riga intera, poi i gesti in una riga loro sul
+       filo del titolo, a gruppi, tutti alla stessa altezza; «Elimina la fase» in fondo a destra sopra
+       i 680 px, ultimo di una colonna di bottoni a tutta larghezza sotto. La riga «Fase N di M» ha il
+       punto in coda alla voce prima, e non comincia mai una riga. Pagina da aprire a 1150, 820 e
+       375 px: la components library la mostra in un iframe da telefono. -->
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles/rg-core.css">
+  <link rel="stylesheet" href="../styles/rg-typography.css">
+  <link rel="stylesheet" href="../styles/rg-components.css">
+  <link rel="stylesheet" href="../styles/rg-layout.css">
+  <link rel="stylesheet" href="../styles/rg-utilities.css">
+</head>
+<body>
+<main class="rg-u-p-4">
+  <form method="post" action="#" onsubmit="return false">
+    <section class="rg-phase-panel" aria-labelledby="titolo-fase-2">
+      <p class="rg-phase-panel__department"><span class="rg-dept-label"><span class="rg-dept-mark rg-dept-mark--pressatura rg-dept-mark--quiet" aria-hidden="true"></span><span class="rg-dept-label__kind">Reparto</span> Pressatura e soffiatura</span></p>
+      <header class="rg-phase-panel__head">
+        <div class="rg-phase-panel__heading">
+          <span class="rg-phase-panel__num" aria-hidden="true">2</span>
+          <div class="rg-phase-panel__name">
+            <p class="rg-phase-panel__kind"><span>Fase 2 di 4</span><span>rimozione garze</span><span>Principale · con la 1 e la 3</span></p>
+            <h2 class="rg-phase-panel__title" id="titolo-fase-2"><span class="rg-u-visually-hidden">Fase 2: </span>Pressatura e soffiatura iniziale</h2>
+          </div>
+        </div>
+
+        <div class="rg-phase-panel__gestures" role="group" aria-label="Azioni sulla fase 2">
+          <!-- (1) Le fasi di questa parte -->
+          <div class="rg-action-group" role="group" aria-label="Fasi di questa parte">
+            <details class="rg-action-menu">
+              <summary class="rg-button rg-button--secondary rg-action-menu__trigger"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-collega"></use></svg>Collega a un'altra fase</summary>
+              <ul class="rg-action-menu__list">
+                <li><button class="rg-action-menu__item" type="submit">Fase 4 · Controllo qualità</button></li>
+              </ul>
+            </details>
+            <button class="rg-button rg-button--secondary" type="submit"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scollega"></use></svg>Togli dal gruppo</button>
+            <button class="rg-button rg-button--secondary" type="submit"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-aggiungi"></use></svg>Aggiungi «Pulizia fili»</button>
+          </div>
+          <!-- (2) Le altre parti -->
+          <div class="rg-action-group" role="group" aria-label="Altre parti">
+            <details class="rg-action-menu">
+              <summary class="rg-button rg-button--secondary rg-action-menu__trigger"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-copia"></use></svg>Tieni uguale a un'altra parte</summary>
+              <ul class="rg-action-menu__list">
+                <li><button class="rg-action-menu__item" type="submit">DIETRO</button></li>
+              </ul>
+            </details>
+            <button class="rg-button rg-button--secondary" type="button" aria-haspopup="dialog"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-collega"></use></svg>Per tutto il prodotto</button>
+            <a class="rg-button rg-button--secondary" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Fasi doppie nelle altre parti · 8</a>
+            <button class="rg-button rg-button--secondary" type="submit"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scollega"></use></svg>Tieni solo su questa parte</button>
+          </div>
+          <!-- (3) Questa fase -->
+          <div class="rg-action-group" role="group" aria-label="Questa fase">
+            <button class="rg-button rg-button--secondary" type="submit"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-ricarica"></use></svg>Rileggi la scheda</button>
+            <button class="rg-button rg-button--secondary" type="button" aria-haspopup="dialog"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-modifica"></use></svg>Cambia tipo…</button>
+          </div>
+          <!-- (4) Elimina la fase: ultimo gruppo, in fondo a destra sopra i 680 px -->
+          <div class="rg-action-group">
+            <button class="rg-button rg-button--danger" type="submit" data-conferma="Si elimina «Pressatura e soffiatura iniziale» con le sue operazioni e i valori scritti."><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-elimina"></use></svg>Elimina la fase</button>
+          </div>
+        </div>
+
+        <div class="rg-phase-panel__purpose">
+          <label class="rg-field">
+            <span class="rg-field__label">Titoletto</span>
+            <input class="rg-input" type="text" value="quella del davanti" maxlength="40" aria-describedby="aiuto-titoletto-2">
+            <span class="rg-field__help" id="aiuto-titoletto-2">Si aggiunge a «Pressatura» nell'elenco e sul foglio. Massimo 40 caratteri.</span>
+          </label>
+        </div>
+        <div class="rg-phase-panel__summary">
+          <p class="rg-phase-panel__meta"><span>2 pressate</span><span>dati scritti a mano</span></p>
+          <div class="rg-phase-panel__status"><span class="rg-badge rg-badge--pending">costo non calcolato</span></div>
+        </div>
+      </header>
+      <div class="rg-phase-panel__body">
+        <p>Il contenuto della fase.</p>
+      </div>
+    </section>
+  </form>
+</main>
+</body>
+</html>

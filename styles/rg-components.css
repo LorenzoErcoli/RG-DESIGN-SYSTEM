@@ -892,7 +892,9 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
 /* Attaccato alle linguette: sale di un filetto (la linguetta scelta ci si posa sopra e lo copre) e
    perde l'angolo tondo dove comincia la prima linguetta. */
 .rg-phase-switch ~ .rg-phase-panel { margin-top: calc(-1 * var(--rg-border-hairline)); border-start-start-radius: 0; }
-.rg-phase-panel__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rg-space-3) var(--rg-space-6); padding: var(--rg-space-4) var(--rg-space-6); border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+/* align-items: flex-start dalla 1.59.1 (era center): nulla nella testa si centra su un vicino alto tre
+   righe. Vedi I GESTI IN UNA RIGA LORO, sotto __gestures. */
+.rg-phase-panel__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--rg-space-3) var(--rg-space-6); padding: var(--rg-space-4) var(--rg-space-6); border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
 /* TESTA TITOLATA (v1.17.0) — il blocco della fase dice da solo «questa e una fase». Il giudizio da cui
    nasce: «ricamo normale va sotto e va fatto capire che e una fase e deve avere qualche cosa che mette
    insieme il titolo con quello che c'e sotto; il numero di fase e scomparso». Quindi la testa del
@@ -903,12 +905,21 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
    si comprime (rg-page-header--compact) e parla della parte. Rivede la regola 1.16 «il titolo non si
    ripete nel pannello»: in un gruppo il titolo sta sulla linguetta (il comando) e nella testa (il
    titolo di cio che si compila). */
-.rg-phase-panel__heading { flex: 1 1 32ch; min-width: 0; display: flex; align-items: flex-start; gap: var(--rg-space-3); }
+/* Riga intera dalla 1.59.1 (era flex: 1 1 32ch): accanto ai gesti il titolo perdeva la larghezza che
+   i gesti prendevano, e andava a capo a meta'. */
+.rg-phase-panel__heading { flex: 1 1 100%; min-width: 0; display: flex; align-items: flex-start; gap: var(--rg-space-3); }
 /* Il numero cade sulla linea del nome: salta l'altezza dell'etichetta sopra. */
 .rg-phase-panel__num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--rg-space-8); height: var(--rg-space-8); margin-top: calc(var(--rg-font-size-xs) * var(--rg-line-height-technical) + var(--rg-space-1)); color: var(--rg-color-white); background: var(--rg-color-black); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-black); border-radius: var(--rg-radius-sm); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-md); font-variant-numeric: tabular-nums; }
 .rg-phase-panel__name { min-width: 0; display: grid; gap: var(--rg-space-1); }
 .rg-phase-panel__kind { display: flex; flex-wrap: wrap; gap: 0 var(--rg-space-2); margin: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xs); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
-.rg-phase-panel__kind > * + *::before { content: "·"; content: "·" / ""; padding-right: var(--rg-space-2); color: var(--rg-color-neutral-400); }
+/* IL PUNTO E' LA CODA DELLA VOCE PRIMA (1.59.1). Fino alla 1.59.0 era il ::before della voce DOPO:
+   quando quella andava a capo il punto andava con lei, e la riga nuova cominciava con «·». Ora e'
+   l'::after di ogni voce tranne l'ultima, attaccato alla sua ultima parola (nessuno spazio fra i due,
+   quindi nessun punto di rottura): resta in fondo alla riga, mai in testa. Ogni voce e' un elemento
+   flessibile, quindi va a capo intera finche' ci sta; si spezza dentro di se' solo se e' piu' lunga
+   della riga (overflow-wrap), come una voce lunga al telefono. Stessa luce di prima: 8 · 8. */
+.rg-phase-panel__kind > * { min-width: 0; overflow-wrap: anywhere; }
+.rg-phase-panel__kind > *:not(:last-child)::after { content: "·"; content: "·" / ""; padding-left: var(--rg-space-2); color: var(--rg-color-neutral-400); }
 .rg-phase-panel__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xl); font-weight: var(--rg-weight-heading); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
 .rg-phase-panel__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--rg-space-2); margin: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); line-height: var(--rg-line-height-technical); }
 .rg-phase-panel__meta > * + *::before { content: "·"; content: "·" / ""; padding-right: var(--rg-space-2); color: var(--rg-color-neutral-400); }
@@ -922,7 +933,51 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
    Elimina fase, con icona + testo e conferma), __summary (riepilogo a sinistra, stato a destra) e
    __document (rg-document, il documento della fase, una volta sola, sopra le tab). I gesti stanno
    nella riga del titolo e il documento due righe sotto: separati senza bisogno di un colore. */
-.rg-phase-panel__gestures { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--rg-space-2); margin-inline-start: auto; }
+/* I GESTI IN UNA RIGA LORO (1.59.1) — giudizio sulla 1.59.0, a ~1150 px: «quei bottoni sembra che
+   volino e non si capiscono nemmeno che sono cliccabili; alcune scritte si spezzano altre no, le
+   altezze non sono uguali». Tre cause, tre cambi:
+   1) NON FLUTTUANO. __gestures era accanto al titolo, centrata (align-items: center della testa) su un
+      blocco alto tre righe (__kind, __title, il titoletto sotto): stava a mezz'aria. Ora e' una RIGA
+      SUA, sotto __heading (riga intera anche lei), allineata a sinistra e rientrata sul filo del titolo
+      come __meta, __summary e __purpose. Ordine visivo = ordine del markup: titolo, gesti, titoletto.
+   2) IL TITOLO NON SI SPEZZA PIU' per far posto ai gesti: __heading non divide la riga con nessuno.
+   3) STESSA ALTEZZA. Tutti i bottoni della fila — <button>, <a> e il <summary> dei menu — sono alti
+      40 (44 su pointer: coarse), anche se nel markup c'e' un --small: la fila e' una e si legge come
+      una. Padding verticale 8 e interlinea tecnica: una riga di testo sta comoda nei 40, due (al
+      telefono, una voce lunga) crescono senza tagliare.
+   Cliccabili: dalla 1.59.1 i gesti sono rg-button--secondary (bordo nero, fondo bianco) con icona e
+   testo, e «Elimina la fase» e' rg-button--danger con icona e testo (non piu' a sola icona). Il DS
+   non lo impone col CSS: lo dice il doc, e il markup lo sceglie.
+   Sopra i 680 px l'ultimo gruppo, se contiene il bottone di pericolo, sta in fondo a destra (vedi la
+   regola sotto). Sotto i 680 px un bottone per riga, a tutta larghezza (blocco @media in fondo). */
+.rg-phase-panel__gestures { position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: var(--rg-space-2) calc(var(--rg-space-2) + var(--rg-border-hairline) + var(--rg-space-3)); margin-inline-start: 0; padding-inline-start: calc(var(--rg-space-8) + var(--rg-space-3)); }
+/* IL FILETTO FRA I GRUPPI NON RESTA APPESO A INIZIO RIGA. I gruppi sono larghi (quello delle altre
+   parti, con quattro bottoni, passa i 900 px): a ~1150 px vanno a capo, e il filetto di
+   rg-action-group + rg-action-group restava in testa alla riga nuova, coi bottoni 21 px piu' dentro
+   di quelli sopra (misurato: 106 contro 85). Qui OGNI gruppo porta il suo filetto, e lo porta FUORI
+   dal suo filo: margine negativo pari a filetto + padding, cosi' i bottoni di ogni gruppo a inizio
+   riga cadono sul filo del titolo; fra due gruppi sulla stessa riga la distanza e' quella di prima
+   (8 + filetto + 12), resa dal column-gap. Il filetto di un gruppo a inizio riga cade allora sempre
+   nella stessa colonna, 13 px a sinistra del filo, e una striscia del colore del pannello larga un
+   filetto (::before) lo copre. La striscia sta sotto tutto cio' che e' posizionato dopo di lei (menu,
+   suggerimenti) e lontana dal contorno di focus dei bottoni (2 + 3 px). Non si usa overflow: clip,
+   che taglierebbe anche i menu aperti e i contorni di focus. */
+.rg-phase-panel__gestures::before { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: calc(var(--rg-space-8) + var(--rg-space-3) - var(--rg-border-hairline) - var(--rg-space-3)); width: var(--rg-border-hairline); background: var(--rg-color-surface-raised); pointer-events: none; }
+.rg-phase-panel__head .rg-phase-panel__gestures > .rg-action-group { margin-inline-start: calc(-1 * (var(--rg-border-hairline) + var(--rg-space-3))); padding-inline-start: var(--rg-space-3); border-inline-start: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+.rg-phase-panel__gestures :is(.rg-button, .rg-icon-button) { min-height: calc(var(--rg-space-8) + var(--rg-space-2)); padding-block: var(--rg-space-2); line-height: var(--rg-line-height-technical); }
+.rg-phase-panel__gestures .rg-icon-button { min-width: calc(var(--rg-space-8) + var(--rg-space-2)); }
+/* «ELIMINA LA FASE» IN FONDO A DESTRA. L'ultimo gruppo, se porta il bottone di pericolo, e' spinto a
+   destra (margine automatico) e staccato dagli altri dallo spazio: niente filetto, che li' non
+   separerebbe niente. Fra gli altri gruppi il filetto di rg-action-group + rg-action-group resta.
+   La condizione sul pericolo (:has) e' perche' l'ultimo gruppo non e' sempre l'eliminazione: chi non
+   puo' eliminare vede i gesti senza quel gruppo, e «Cambia tipo…» non deve finire a destra da solo. */
+@media (min-width: 681px) {
+  .rg-phase-panel__gestures > .rg-action-group:last-child:has(.rg-button--danger, .rg-icon-button--danger) { margin-inline-start: auto; padding-inline-start: 0; border-inline-start: 0; }
+}
+@media (pointer: coarse) {
+  .rg-phase-panel__gestures :is(.rg-button, .rg-icon-button) { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
+  .rg-phase-panel__gestures .rg-icon-button { min-width: calc(var(--rg-space-12) - var(--rg-space-1)); }
+}
 .rg-phase-panel__summary { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rg-space-2) var(--rg-space-6); padding-inline-start: calc(var(--rg-space-8) + var(--rg-space-3)); }
 .rg-phase-panel__summary > .rg-phase-panel__status { margin-inline-start: auto; }
 .rg-phase-panel__document { flex-basis: 100%; min-width: 0; }
@@ -1036,18 +1091,22 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
      otto pixel piu' dentro (1.42.0; valeva gia' per la fascia d'ambito da sola). */
   .rg-phase-panel > .rg-scope-band, .rg-phase-panel > .rg-twin-band { padding-inline: var(--rg-space-4); }
   .rg-phase-panel__department { margin-inline: var(--rg-space-4); }
-  .rg-phase-panel__gestures { justify-content: flex-start; margin-inline-start: 0; }
-  /* I GESTI STANNO NELLA TESTA (proposta 1.58.1). Con flex: none i gesti erano larghi quanto il loro
-     contenuto: due bottoni con testo e «Elimina» fanno ~440 px in una testa di ~310, e la pagina di
-     una fase in un gruppo scorreva di lato a 375 px. Qui si possono stringere fino alla larghezza
-     della testa, e i gruppi dentro vanno a capo (rg-action-group ha gia flex-wrap). Se ci stanno
-     accanto al titolo ci restano, come prima. */
-  .rg-phase-panel__gestures { flex: 0 1 auto; min-width: 0; column-gap: var(--rg-space-4); }
-  .rg-phase-panel__gestures > .rg-action-group { min-width: 0; max-width: 100%; }
-  /* Niente filetto ne rientro fra i gruppi: quando il secondo va a capo, il filetto restava appeso a
-     inizio riga, staccato da cio che separa. Li divide lo spazio: 16 px fra i gruppi contro i 4 dentro
-     un gruppo, o la riga nuova. */
-  .rg-phase-panel__gestures > .rg-action-group + .rg-action-group { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; }
+  /* I GESTI STANNO NELLA TESTA (proposta 1.58.1; rivista nella 1.59.1). Nella 1.58.1 __gestures si
+     stringeva accanto al titolo (flex: 0 1 auto); dalla 1.59.1 e' sempre una riga sua (sopra), e qui
+     perde il rientro come le altre zone. */
+  .rg-phase-panel__gestures { padding-inline-start: 0; }
+  /* UN BOTTONE PER RIGA (1.59.1). La fila diventa una colonna: ogni figlio (un gruppo, o un bottone
+     sciolto) e' largo quanto la testa, e dentro un gruppo i bottoni stanno uno sotto l'altro, a tutta
+     larghezza, testo a sinistra. Una voce piu' lunga della riga va a capo DENTRO il suo bottone
+     (misurato a 375 px: «Fasi doppie nelle altre parti · 8»), e la pagina non si allarga. */
+  .rg-phase-panel__gestures { flex-direction: column; align-items: stretch; gap: var(--rg-space-4); }
+  .rg-phase-panel__gestures > .rg-action-group { display: flex; flex-direction: column; align-items: stretch; min-width: 0; max-width: 100%; }
+  .rg-phase-panel__gestures .rg-button { width: 100%; justify-content: flex-start; text-align: left; }
+  /* Niente filetto ne rientro fra i gruppi (1.58.1, resta): uno sotto l'altro il filetto verticale non
+     separerebbe niente. Li divide lo spazio: 16 px fra i gruppi contro i 4 dentro un gruppo.
+     «Elimina la fase» e' l'ultimo gruppo, con lo stesso spazio davanti. */
+  .rg-phase-panel__gestures > .rg-action-group + .rg-action-group, .rg-phase-panel__head .rg-phase-panel__gestures > .rg-action-group { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; }
+  .rg-phase-panel__gestures::before { content: none; }
 }
 
 /* Modal / dialog — overlay con backdrop; shell riusabile (promosso da product-platform, v0.3.0) */

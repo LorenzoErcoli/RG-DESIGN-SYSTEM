@@ -54,3 +54,10 @@ in una finestra sua (nella components library stanno dentro iframe da 820 e da 3
 - [`rg-floor-appshell.html`](rg-floor-appshell.html) — la stessa Pressatura dentro `rg-appshell`, come la serve la piattaforma.
 
 `rg-floor-prodotto.svg` è il segnaposto della foto del prodotto, non un'icona del set.
+
+## La testa della fase (1.59.1)
+
+[`rg-phase-head.html`](rg-phase-head.html) — la testa del blocco della fase coi gesti in una riga loro, a
+quattro gruppi, e «Elimina la fase» in fondo a destra. Senza CSS locale: va aperta a 1150, 820 e 375 px
+(la components library la mostra in un iframe da telefono, tavola 78), perché sotto i 680 px la fila
+diventa un bottone per riga e la soglia dipende dal viewport.

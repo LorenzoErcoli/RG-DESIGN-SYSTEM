@@ -12,7 +12,8 @@ Nessuna.
 
 | Elemento | Cosa porta |
 | --- | --- |
-| `rg-floor-settings` | La griglia: due colonne, **anche al telefono** (da 1.60.0). Al telefono, e nella colonna stretta del tablet orizzontale (`rg-floor__context`), l'etichetta e «Cambia» (alto 44 al telefono) stanno sulla prima riga e il valore sotto, a tutta larghezza: stesso markup. |
+| `rg-floor-setting__note` | (1.60.0) Facoltativa, dentro `__value` dopo il valore: da dove viene, «calcolato» o «scritto a mano», tondo grigio 16 (14 al telefono). Una parola, non un colore. |
+| `rg-floor-settings` | (Dentro un [`rg-floor-fold`](floor-fold.md) la riga sta da sola, senza bordo e con un filetto sopra.) La griglia: due colonne, **anche al telefono** (da 1.60.0). Al telefono, e nella colonna stretta del tablet orizzontale (`rg-floor__context`), l'etichetta e «Cambia» (alto 44 al telefono) stanno sulla prima riga e il valore sotto, a tutta larghezza: stesso markup. |
 | `rg-floor-setting` | Una riga: riquadro bianco col filetto nero. |
 | `rg-floor-setting__label` | «Scopo», maiuscolo piccolo. |
 | `rg-floor-setting__value` | «rimozione garze», 20 grassetto. |

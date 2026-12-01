@@ -7286,7 +7286,7 @@
       "rulesRef": "design-rules.md#11-accessibilità-e-comportamento",
       "specimenAnchor": "floor",
       "snippet": "<div class=\"rg-floor\"><header class=\"rg-floor__bar\"><p class=\"rg-floor__phase\">Pressatura<span class=\"rg-floor__step\">fase 2 di 10</span></p><a class=\"rg-floor__who\" href=\"/reparto/chi-sei\"><span class=\"rg-u-visually-hidden\">Chi lavora: </span><span class=\"rg-floor__who-name\">Marco</span></a></header><div class=\"rg-floor__product\"><img class=\"rg-thumb\" src=\"/products/441/miniatura\" alt=\"\"><div class=\"rg-floor__heading\"><h1 class=\"rg-floor__title\">MAGIC SHOPPER LARGE · OCELOT</h1><p class=\"rg-floor__meta\">tutto il prodotto · 1 prodotto per pressata</p></div></div><main class=\"rg-floor__body\"></main><div class=\"rg-floor__actions\"><a class=\"rg-button rg-button--outline\" href=\"#\"><svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/ds/icons/rg-icons.svg#rg-icon-avviso\"></use></svg>Problema</a><button class=\"rg-button rg-button--primary rg-floor__main\" type=\"submit\"><svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/ds/icons/rg-icons.svg#rg-icon-conferma\"></use></svg>Fatta</button></div></div>",
-      "notes": "PROPOSTA 1.59.0, ramo tablet-reparto: tablet di reparto della RG Product Suite, pilota Pressatura, bozza approvata da Lorenzo il 01/12. Famiglia rg-floor* (shop floor); rg-dept-* resta il segno del reparto. Regole della famiglia: bersagli 56-64 px (~1 cm), poche scritte e valori grandi, colore solo per cambiato (rg-changed) o mancante (--todo), filetto nero = si cambia, grigio = si legge, tratteggio = chiuso. __bar sticky in alto, fuoco bianco. __actions position: fixed in fondo, figlia diretta di rg-floor: rg-floor:has(> __actions) si prende in fondo l'altezza della barra + safe-area, e :root riserva scroll-padding (WCAG 2.4.11). Bottoni rg-button alti 76 (64 sotto 680 px); le secondarie flex none (parola intera), la principale rg-floor__main flex 1 1 0 e min-width 0, ultima a destra. Con tre azioni sotto 680 px le secondarie perdono l'icona. Misurato a 375 px: Problema 126 / Fatta 209; Problema 94 / Pausa 71 / Fine ricamo 161, pagina 375. __who e un collegamento a Chi sei? con chevron disegnato dal DS; nome lungo troncato, massimo meta barra. Icone mancanti nel set: pausa e lucchetto. Pagine: examples/rg-floor.html, rg-floor-chi-sei.html, rg-floor-tre-azioni.html. DENTRO rg-appshell (stessa proposta): nessuna classe; con rg-floor figlio diretto di rg-appshell__main (regole in rg-layout.css) il main perde padding e max-width e diventa colonna flessibile (schermata da bordo a bordo, il floor riempie l'altezza sotto la topbar), e la rg-topbar figlia di rg-appshell diventa position relative con z-index dropdown: scorre via e resta ferma solo rg-floor__bar. Il corpo li e un div (niente main dentro main). Misurato nella piattaforma a 820 prima: barra a 32 px dai bordi (741 su 805), due barre sticky a top 0 con la nera sopra Esci; dopo, examples/rg-floor-appshell.html: barra 820 da left 0, topbar a -300 dopo 300 px di scorrimento. :root:has(.rg-floor__bar) riserva anche scroll-padding in alto. COMPATTA, PROPOSTA 1.60.0 (ramo tablet-compatto; Lorenzo: «ci vuole un sacco di scroll» e «quello che rimane fisso e davvero tanto grande» al telefono; «capire su tablet orizzontale come funziona»). Telefono <= 680: __bar position relative (scorre via), alta 48, back 48, who 44, «fase N di M» a 14 sotto; :root scroll-padding-start 16. --rg-floor-action 48 e --rg-floor-actions-pad 8: barra 65; padding-bottom della schermata e scroll-padding-end seguono le due variabili. Secondaria con icona (non __main): flex-direction column, parola a 14 sotto l'icona 20 (Problema 78x48); la regola 1.59.0 che toglieva le icone con tre azioni e tolta (Problema 78, Pausa 71, Fine ricamo 186 a 375). Foto 56, titolo 16, corpo padding e gap 12. >= 1024: __body:has(> __context) griglia 5fr/7fr gap 24; ogni altro figlio del corpo 1/-1 (sopra, largo); __context e __work grid gap 16; sotto 1024 display: contents (colonna unica nell'ordine del DOM). Barre a 1024+: 64 (pad 4) e 89 (bottoni 64, pad 12). Misurato con examples/rg-floor-pressatura.html, prima -> dopo: 375x812 2936 -> 1387 (fermo 21% -> 8%); 820x1180 2776 -> 2196; 1180x820 3004 -> 1401 (due colonne 462/646). Nessun bersaglio sotto 44 al telefono ne sotto 56 sul tablet.",
+      "notes": "PROPOSTA 1.59.0, ramo tablet-reparto: tablet di reparto della RG Product Suite, pilota Pressatura, bozza approvata da Lorenzo il 01/12. Famiglia rg-floor* (shop floor); rg-dept-* resta il segno del reparto. Regole della famiglia: bersagli 56-64 px (~1 cm), poche scritte e valori grandi, colore solo per cambiato (rg-changed) o mancante (--todo), filetto nero = si cambia, grigio = si legge, tratteggio = chiuso. __bar sticky in alto, fuoco bianco. __actions position: fixed in fondo, figlia diretta di rg-floor: rg-floor:has(> __actions) si prende in fondo l'altezza della barra + safe-area, e :root riserva scroll-padding (WCAG 2.4.11). Bottoni rg-button alti 76 (64 sotto 680 px); le secondarie flex none (parola intera), la principale rg-floor__main flex 1 1 0 e min-width 0, ultima a destra. Con tre azioni sotto 680 px le secondarie perdono l'icona. Misurato a 375 px: Problema 126 / Fatta 209; Problema 94 / Pausa 71 / Fine ricamo 161, pagina 375. __who e un collegamento a Chi sei? con chevron disegnato dal DS; nome lungo troncato, massimo meta barra. Icone mancanti nel set: pausa e lucchetto. Pagine: examples/rg-floor.html, rg-floor-chi-sei.html, rg-floor-tre-azioni.html. DENTRO rg-appshell (stessa proposta): nessuna classe; con rg-floor figlio diretto di rg-appshell__main (regole in rg-layout.css) il main perde padding e max-width e diventa colonna flessibile (schermata da bordo a bordo, il floor riempie l'altezza sotto la topbar), e la rg-topbar figlia di rg-appshell diventa position relative con z-index dropdown: scorre via e resta ferma solo rg-floor__bar. Il corpo li e un div (niente main dentro main). Misurato nella piattaforma a 820 prima: barra a 32 px dai bordi (741 su 805), due barre sticky a top 0 con la nera sopra Esci; dopo, examples/rg-floor-appshell.html: barra 820 da left 0, topbar a -300 dopo 300 px di scorrimento. :root:has(.rg-floor__bar) riserva anche scroll-padding in alto. COMPATTA, PROPOSTA 1.60.0 (ramo tablet-compatto; Lorenzo: «ci vuole un sacco di scroll» e «quello che rimane fisso e davvero tanto grande» al telefono; «capire su tablet orizzontale come funziona»). Telefono <= 680: __bar position relative (scorre via), alta 48, back 48, who 44, «fase N di M» a 14 sotto; :root scroll-padding-start 16. --rg-floor-action 48 e --rg-floor-actions-pad 8: barra 65; padding-bottom della schermata e scroll-padding-end seguono le due variabili. Secondaria con icona (non __main): flex-direction column, parola a 14 sotto l'icona 20 (Problema 78x48); la regola 1.59.0 che toglieva le icone con tre azioni e tolta (Problema 78, Pausa 71, Fine ricamo 186 a 375). Foto 56, titolo 16, corpo padding e gap 12. >= 1024: __body:has(> __context) griglia 5fr/7fr gap 24; ogni altro figlio del corpo 1/-1 (sopra, largo); __context e __work grid gap 16; sotto 1024 display: contents (colonna unica nell'ordine del DOM). Barre a 1024+: 64 (pad 4) e 89 (bottoni 64, pad 12). Misurato con examples/rg-floor-pressatura.html, prima -> dopo: 375x812 2936 -> 1406 (fermo 21% -> 8%); 820x1180 2776 -> 1666; 1180x820 3004 -> 1267 (disegno --closed con miniatura; aperto 1987 / 2517 / 1521) (due colonne 462/646). Nessun bersaglio sotto 44 al telefono ne sotto 56 sul tablet.",
       "keywords": [
         "tablet",
         "tablet di reparto",
@@ -7424,7 +7424,8 @@
           "rg-floor-settings",
           "rg-floor-setting__label",
           "rg-floor-setting__value",
-          "rg-floor-setting__change"
+          "rg-floor-setting__change",
+          "rg-floor-setting__note"
         ],
         "related": [
           "rg-button",
@@ -7462,7 +7463,7 @@
       "doc": "components/floor-setting.md",
       "specimenAnchor": "floor-setting",
       "snippet": "<div class=\"rg-floor-settings\"><div class=\"rg-floor-setting\"><p class=\"rg-floor-setting__label\" id=\"set-scopo\">Scopo</p><p class=\"rg-floor-setting__value\">rimozione garze</p><a class=\"rg-button rg-button--secondary rg-floor-setting__change\" href=\"#\" aria-describedby=\"set-scopo\">Cambia</a></div></div>",
-      "notes": "PROPOSTA 1.59.0. Filetto nero: si cambia qui. Griglia label/value a sinistra, change a destra (alto 56). Solo valori brevi a parole; un numero con unita va in rg-floor-card. Cambia apre una scelta a bottoni grandi, non un select in riga. aria-describedby verso l'etichetta. 1.60.0: due colonne anche al telefono; al telefono e in rg-floor__context (>= 1024) aree «label change» / «value value», Cambia 44 al telefono a 14: 176 -> 77 a 375.",
+      "notes": "PROPOSTA 1.59.0. Filetto nero: si cambia qui. Griglia label/value a sinistra, change a destra (alto 56). Solo valori brevi a parole; un numero con unita va in rg-floor-card. Cambia apre una scelta a bottoni grandi, non un select in riga. aria-describedby verso l'etichetta. 1.60.0: due colonne anche al telefono; al telefono e in rg-floor__context (>= 1024) aree «label change» / «value value», Cambia 44 al telefono a 14: 176 -> 77 a 375. 1.60.0: __note («calcolato» / «scritto a mano», tondo grigio 16, 14 al telefono) dentro __value; dentro rg-floor-fold__content la riga perde bordo e fondo e prende un filetto sopra.",
       "keywords": [
         "scopo",
         "pressa",
@@ -7475,7 +7476,11 @@
         "editable row",
         "tablet",
         "reparto",
-        "parametro a parole"
+        "parametro a parole",
+        "calcolato",
+        "scritto a mano",
+        "origine del valore",
+        "automatico"
       ]
     },
     {
@@ -7779,10 +7784,13 @@
       "kind": "component",
       "classes": {
         "base": "rg-floor-fold",
-        "variants": [],
+        "variants": [
+          "rg-floor-fold--closed"
+        ],
         "elements": [
           "rg-floor-fold__summary",
           "rg-floor-fold__hint",
+          "rg-floor-fold__media",
           "rg-floor-fold__content"
         ],
         "related": [
@@ -7795,12 +7803,18 @@
           "rg-bed-layout",
           "rg-changed",
           "rg-disclosure",
-          "rg-floor"
+          "rg-floor",
+          "rg-floor-setting",
+          "rg-floor-setting__note",
+          "rg-bed-layout__plan"
         ]
       },
       "variants": [
         "su rg-floor-card (filetto nero: il disegno della pressa)",
-        "su rg-floor-locked (tratteggio: le misure chiuse)"
+        "su rg-floor-locked (tratteggio: le misure chiuse)",
+        "--closed: parte chiuso a ogni larghezza (il disegno della pressa)",
+        "con miniatura nel summary (__media), nascosta da aperto",
+        "con una rg-floor-setting dentro (es. prodotti per pressata)"
       ],
       "states": [
         "aperto ([open], segno −)",
@@ -7808,7 +7822,8 @@
         "hover (bordo nero)",
         "focus-visible sul summary",
         "parte chiuso: telefono <= 680 tutti, < 1024 rg-floor-locked",
-        "mai chiuso: --todo o con rg-changed dentro"
+        "mai chiuso: --todo o con rg-changed dentro",
+        "--closed: closed a ogni larghezza, salvo --todo e rg-changed"
       ],
       "tokens": [
         "--rg-color-text-primary",
@@ -7825,12 +7840,16 @@
         "--rg-space-3",
         "--rg-space-4",
         "--rg-space-8",
-        "--rg-space-12"
+        "--rg-space-12",
+        "--rg-space-16",
+        "--rg-color-border",
+        "--rg-border-hairline",
+        "--rg-border-style"
       ],
       "doc": "components/floor-fold.md",
       "specimenAnchor": "floor-fold",
-      "snippet": "<details class=\"rg-floor-card rg-floor-fold\" open><summary class=\"rg-floor-fold__summary\"><h2 class=\"rg-floor-card__title\" id=\"piano-titolo\">Il prodotto nella pressa · a cassetto</h2><span class=\"rg-floor-fold__hint\">1 prodotto per pressata</span></summary><div class=\"rg-floor-fold__content\"><div class=\"rg-bed-layout\">…</div><p class=\"rg-floor-card__label\">Piano 80 × 50 cm · margine 2 cm</p></div></details>",
-      "notes": "PROPOSTA 1.60.0, ramo tablet-compatto. Non ha bordo suo: si somma a rg-floor-card o rg-floor-locked (display block, padding-block 0). __summary griglia [1fr auto], titolo e __hint nella prima colonna, ::after + / − (mono 28, testo alternativo vuoto, come rg-disclosure) nella seconda; alto 56, 48 al telefono. __content griglia gap 12, padding-bottom 16 (12 al telefono); rg-floor-locked__edit dentro va a destra (un link non va nel summary). --rg-floor-fold-start: open di base, closed al telefono, closed sotto 1024 per rg-floor-locked, open sempre per --todo e :has(.rg-changed). La pagina scrive open; lo script di tre righe della doc chiude al caricamento quelli con closed. Senza script tutto aperto (come 1.59.0). A 375: disegno 366 -> 68 chiuso, misure 254 -> 50.",
+      "snippet": "<details class=\"rg-floor-card rg-floor-fold rg-floor-fold--closed\" open><summary class=\"rg-floor-fold__summary\"><h2 class=\"rg-floor-card__title\" id=\"piano-titolo\">Il prodotto nella pressa · a cassetto</h2><span class=\"rg-floor-fold__hint\">1 prodotto per pressata</span><span class=\"rg-bed-layout rg-floor-fold__media\" aria-hidden=\"true\"><svg class=\"rg-bed-layout__plan\" viewBox=\"-1 -1 82 52\">…</svg></span></summary><div class=\"rg-floor-fold__content\"><div class=\"rg-bed-layout\">…</div><div class=\"rg-floor-setting\"><p class=\"rg-floor-setting__label\" id=\"per-pressata\">Prodotti per pressata</p><p class=\"rg-floor-setting__value\">1<span class=\"rg-floor-setting__note\">calcolato</span></p><a class=\"rg-button rg-button--secondary rg-floor-setting__change\" href=\"#\" aria-describedby=\"per-pressata\">Cambia</a></div></div></details>",
+      "notes": "PROPOSTA 1.60.0, ramo tablet-compatto. Non ha bordo suo: si somma a rg-floor-card o rg-floor-locked (display block, padding-block 0). __summary griglia [1fr auto], titolo e __hint nella prima colonna, ::after + / − (mono 28, testo alternativo vuoto, come rg-disclosure) nella seconda; alto 56, 48 al telefono. __content griglia gap 12, padding-bottom 16 (12 al telefono); rg-floor-locked__edit dentro va a destra (un link non va nel summary). --rg-floor-fold-start: open di base, closed al telefono, closed sotto 1024 per rg-floor-locked, open sempre per --todo e :has(.rg-changed). La pagina scrive open; lo script di tre righe della doc chiude al caricamento quelli con closed. Senza script tutto aperto (come 1.59.0). A 375: disegno 366 -> 68 chiuso, misure 254 -> 50. ACCORDION PICCOLO (Lorenzo: «un accordion piccolo con le info e l'immagine piccola; se apro vedo meglio tutto», piu cambiare i prodotti per pressata calcolati): --closed imposta --rg-floor-fold-start closed a ogni larghezza (le eccezioni --todo e :has(.rg-changed) vincono). __media nel summary: colonna 2 [1fr auto auto], larga 72 (64 al telefono), svg 100%, text nascosti, display none con [open]; su span rg-bed-layout (tinte dei posti) aria-hidden. Dentro __content una rg-floor-setting perde bordo e fondo e prende un filetto sopra; rg-floor-card__label torna order 0. Disegno chiuso: 88 px a 375, 64 a 820, 101 a 1180; aperto 432 / 671 / 517.",
       "keywords": [
         "richiudibile",
         "si richiude",
@@ -7848,7 +7867,14 @@
         "tablet",
         "reparto",
         "telefono",
-        "compatto"
+        "compatto",
+        "accordion",
+        "miniatura",
+        "thumbnail",
+        "anteprima",
+        "prodotti per pressata",
+        "calcolato",
+        "chiuso di base"
       ]
     },
     {

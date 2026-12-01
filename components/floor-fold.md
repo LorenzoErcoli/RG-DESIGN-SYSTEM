@@ -13,14 +13,16 @@ riquadro resta quello che era: si richiude e basta.
 
 ## Varianti
 
-Nessuna variante; il riquadro è `rg-floor-card` o `rg-floor-locked`.
+Una variante, `rg-floor-fold--closed` (sotto); il riquadro è `rg-floor-card` o `rg-floor-locked`.
 
 | Elemento | Cosa porta |
 | --- | --- |
 | `rg-floor-fold` | Sul `<details>`, insieme a `rg-floor-card` o `rg-floor-locked`. Toglie il padding sopra e sotto (lo porta il `<summary>`). |
 | `rg-floor-fold__summary` | Il `<summary>`: il titolo (`rg-floor-card__title` o `rg-floor-locked__title`), sotto il succo, a destra + (chiuso) o − (aperto). Tutta la riga si tocca: 56 sul tablet, 48 al telefono. |
 | `rg-floor-fold__hint` | Il succo, da leggere a riquadro chiuso: 16 grigio (14 al telefono). |
-| `rg-floor-fold__content` | Tutto il resto: il disegno, la tabella, «Modifica» (in fondo, a destra). |
+| `rg-floor-fold__media` | Facoltativa: la **miniatura** nel `<summary>`, fra il testo e il segno, larga 72 (64 al telefono). Di norma lo stesso svg `rg-bed-layout__plan` del disegno grande, senza scritte; su uno `<span class="rg-bed-layout rg-floor-fold__media" aria-hidden="true">`. **Sparisce da aperto**: sotto c'è il disegno grande. |
+| `rg-floor-fold__content` | Tutto il resto: il disegno, la tabella, «Modifica» (in fondo, a destra), una [`rg-floor-setting`](floor-setting.md) («Prodotti per pressata · calcolato [Cambia]»). |
+| `rg-floor-fold--closed` | Variante: parte **chiuso a ogni larghezza**, non solo al telefono. Per il disegno della pressa («un accordion piccolo con le info e l'immagine piccola; se apro vedo meglio tutto», Lorenzo). Le eccezioni restano: `--todo` o con un `rg-changed` dentro parte aperto. |
 
 Il segno + / − è lo stesso di `rg-disclosure` e segue `[open]`; il lettore di schermo non lo legge (testo
 alternativo vuoto) e dice da sé «espanso / compresso».
@@ -49,6 +51,13 @@ alternativo vuoto) e dice da sé «espanso / compresso».
   </script>
   ```
 
+- **Una riga da cambiare dentro** (es. i prodotti per pressata, calcolati ma correggibili): una
+  [`rg-floor-setting`](floor-setting.md) dentro `__content`. Lì perde il suo bordo (non fa un riquadro nel
+  riquadro) e prende un filetto sopra; «Cambia» resta da 56 (44 al telefono). Da dove viene il numero lo dice
+  `rg-floor-setting__note`: «calcolato» o «scritto a mano»; se l'ha cambiato il reparto, `rg-changed` sulla riga
+  e «era …» sotto (e allora il riquadro parte aperto).
+- **La miniatura è un'anteprima**, non un'informazione: `aria-hidden`, senza `role="img"`, senza scritte (il DS
+  le nasconde). Il summary dice tutto a parole nel titolo e nel succo.
 - **Niente link dentro il `<summary>`**: il `<summary>` è già un bottone. «Modifica» delle misure va in fondo a
   `__content` (il DS lo allinea a destra).
 - **Il succo dice l'essenziale**: la resa («1 prodotto per pressata», «non ci sta intero: 2 pressate»), il
@@ -59,17 +68,23 @@ alternativo vuoto) e dice da sé «espanso / compresso».
 
 ## Struttura
 
-Il disegno della pressa:
+Il disegno della pressa, chiuso a ogni larghezza, con la miniatura e i prodotti per pressata da cambiare:
 
 ```html
-<details class="rg-floor-card rg-floor-fold" open>
+<details class="rg-floor-card rg-floor-fold rg-floor-fold--closed" open>
   <summary class="rg-floor-fold__summary">
     <h2 class="rg-floor-card__title" id="piano-titolo">Il prodotto nella pressa · a cassetto</h2>
-    <span class="rg-floor-fold__hint">1 prodotto per pressata</span>
+    <span class="rg-floor-fold__hint">1 prodotto per pressata · piano 80 × 50 cm</span>
+    <span class="rg-bed-layout rg-floor-fold__media" aria-hidden="true"><svg class="rg-bed-layout__plan" viewBox="-1 -1 82 52" focusable="false">…gli stessi rect…</svg></span>
   </summary>
   <div class="rg-floor-fold__content">
     <div class="rg-bed-layout"><svg class="rg-bed-layout__plan" viewBox="-1 -1 82 52" width="100%" role="img" aria-label="Piano 80 × 50 cm: 1 prodotto per pressata.">…</svg></div>
     <p class="rg-floor-card__label">Piano 80 × 50 cm · margine 2 cm · 1 prodotto per pressata</p>
+    <div class="rg-floor-setting">
+      <p class="rg-floor-setting__label" id="per-pressata">Prodotti per pressata</p>
+      <p class="rg-floor-setting__value">1<span class="rg-floor-setting__note">calcolato</span></p>
+      <a class="rg-button rg-button--secondary rg-floor-setting__change" href="?cambia=per-pressata#piano-titolo" aria-describedby="per-pressata">Cambia</a>
+    </div>
   </div>
 </details>
 ```

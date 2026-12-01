@@ -39,7 +39,11 @@ come funziona».
   `rg-floor-card` o `rg-floor-locked`): chiusi sono una riga col titolo, il succo e + / −. La pagina li scrive
   aperti; `--rg-floor-fold-start` dice dove conviene chiuderli e tre righe di script lo fanno al caricamento
   (telefono: tutti; sotto 1024 px: le misure; mai una card `--todo` o con un valore cambiato).
-  [floor-fold](components/floor-fold.md)
+  `rg-floor-fold--closed` parte chiuso a ogni larghezza; `rg-floor-fold__media` mette nel summary la
+  **miniatura** del piano (72 px, sparisce da aperto): il disegno della pressa diventa «un accordion piccolo
+  con le info e l'immagine piccola» (Lorenzo). [floor-fold](components/floor-fold.md)
+- `rg-floor-setting__note` — «calcolato» / «scritto a mano» accanto al valore; una `rg-floor-setting` dentro
+  un riquadro che si richiude perde il bordo (es. «Prodotti per pressata: 1 · calcolato [Cambia]»).
 - `rg-floor__context` e `rg-floor__work` — da **1024 px** (tablet orizzontale) il corpo va in **due colonne**,
   5 a 7: a sinistra prima/dopo, scelte, disegno, misure; a destra le righe. Sotto 1024 non impaginano niente
   (`display: contents`). Barre a 1024+: 64 in alto e 89 in fondo (bottoni da 64). [floor](components/floor.md)
@@ -47,13 +51,14 @@ come funziona».
 ### Misure
 
 `examples/rg-floor-pressatura.html` (la pressatura della pagina vera: prima/dopo, due scelte, disegno, quattro
-righe, cinque misure), Chrome; prima con il CSS e il markup di 1.59.0, dopo con quelli di 1.60.0:
+righe, cinque misure), Chrome; prima con il CSS e il markup di 1.59.0, dopo con quelli di 1.60.0 (disegno
+`--closed` con la miniatura; tra parentesi col disegno aperto):
 
 | Finestra | Prima | Dopo |
 | --- | --- | --- |
-| telefono 375 × 812 | 2936 px, 3,62 schermate; fermo 169 px (21%) | **1387 px, 1,71**; fermo 65 px (8%) |
-| tablet verticale 820 × 1180 | 2776 px, 2,35 | **2196 px, 1,86** |
-| tablet orizzontale 1180 × 820 | 3004 px, 3,66; una colonna da 1132 | **1401 px, 1,71**; due colonne 462 + 646 |
+| telefono 375 × 812 | 2936 px, 3,62 schermate; fermo 169 px (21%) | **1406 px, 1,73** (1987); fermo 65 px (8%) |
+| tablet verticale 820 × 1180 | 2776 px, 2,35 | **1666 px, 1,41** (2517) |
+| tablet orizzontale 1180 × 820 | 3004 px, 3,66; una colonna da 1132 | **1267 px, 1,55** (1521); due colonne 462 + 646 |
 
 Nessun bersaglio sotto 44 al telefono né sotto 56 sul tablet; nessuno sforamento in larghezza.
 

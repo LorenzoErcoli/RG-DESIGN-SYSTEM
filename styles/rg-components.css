@@ -3669,6 +3669,9 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
 .rg-floor-setting { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label change" "value change"; align-items: center; column-gap: var(--rg-space-3); min-width: 0; padding: var(--rg-space-3) var(--rg-space-3) var(--rg-space-3) var(--rg-space-4); background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-strong); border-radius: var(--rg-radius-md); }
 .rg-floor-setting__label { grid-area: label; align-self: end; margin: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
 .rg-floor-setting__value { grid-area: value; align-self: start; margin: 0; font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
+/* Da dove viene il valore (1.60.0): «calcolato» (dal programma) o «scritto a mano», in tondo grigio dopo il
+   valore, nello stesso <p>. E una parola, non un colore. */
+.rg-floor-setting__note { margin-inline-start: var(--rg-space-2); color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); font-weight: var(--rg-weight-regular); }
 .rg-floor-setting__change { grid-area: change; min-height: calc(var(--rg-space-12) + var(--rg-space-2)); font-size: var(--rg-font-size-md); }
 /* Cambiato dal reparto: rg-changed sulla riga, e «era …» sotto il valore, nella colonna del testo. */
 .rg-floor-setting > .rg-changed__was { grid-column: 1; margin-top: var(--rg-space-1); font-size: var(--rg-font-size-md); }
@@ -3679,6 +3682,7 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
   .rg-floor-setting { grid-template-areas: "label change" "value value"; column-gap: var(--rg-space-2); padding: var(--rg-space-1) var(--rg-space-1) var(--rg-space-2) var(--rg-space-3); }
   .rg-floor-setting__label { align-self: center; font-size: var(--rg-font-size-xs); }
   .rg-floor-setting__value { font-size: var(--rg-font-size-md); }
+  .rg-floor-setting__note { font-size: var(--rg-font-size-sm); }
   .rg-floor-setting__change { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); padding-inline: var(--rg-space-3); font-size: var(--rg-font-size-sm); }
   .rg-floor-setting > .rg-changed__was { grid-column: 1 / -1; font-size: var(--rg-font-size-sm); }
 }
@@ -3860,13 +3864,38 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
 .rg-floor-fold__hint { color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); }
 .rg-floor-fold__content { display: grid; gap: var(--rg-space-3); min-width: 0; padding-bottom: var(--rg-space-4); }
 .rg-floor-fold__content > .rg-floor-locked__edit { justify-self: end; }
+/* La didascalia del piano (rg-floor-card__label, che dentro un valore sta sotto il numero con order) qui
+   resta dove la mette la pagina: subito sotto il disegno. */
+.rg-floor-fold__content > .rg-floor-card__label { order: 0; margin-top: 0; }
+/* LA MINIATURA (1.60.0, «un accordion piccolo con le info e l'immagine piccola; se apro vedo meglio tutto»,
+   Lorenzo): __media nel <summary>, fra il testo e il segno + / −, larga 72 (64 al telefono). Di norma lo
+   stesso svg rg-bed-layout__plan del disegno grande, in uno <span class="rg-bed-layout rg-floor-fold__media"
+   aria-hidden="true"> (rg-bed-layout porta le tinte dei posti): e un'anteprima, il summary dice gia tutto a
+   parole. Le scritte dentro il disegno, a quella misura illeggibili, non si disegnano. Da APERTO sparisce:
+   sotto c'e il disegno grande. */
+.rg-floor-fold__summary:has(> .rg-floor-fold__media) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.rg-floor-fold__summary > .rg-floor-fold__media { grid-column: 2; grid-row: 1 / span 2; }
+.rg-floor-fold__summary:has(> .rg-floor-fold__media)::after { grid-column: 3; }
+.rg-floor-fold__media { display: block; width: calc(var(--rg-space-16) + var(--rg-space-2)); line-height: 0; }
+.rg-floor-fold__media > svg { display: block; width: 100%; height: auto; }
+.rg-floor-fold__media text { display: none; }
+.rg-floor-fold[open] > .rg-floor-fold__summary > .rg-floor-fold__media { display: none; }
+/* UNA RIGA DA CAMBIARE DENTRO IL RIQUADRO (1.60.0): «Prodotti per pressata: 1 · calcolato [Cambia]» e una
+   rg-floor-setting, ma dentro un riquadro che ha gia il suo bordo non fa un riquadro nel riquadro: niente
+   bordo, un filetto sopra la separa dal disegno. Il «Cambia» resta quello (56, 44 al telefono). */
+.rg-floor-fold__content > .rg-floor-setting { padding: var(--rg-space-3) 0 0; background: transparent; border: 0; border-top: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); border-radius: 0; }
+.rg-floor-fold__content > .rg-floor-setting.rg-changed { padding-inline: var(--rg-space-2); }
 @media (max-width: 680px) {
   .rg-floor-fold { --rg-floor-fold-start: closed; }
   .rg-floor-fold__summary { min-height: var(--rg-space-12); padding-block: var(--rg-space-1); }
   .rg-floor-fold__hint { font-size: var(--rg-font-size-sm); }
   .rg-floor-fold__content { gap: var(--rg-space-2); padding-bottom: var(--rg-space-3); }
 }
+@media (max-width: 680px) { .rg-floor-fold__media { width: var(--rg-space-16); } }
 @media (max-width: 1023px) { .rg-floor-locked.rg-floor-fold { --rg-floor-fold-start: closed; } }
+/* --closed: parte CHIUSO a ogni larghezza (il disegno della pressa: «accordion piccolo»). Le due eccezioni
+   sotto valgono anche qui: una card --todo o con un valore cambiato dentro parte aperta. */
+.rg-floor-fold--closed { --rg-floor-fold-start: closed; }
 .rg-floor-fold.rg-floor-card--todo, .rg-floor-fold:has(.rg-changed) { --rg-floor-fold-start: open; }
 
 /* ── IL FOGLIO DEI CAMBI DI UNA FASE, PER L'UFFICIO: rg-change-sheet ───────────────────────────────

@@ -69,12 +69,14 @@ Nessuna variante della schermata. Gli elementi:
   misure; a destra le card. Le barre restano, un po' più basse perché l'altezza è poca: in alto 64, in fondo 89
   (bottoni da 64). Senza i due contenitori la schermata resta in una colonna, come prima. Gli avvisi («Fatta»,
   «Scritto sulla scheda»), «Chi sei?» e «Cosa non va?» stanno nel corpo **fuori** dai due: vanno sopra, larghi.
-- **Tablet verticale** (681–1023 px): come in 1.59.0, salvo le teste compatte delle card e le misure che partono
-  richiuse ([floor-fold](floor-fold.md)).
+- **Tablet verticale** (681–1023 px): come in 1.59.0, salvo le teste compatte delle card, le misure che partono
+  richiuse e il disegno della pressa che, con `rg-floor-fold--closed`, parte chiuso con la miniatura
+  ([floor-fold](floor-fold.md)).
 - **Misurato** con `examples/rg-floor-pressatura.html` (la pressatura della pagina vera: prima/dopo, 2 scelte,
-  disegno, 4 righe, 5 misure), in Chrome, prima (1.59.0) → dopo (1.60.0): telefono 375 × 812 **2936 → 1387 px**
-  (3,62 → 1,71 schermate; fermo 21% → 8%); tablet verticale 820 × 1180 **2776 → 2196** (2,35 → 1,86); tablet
-  orizzontale 1180 × 820 **3004 → 1401** (3,66 → 1,71; fermo 22% → 19%).
+  disegno chiuso con la miniatura, 4 righe, 5 misure), in Chrome, prima (1.59.0) → dopo (1.60.0): telefono 375 × 812
+  **2936 → 1406 px** (3,62 → 1,73 schermate; fermo 21% → 8%); tablet verticale 820 × 1180 **2776 → 1666** (2,35 →
+  1,41); tablet orizzontale 1180 × 820 **3004 → 1267** (3,66 → 1,55; fermo 22% → 19%). Col disegno aperto: 1987,
+  2517, 1521.
 - **Il nome di chi lavora** è un collegamento a «Chi sei?», non un menu: un testo nascosto davanti dice «Chi
   lavora:». Un nome lungo si tronca con i puntini (il bottone non supera metà barra).
 - **Senza barra delle azioni** («Chi sei?») la schermata non riserva niente in fondo.

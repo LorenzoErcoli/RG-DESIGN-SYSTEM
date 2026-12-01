@@ -7,7 +7,7 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
-## 1.60.0 — proposta (ramo `tablet-compatto`, non rilasciata)
+## 1.60.0 — 2026-12-01
 
 **Minor.** Il tablet di reparto compatto. Nessun token nuovo, nessuna classe tolta o rinominata; un
 componente nuovo (`rg-floor-fold`) e quattro elementi nuovi (`rg-floor__context`, `rg-floor__work`,

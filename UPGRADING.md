@@ -61,6 +61,27 @@ fra due stati e non fra otto.
 Solo le versioni che richiedono un'azione o un controllo nel consumatore. Le altre sono additive
 e non hanno note: si sale e basta.
 
+### 1.60.0 — i titoli di contenitore più visibili
+
+Additiva (due token nuovi, nessuna classe toccata), con **un cambio d'aspetto** da guardare dopo il
+bump: `rg-h3`, `rg-card__title`, `rg-section-card__title`, `rg-param-section__title`,
+`rg-modal__title`, `rg-drawer__title` e `rg-change-sheet__title` passano da 500 a 600
+(`--rg-weight-subheading`). Senza AGNext escono in **Bold** di Arial, dove prima uscivano Regular.
+
+- **Dove guardare nella RG Product Suite**: le teste delle section card della fase (Pantografo,
+  Sequenza, Consumi), i sotto-titoli `rg-h3` delle tab, le modali, il pannello dell'Assistenza.
+  Un titolo lungo in una testa stretta può andare a capo dove prima ci stava: guardarle anche a
+  375 px.
+- **La carta**: le schede di lavorazione non cambiano (`rg-worksheet-block__title` resta 500 e
+  vince su `rg-h3`). La scheda prodotto stampata (`product_sheet.html`) usa `rg-h3` per «Parti»,
+  «Materiali — consumo totale», «Filati — consumo totale»: escono in grassetto, titoli corti su
+  una riga; una stampa di prova basta.
+- **Chi aveva compensato in locale** (un `font-weight` messo a mano su uno di questi titoli) può
+  toglierlo:
+  ```bash
+  grep -rn "font-weight" --include=*.css --include=*.html . | grep -v <path>/ | grep "title\|rg-h3"
+  ```
+
 ### 1.57.2 — il nome della fase prima, la testa della section card a capo al telefono
 
 Patch, con **due cambi d'aspetto** da guardare dopo il bump (nessuna classe o token toccato):

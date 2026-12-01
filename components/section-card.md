@@ -111,9 +111,12 @@ fra una fase e l'altra, l'hover del toggle e le azioni della fase si staccano da
 
 La section card è una superficie **sollevata** (`--rg-color-surface-raised`) sul fondo di pagina, con
 contorno al gradino **intermedio** (`--rg-color-border-medium`); il nero resta riservato all'enfasi.
-Il titolo (`rg-section-card__title`) è a peso **medium** dichiarato dal DS: è una label identitaria
-di tab, non un titolo di pagina, e non cambia peso a seconda dell'elemento che lo ospita. Vedi
-[design-rules.md §6](../design-rules.md#quale-superficie-a-quale-profondità).
+Il titolo (`rg-section-card__title`) è al peso di **contenitore** dichiarato dal DS,
+`--rg-weight-subheading` (600 dalla proposta 1.60.0, prima medium 500): intesta un tab o un
+blocco, non una pagina, e non cambia peso a seconda dell'elemento che lo ospita. Il 500 non
+bastava: senza AGNext il fallback Arial lo arrotondava a 400, e titoli come «Pantografo» si
+leggevano come testo corrente. Vedi [design-rules.md §3](../design-rules.md#il-peso-è-una-proprietà-della-classe-non-dellelemento)
+e [§6](../design-rules.md#quale-superficie-a-quale-profondità).
 
 ## Struttura
 

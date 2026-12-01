@@ -34,16 +34,31 @@ Due livelli, e due soltanto:
 | Livello | Chi | Peso |
 | --- | --- | --- |
 | **Pagina / sezione** — intesta una schermata o un blocco di primo ordine | `.rg-h1`, `.rg-h2`, `.rg-section-header__title` | `--rg-weight-heading` (700) |
-| **Contenitore** — intesta una card, un tab, un gruppo dentro la pagina | `.rg-h3`, `.rg-card__title`, `.rg-section-card__title`, `.rg-param-section__title` | `--rg-weight-medium` (500) |
+| **Contenitore** — intesta una card, un tab, un gruppo, una finestra dentro la pagina | `.rg-h3`, `.rg-card__title`, `.rg-section-card__title`, `.rg-param-section__title`, `.rg-modal__title`, `.rg-drawer__title`, `.rg-change-sheet__title` | `--rg-weight-subheading` (600, dalla proposta 1.60.0) |
 
 Il corpo del testo è 16 px (`--rg-font-size-md`); 14 px è lo *small*, non il corpo. Restano a 14,
 per dichiarazione propria, tutto ciò che non è testo corrente: **controlli** (campi, bottoni,
 toggle, trigger), **navigazione** (voci di sidebar e di topbar) e **dato denso** (celle di tabella,
 righe-record, coppie chiave-valore).
 
-Il peso non è mai l'unico segnale di gerarchia. Il livello 500 richiede un medium reale: senza i
-font ufficiali caricati, il fallback (Arial) arrotonda 500 a 400 e la distinzione 700/500 si
-assottiglia. Il corpo, la superficie e la linea devono reggere la gerarchia da soli.
+Il peso non è mai l'unico segnale di gerarchia: il corpo (36 / 28 / 20), la superficie e la linea
+devono reggere la gerarchia da soli.
+
+**Perché il contenitore è a 600 (proposta 1.60.0).** Fino alla 1.59.0 era a `--rg-weight-medium`
+(500), e qui stava scritto come limite noto: il 500 richiede un medium reale, e senza i font
+ufficiali caricati il fallback (Arial) non ce l'ha e lo arrotonda a 400. Nella RG Product Suite,
+che non carica AGNext, i titoli di contenitore uscivano così come testo corrente («la scritta
+Pantografo deve essere un po' più visibile», Lorenzo, 01/12). Il 600 sta sopra la soglia: sul
+fallback il browser prende il Bold di Arial, con un AGNext completo il semibold. Il prezzo è
+dichiarato: sul fallback H2 (700) e H3 (600) escono entrambi Bold, e fra loro distingue solo il
+corpo — che è quello che la regola sopra chiede comunque.
+
+Il 500 (`--rg-weight-medium`) resta per ciò che **non è un titolo di contenitore**: label, controlli,
+voci di navigazione, righe-record (`rg-list-row__title`), segni, e i titoli del foglio stampato
+(`rg-worksheet-block__title`, `__phase`). Questi ultimi restano a 500 per una ragione di carta, non
+di gerarchia: sul foglio sono già maiuscoli, a 20 e sopra un filetto, e un grassetto allarga la riga
+— una testa che va a capo cambia la pagina. Si portano a 600 solo con una misura di stampa
+([verify-checklist §11](agent/verify-checklist.md)).
 
 ## 4. Colore
 

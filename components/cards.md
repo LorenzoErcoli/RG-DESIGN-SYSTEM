@@ -40,8 +40,11 @@ pagina (`--rg-color-background`, neutral-50), con contorno al gradino **intermed
 filetto neutro (1,35:1 di contrasto): il contenitore, di fatto, non si vedeva. Vedi
 [design-rules.md §6](../design-rules.md#quale-superficie-a-quale-profondità).
 
-Il titolo (`rg-card__title`) è a peso **medium**: è un titolo di livello *contenitore*, non di
-pagina. Il peso lo dichiara il DS, quindi non cambia se il titolo sta su un `<h3>` o su un `<p>`.
+Il titolo (`rg-card__title`) è al peso di **contenitore**, `--rg-weight-subheading` (600 dalla
+proposta 1.60.0, prima medium 500): è un titolo di livello *contenitore*, non di pagina. Il peso lo
+dichiara il DS, quindi non cambia se il titolo sta su un `<h3>` o su un `<p>`. Perché 600: senza
+AGNext il fallback Arial arrotondava il 500 a 400 e il titolo si leggeva come testo corrente
+([design-rules.md §3](../design-rules.md#il-peso-è-una-proprietà-della-classe-non-dellelemento)).
 
 ## Struttura
 

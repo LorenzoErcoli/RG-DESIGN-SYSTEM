@@ -286,8 +286,9 @@ a.rg-segmented__item { display: inline-flex; align-items: center; font-size: var
 .rg-card { height: 100%; padding: var(--rg-space-6); background: var(--rg-color-surface-raised); border: 1px solid var(--rg-color-border-medium); border-radius: var(--rg-radius-md); }
 .rg-card:hover { border-color: var(--rg-color-neutral-600); }
 .rg-card__eyebrow { margin: 0 0 var(--rg-space-4); color: var(--rg-color-text-label); font-family: var(--rg-font-mono); font-size: 10px; }
-/* Livello CONTENITORE: peso medium dichiarato dal DS, non 700 ereditato dall'<h3> ospite. */
-.rg-card__title { margin: 0 0 var(--rg-space-2); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-medium); }
+/* Livello CONTENITORE: peso dichiarato dal DS (--rg-weight-subheading, 600 dalla proposta 1.60.0;
+   prima 500, che sul fallback Arial usciva 400), non 700 ereditato dall'<h3> ospite. */
+.rg-card__title { margin: 0 0 var(--rg-space-2); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-subheading); }
 .rg-card__body { margin: 0; color: var(--rg-color-text-secondary); }
 .rg-card--technical { border-color: var(--rg-color-black); border-radius: var(--rg-radius-sm); }
 .rg-card--technical .rg-card__body { font-family: var(--rg-font-mono); font-size: var(--rg-font-size-xs); }
@@ -317,7 +318,7 @@ a.rg-segmented__item { display: inline-flex; align-items: center; font-size: var
 .rg-section-card { background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-medium); border-radius: var(--rg-radius-md); }
 .rg-section-card__header { display: flex; align-items: center; justify-content: space-between; gap: var(--rg-space-4); min-height: 40px; padding: var(--rg-space-4) var(--rg-space-6); border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
 .rg-section-card__heading { display: grid; gap: var(--rg-space-1); min-width: 0; }
-.rg-section-card__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-heading); }
+.rg-section-card__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-subheading); line-height: var(--rg-line-height-heading); }
 .rg-section-card__subtitle { margin: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); line-height: var(--rg-line-height-technical); }
 .rg-section-card__actions { display: inline-flex; flex-shrink: 0; align-items: center; gap: var(--rg-space-2); }
 .rg-section-card__body { padding: var(--rg-space-6); }
@@ -1063,7 +1064,7 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
    (960 + 48 < 1024): il dialog resta una finestra, non diventa un takeover a schermo pieno. */
 .rg-modal--xl { max-width: 960px; }
 .rg-modal__header { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding: var(--rg-space-4) var(--rg-space-6); background: var(--rg-color-surface); border-bottom: 1px solid var(--rg-color-border); }
-.rg-modal__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); }
+.rg-modal__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-subheading); }
 .rg-modal__close { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; color: var(--rg-color-text-secondary); background: none; border: 1px solid transparent; border-radius: var(--rg-radius-sm); font-size: var(--rg-font-size-md); line-height: 1; cursor: pointer; }
 /* Idem: la testa della modale e su --rg-color-surface (neutral-100), quindi il riempimento di
    hover della chiusura scende di un gradino, altrimenti coincide con la testa. */
@@ -1397,7 +1398,10 @@ a.rg-chip { text-decoration: none; }
 .rg-worksheet-block, .rg-worksheet-foot { text-transform: uppercase; }
 .rg-worksheet-block__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--rg-space-2) var(--rg-space-3); padding: var(--rg-space-3) var(--rg-space-4); border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
 .rg-worksheet-block__index { flex: none; color: var(--rg-color-text-secondary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-xs); font-variant-numeric: tabular-nums; }
-/* Livello CONTENITORE: peso medium dichiarato, come rg-card__title (regole §3). */
+/* Livello CONTENITORE del FOGLIO: peso medium dichiarato (regole §3). Resta 500 anche dopo la
+   proposta 1.60.0, che porta a 600 i titoli di contenitore a schermo: sul foglio il titolo e gia
+   maiuscolo, a 20, sopra un filetto, e un grassetto allarga la riga — testa che va a capo, pagina
+   che cambia — senza una misura di stampa fatta (verify-checklist §11). Da portare solo misurando. */
 .rg-worksheet-block__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-heading); }
 /* Identificazione del foglio: codice, parte, revisione. Mono e tabulare — si legge su carta,
    spesso fotocopiata, e si confronta con altri fogli. */
@@ -1420,7 +1424,8 @@ a.rg-chip { text-decoration: none; }
    piu evidente del reparto. Gerarchia per misura, non per colore: FASE (__phase, 20, «Fase 2 di 3 ·
    Pressatura») > PARTE (__part, 14, «Parte 1 di 4 · FONDO BORDATO») > REPARTO (nome sulla banda, 12
    maiuscolo). Sostituiscono __index + __title nei blocchi che li usano; __title resta per chi non migra.
-   Livello contenitore: peso medium dichiarato (regole §3). */
+   Livello contenitore del foglio: peso medium dichiarato (regole §3), come __title — e per la
+   stessa ragione resta 500 dopo la proposta 1.60.0. */
 .rg-worksheet-block__phase { margin: 0; color: var(--rg-color-text-primary); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-heading); }
 .rg-worksheet-block__part { display: inline-flex; align-items: center; gap: var(--rg-space-2); margin: 0; color: var(--rg-color-text-primary); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); }
 
@@ -3004,7 +3009,7 @@ a.rg-icon-button { text-decoration: none; }
    destro, il minimo della regola sulle distanze. */
 .rg-drawer__header { display: flex; flex: none; align-items: center; gap: var(--rg-space-3); min-height: var(--rg-layout-header); padding: var(--rg-space-2) var(--rg-space-3) var(--rg-space-2) var(--rg-space-6); background: var(--rg-color-surface); border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
 .rg-drawer__heading { flex: 1 1 auto; min-width: 0; }
-.rg-drawer__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-md); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-heading); }
+.rg-drawer__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-md); font-weight: var(--rg-weight-subheading); line-height: var(--rg-line-height-heading); }
 .rg-drawer__subtitle { margin: var(--rg-space-1) 0 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); line-height: var(--rg-line-height-technical); }
 /* Il chiudi e un rg-icon-button--full (40x40, 44 al tocco): questa classe lo colloca e basta. */
 .rg-drawer__close { flex: none; }
@@ -3766,7 +3771,7 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
    cambiarne il numero); al telefono il nome va sopra e le celle in due colonne. */
 .rg-change-sheet { --rg-change-sheet-cols: 4; min-width: 0; background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-medium); border-radius: var(--rg-radius-md); }
 .rg-change-sheet__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--rg-space-2) var(--rg-space-4); padding: var(--rg-space-4) var(--rg-space-6); border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
-.rg-change-sheet__title { min-width: 0; margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
+.rg-change-sheet__title { min-width: 0; margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-subheading); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
 .rg-change-sheet__meta { margin: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); }
 .rg-change-sheet__legend { display: flex; flex-wrap: wrap; gap: var(--rg-space-2) var(--rg-space-6); margin: 0; padding: var(--rg-space-3) var(--rg-space-6); color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); list-style: none; border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
 .rg-change-sheet__key { display: inline-flex; align-items: center; gap: var(--rg-space-2); }

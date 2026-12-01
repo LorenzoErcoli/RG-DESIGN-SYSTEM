@@ -4,17 +4,22 @@
    il peso non distingueva nulla; la stessa classe su un <p> sarebbe uscita a 400. Ora il peso e
    una proprieta della CLASSE e vale su qualunque elemento.
    Due livelli soltanto: PAGINA/SEZIONE (h1, h2 -> --rg-weight-heading, 700) e CONTENITORE
-   (h3 -> --rg-weight-medium, 500), come rg-card__title e rg-section-card__title.
-   LIMITE NOTO — il livello 500 richiede un medium reale. AGNext, se il prodotto non carica il
-   file ufficiale, ricade su Arial: Arial non ha un medium e il browser arrotonda 500 a 400, quindi
-   sulle macchine senza i font RG la distinzione 700/500 si assottiglia (resta la differenza di
-   corpo: 36 / 28 / 20). Non e una regressione introdotta qui — vale gia per rg-step__title,
-   rg-list-row__title e rg-modal__title — ma va conosciuta: la gerarchia non e MAI affidata al solo
-   peso, sempre anche a corpo, superficie e linea. */
+   (h3 -> --rg-weight-subheading, 600), come rg-card__title e rg-section-card__title.
+   PERCHE 600 E NON PIU 500 (proposta 1.60.0) — fino alla 1.59.0 il contenitore era a 500, e qui
+   stava scritto come LIMITE NOTO: AGNext, se il prodotto non carica il file ufficiale, ricade su
+   Arial; Arial non ha un medium e il browser arrotonda 500 a 400. Nella RG Product Suite, che non
+   carica AGNext, i titoli di contenitore uscivano quindi come testo corrente («la scritta
+   Pantografo deve essere piu visibile», Lorenzo 01/12). 600 sta sopra la soglia: sul fallback il
+   browser prende il Bold di Arial, con un AGNext completo il semibold. Il prezzo, dichiarato: sul
+   fallback H2 e H3 hanno lo stesso peso (700 e 600 escono entrambi Bold). La gerarchia fra loro
+   resta affidata al CORPO (36 / 28 / 20), alla superficie e alla linea — come e sempre stato: il
+   peso non e MAI l'unico segnale. Il 500 resta per cio che non e un titolo di contenitore: label,
+   controlli, voci di navigazione, righe-record (rg-list-row__title), segni, e i titoli del foglio
+   stampato (rg-worksheet-block__title / __phase: maiuscolo su carta, non misurati in grassetto). */
 .rg-h1, .rg-h2, .rg-h3 { margin: 0; font-family: var(--rg-font-identity); line-height: var(--rg-line-height-heading); }
 .rg-h1 { font-size: var(--rg-font-size-2xl); font-weight: var(--rg-weight-heading); letter-spacing: var(--rg-letter-tight); }
 .rg-h2 { font-size: var(--rg-font-size-xl); font-weight: var(--rg-weight-heading); }
-.rg-h3 { font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-medium); }
+.rg-h3 { font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-subheading); }
 .rg-body { margin: 0; max-width: 68ch; font-size: var(--rg-font-size-md); }
 .rg-small, .rg-caption { margin: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-xs); }
 .rg-caption { line-height: var(--rg-line-height-technical); }

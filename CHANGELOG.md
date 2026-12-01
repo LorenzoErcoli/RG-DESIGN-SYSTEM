@@ -7,6 +7,41 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.60.0 — proposta (ramo `ds/titoli-piu-visibili`, non rilasciata)
+
+**Minor.** Due token nuovi, additivi (`--rg-weight-semibold`, `--rg-weight-subheading`); nessuna classe
+aggiunta, rimossa o rinominata, nessun token esistente cambia valore. **Cambia l'aspetto** di sette titoli:
+da guardare dopo il bump ([UPGRADING](UPGRADING.md#1600--i-titoli-di-contenitore-più-visibili)).
+
+### I titoli di contenitore si vedono (`--rg-weight-subheading`, 600)
+
+Richiesta dalla RG Product Suite (Lorenzo, 01/12): «la scritta Pantografo, come anche i vari titoli simili,
+devono essere un po' più visibili, magari un po' più bold».
+
+- **La causa era il limite noto scritto in `rg-typography.css`.** Il livello *contenitore* era a
+  `--rg-weight-medium` (500). Il 500 vuole un medium reale; la piattaforma non carica AGNext, il fallback
+  è Arial, che il medium non ce l'ha, e il browser porta 500 a 400. «Pantografo» (`rg-section-card__title`,
+  `rg-h3`, `rg-modal__title`) usciva al peso del testo corrente, distinto solo dal corpo.
+- **Token nuovi**: `--rg-weight-semibold: 600` (primitivo, accanto a regular/medium/bold) e
+  `--rg-weight-subheading: var(--rg-weight-semibold)` (semantico, il gemello di `--rg-weight-heading`).
+  Sul fallback il 600 esce col **Bold di Arial**; con un AGNext completo esce semibold.
+- **Lo prendono i titoli di contenitore**: `rg-h3`, `rg-card__title`, `rg-section-card__title`,
+  `rg-param-section__title` (la tabella di [regole §3](design-rules.md#il-peso-è-una-proprietà-della-classe-non-dellelemento)),
+  e in più `rg-modal__title` (14 px: stesso difetto, il titolo della finestra si leggeva come una riga),
+  `rg-drawer__title` e `rg-change-sheet__title`.
+- **Restano a 500**, di proposito: label, controlli, navigazione, righe-record (`rg-list-row__title`), segni,
+  e i titoli del **foglio stampato** (`rg-worksheet-block__title`, `__phase`). Sulla carta sono già maiuscoli,
+  a 20, sopra un filetto; un grassetto allarga la riga, e una testa che va a capo cambia la pagina: si portano
+  a 600 solo con una misura di stampa (verify-checklist §11). Dove la piattaforma scrive
+  `rg-h3 rg-worksheet-block__title` (schede di lavorazione) vince `__title`, che viene dopo nella cascata: il
+  foglio non cambia.
+- **Prezzo dichiarato**: sul fallback H2 (700) e H3 (600) escono entrambi Bold; li distingue il corpo, 28
+  contro 20 — come la regola chiedeva già («il peso non è mai l'unico segnale di gerarchia»).
+- Visto in Chrome senza AGNext, prima e dopo affiancati: `rg-section-card__title`, `rg-h3` e
+  `rg-modal__title` passano da Arial Regular ad Arial Bold; `rg-h2` e il corpo identici.
+- Vetrina: tavola 1, cella «Peso per livello». Doc: [cards](components/cards.md),
+  [section-card](components/section-card.md), [modal](components/modal.md#peso-del-titolo-proposta-1600).
+
 ## 1.59.0 — 2026-12-01
 
 **Minor.** Un token nuovo (`--rg-color-changed`, con due derivati) e dieci componenti nuovi, tutti additivi:

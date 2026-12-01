@@ -124,3 +124,11 @@ Le micro-label della modale in corpo piccolo — `rg-modal__meta` (10px) e `rg-m
 token dedicato **`--rg-color-text-label`** (neutral-800, **~14,8:1**): stessa sobrietà, nessun
 grassetto nuovo, solo un colore leggibile. Il titolo (`rg-modal__title`) e `rg-modal__current`
 restano invariati. Il consumatore non deve più correggere questi colori in locale.
+
+### Peso del titolo (proposta 1.60.0)
+
+`rg-modal__title` è un titolo di **contenitore** e dalla 1.60.0 ne prende il peso,
+`--rg-weight-subheading` (600; prima medium 500). A 14 px e senza AGNext il 500 usciva 400 sul
+fallback Arial: il titolo della finestra («Pantografo») si leggeva come una riga del corpo. Il
+corpo resta 14: la testa della modale è una fascia rientrante, non una pagina. Vedi
+[design-rules.md §3](../design-rules.md#il-peso-è-una-proprietà-della-classe-non-dellelemento).

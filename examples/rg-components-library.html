@@ -4343,71 +4343,76 @@ Ho gi&#224; provato a ricaricare la pagina.</p></div>
         </div>
       </section>
       <section class="specimen-section" id="phase-head">
-        <div class="specimen-section__head"><span class="specimen-section__index">78</span><h2>La testa della fase (1.59.1)</h2><p>«Quei bottoni sembra che volino e non si capiscono nemmeno che sono cliccabili; alcune scritte si spezzano altre no, le altezze non sono uguali» (Lorenzo, 01/12, a ~1150 px). Nella testa di <code class="rg-mono">rg-phase-panel</code> il titolo e i gesti hanno ora <strong>una riga ciascuno</strong>: titolo, gesti sul filo del titolo, titoletto. I gesti sono <code class="rg-mono">rg-button--secondary</code> con icona e testo, a gruppi, <strong>tutti alti 40</strong> (44 al tocco), <code class="rg-mono">&lt;summary&gt;</code> e <code class="rg-mono">&lt;a&gt;</code> compresi; «Elimina la fase» (<code class="rg-mono">rg-button--danger</code> con testo) è l’ultimo gruppo, <strong>a destra</strong>. Il filetto fra i gruppi non resta mai appeso a inizio riga, e in «Fase N di M» il punto è la coda della voce prima. Sotto i 680 px un bottone per riga. Vedi components/phase-switch.md.</p></div>
+        <div class="specimen-section__head"><span class="specimen-section__index">78</span><h2>La testa della fase (1.59.1)</h2><p>«Quei bottoni sembra che volino e non si capiscono nemmeno che sono cliccabili; alcune scritte si spezzano altre no, le altezze non sono uguali» (Lorenzo, 01/12, a ~1150 px). Nella testa di <code class="rg-mono">rg-phase-panel</code> titolo e gesti hanno <strong>una riga ciascuno</strong>; i gesti stanno <strong>a sinistra, in una tendina «Azioni»</strong> (<code class="rg-mono">rg-action-menu--start --caret</code>): voci a gruppi con un titoletto (<code class="rg-mono">__group</code>, <code class="rg-mono">__heading</code>, <code class="rg-mono">__sublist</code>), poi il separatore e «Elimina la fase» in rosso (<code class="rg-mono">__item--danger</code>). Accanto, solo l’avviso delle fasi doppie. Bottoni della riga alti 40 (44 al tocco); in «Fase N di M» il punto è la coda della voce prima. Vedi components/phase-switch.md e components/action-group.md.</p></div>
         <div class="specimen-grid">
-          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">1 · Sopra i 680 px — quattro gruppi: fasi di questa parte, altre parti, questa fase, Elimina. I gruppi vanno a capo interi, ognuno dal filo del titolo</span><div class="specimen-stage specimen-stage--page">
-          <section class="rg-phase-panel" aria-labelledby="spec-ph-titolo">
-          <p class="rg-phase-panel__department"><span class="rg-dept-label"><span class="rg-dept-mark rg-dept-mark--pressatura rg-dept-mark--quiet" aria-hidden="true"></span><span class="rg-dept-label__kind">Reparto</span> Pressatura e soffiatura</span></p>
-          <header class="rg-phase-panel__head">
-          <div class="rg-phase-panel__heading">
-          <span class="rg-phase-panel__num" aria-hidden="true">2</span>
-          <div class="rg-phase-panel__name">
-          <p class="rg-phase-panel__kind"><span>Fase 2 di 4</span><span>rimozione garze</span><span>Principale · con la 1 e la 3</span></p>
-          <h3 class="rg-phase-panel__title" id="spec-ph-titolo"><span class="rg-u-visually-hidden">Fase 2: </span>Pressatura e soffiatura iniziale</h3>
-          </div>
-          </div>
+          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">1 · Sopra i 680 px — tendina aperta, allineata a sinistra del bottone; la freccia si gira in su</span><div class="specimen-stage specimen-stage--page specimen-stage--popover">
+            <section class="rg-phase-panel" aria-labelledby="spec-ph-titolo">
+            <p class="rg-phase-panel__department"><span class="rg-dept-label"><span class="rg-dept-mark rg-dept-mark--pressatura rg-dept-mark--quiet" aria-hidden="true"></span><span class="rg-dept-label__kind">Reparto</span> Pressatura e soffiatura</span></p>
+            <header class="rg-phase-panel__head">
+            <div class="rg-phase-panel__heading">
+            <span class="rg-phase-panel__num" aria-hidden="true">2</span>
+            <div class="rg-phase-panel__name">
+            <p class="rg-phase-panel__kind"><span>Fase 2 di 4</span><span>rimozione garze</span><span>Principale · con la 1 e la 3</span></p>
+            <h3 class="rg-phase-panel__title" id="spec-ph-titolo"><span class="rg-u-visually-hidden">Fase 2: </span>Pressatura e soffiatura iniziale</h3>
+            </div>
+            </div>
 
-          <div class="rg-phase-panel__gestures" role="group" aria-label="Azioni sulla fase 2">
-          <!-- (1) Le fasi di questa parte -->
-          <div class="rg-action-group" role="group" aria-label="Fasi di questa parte">
-          <details class="rg-action-menu">
-          <summary class="rg-button rg-button--secondary rg-action-menu__trigger"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-collega"></use></svg>Collega a un'altra fase</summary>
-          <ul class="rg-action-menu__list">
-          <li><button class="rg-action-menu__item" type="submit">Fase 4 · Controllo qualità</button></li>
-          </ul>
-          </details>
-          <button class="rg-button rg-button--secondary" type="submit"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scollega"></use></svg>Togli dal gruppo</button>
-          <button class="rg-button rg-button--secondary" type="submit"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-aggiungi"></use></svg>Aggiungi «Pulizia fili»</button>
-          </div>
-          <!-- (2) Le altre parti -->
-          <div class="rg-action-group" role="group" aria-label="Altre parti">
-          <details class="rg-action-menu">
-          <summary class="rg-button rg-button--secondary rg-action-menu__trigger"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-copia"></use></svg>Tieni uguale a un'altra parte</summary>
-          <ul class="rg-action-menu__list">
-          <li><button class="rg-action-menu__item" type="submit">DIETRO</button></li>
-          </ul>
-          </details>
-          <button class="rg-button rg-button--secondary" type="button" aria-haspopup="dialog"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-collega"></use></svg>Per tutto il prodotto</button>
-          <a class="rg-button rg-button--secondary" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Fasi doppie nelle altre parti · 8</a>
-          <button class="rg-button rg-button--secondary" type="submit"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scollega"></use></svg>Tieni solo su questa parte</button>
-          </div>
-          <!-- (3) Questa fase -->
-          <div class="rg-action-group" role="group" aria-label="Questa fase">
-          <button class="rg-button rg-button--secondary" type="submit"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-ricarica"></use></svg>Rileggi la scheda</button>
-          <button class="rg-button rg-button--secondary" type="button" aria-haspopup="dialog"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-modifica"></use></svg>Cambia tipo…</button>
-          </div>
-          <!-- (4) Elimina la fase: ultimo gruppo, in fondo a destra sopra i 680 px -->
-          <div class="rg-action-group">
-          <button class="rg-button rg-button--danger" type="submit" data-conferma="Si elimina «Pressatura e soffiatura iniziale» con le sue operazioni e i valori scritti."><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-elimina"></use></svg>Elimina la fase</button>
-          </div>
-          </div>
+            <div class="rg-phase-panel__gestures" role="group" aria-label="Azioni sulla fase 2">
+            <details class="rg-action-menu rg-action-menu--start rg-action-menu--caret" open>
+            <summary class="rg-button rg-button--secondary rg-action-menu__trigger">Azioni</summary>
+            <ul class="rg-action-menu__list">
+            <li class="rg-action-menu__group">
+            <span class="rg-action-menu__heading" id="spec-ph-az-parte">In questa parte</span>
+            <ul class="rg-action-menu__sublist" aria-labelledby="spec-ph-az-parte">
+            <li><button class="rg-action-menu__item" type="button" aria-haspopup="dialog"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-collega"></use></svg>Collega a un'altra fase…</button></li>
+            <li><button class="rg-action-menu__item" type="submit" data-conferma="«Pressatura» resta sulla parte con i suoi valori, ma non si compila più da qui."><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scollega"></use></svg>Togli dal gruppo</button></li>
+            <li><button class="rg-action-menu__item" type="submit"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-aggiungi"></use></svg>Aggiungi «Pulizia fili»</button></li>
+            </ul>
+            </li>
+            <li class="rg-action-menu__group">
+            <span class="rg-action-menu__heading" id="spec-ph-az-altre">Nelle altre parti</span>
+            <ul class="rg-action-menu__sublist" aria-labelledby="spec-ph-az-altre">
+            <li><button class="rg-action-menu__item" type="button" aria-haspopup="dialog"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-copia"></use></svg>Tieni uguale a un'altra parte…</button></li>
+            <!-- oppure, se è già tenuta uguale: Scollega dalle parti -->
+            <li><button class="rg-action-menu__item" type="button" aria-haspopup="dialog"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-collega"></use></svg>Per tutto il prodotto</button></li>
+            <!-- oppure, se vale già per il prodotto: Scegli le parti che ci passano -->
+            <li><button class="rg-action-menu__item" type="submit" data-conferma="La fase resta solo su questa parte."><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scollega"></use></svg>Tieni solo su questa parte</button></li>
+            </ul>
+            </li>
+            <li class="rg-action-menu__group">
+            <span class="rg-action-menu__heading" id="spec-ph-az-fase">Questa fase</span>
+            <ul class="rg-action-menu__sublist" aria-labelledby="spec-ph-az-fase">
+            <li><button class="rg-action-menu__item" type="submit" data-conferma="Si rilegge la scheda: si perdono le modifiche fatte a mano."><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-ricarica"></use></svg>Rileggi la scheda</button></li>
+            <li><button class="rg-action-menu__item" type="button" aria-haspopup="dialog"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-modifica"></use></svg>Cambia tipo…</button></li>
+            </ul>
+            </li>
+            <li class="rg-action-menu__separator" aria-hidden="true"></li>
+            <li><button class="rg-action-menu__item rg-action-menu__item--danger" type="submit" data-conferma="Si elimina «Pressatura e soffiatura iniziale» con le sue operazioni e i valori scritti."><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-elimina"></use></svg>Elimina la fase</button></li>
+            </ul>
+            </details>
+            <a class="rg-button rg-button--secondary" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Fasi doppie nelle altre parti · 8</a>
+            </div>
 
-          <div class="rg-phase-panel__purpose">
-          <label class="rg-field">
-          <span class="rg-field__label">Titoletto</span>
-          <input class="rg-input" type="text" value="quella del davanti" maxlength="40" aria-describedby="spec-ph-aiuto">
-          <span class="rg-field__help" id="spec-ph-aiuto">Si aggiunge a «Pressatura» nell'elenco e sul foglio. Massimo 40 caratteri.</span>
-          </label>
-          </div>
-          <div class="rg-phase-panel__summary">
-          <p class="rg-phase-panel__meta"><span>2 pressate</span><span>dati scritti a mano</span></p>
-          <div class="rg-phase-panel__status"><span class="rg-badge rg-badge--pending">costo non calcolato</span></div>
-          </div>
-          </header>
-          <div class="rg-phase-panel__body">
-          <p>Il contenuto della fase.</p>
-          </div>
-          </section>
+            <div class="rg-phase-panel__purpose">
+            <label class="rg-field">
+            <span class="rg-field__label">Titoletto</span>
+            <input class="rg-input" type="text" value="quella del davanti" maxlength="40" aria-describedby="spec-ph-aiuto">
+            <span class="rg-field__help" id="spec-ph-aiuto">Si aggiunge a «Pressatura» nell'elenco e sul foglio. Massimo 40 caratteri.</span>
+            </label>
+            </div>
+            <div class="rg-phase-panel__summary">
+            <p class="rg-phase-panel__meta"><span>2 pressate</span><span>dati scritti a mano</span></p>
+            <div class="rg-phase-panel__status"><span class="rg-badge rg-badge--pending">costo non calcolato</span></div>
+            </div>
+            </header>
+            <div class="rg-phase-panel__body">
+            <p>Il contenuto della fase.</p>
+            </div>
+            </section>
+          </div></div>
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">2 · A 375 px — la lista larga quanto la testa, voci da 44, «Elimina la fase» ultima; la pagina resta 375</span><div class="specimen-stage specimen-stage--page"><iframe class="specimen-viewport specimen-viewport--tall" src="rg-phase-head.html" title="La testa della fase a 375 px, tendina aperta" loading="lazy"></iframe></div></div>
+        </div>
+      </section>
           </div></div>
           <div class="specimen-cell specimen-cell--half"><span class="specimen-label">2 · A 375 px — un bottone per riga, a tutta larghezza, «Elimina la fase» ultimo; la pagina resta 375</span><div class="specimen-stage specimen-stage--page"><iframe class="specimen-viewport specimen-viewport--tall" src="rg-phase-head.html" title="La testa della fase a 375 px" loading="lazy"></iframe></div></div>
         </div>

@@ -57,7 +57,8 @@ in una finestra sua (nella components library stanno dentro iframe da 820 e da 3
 
 ## La testa della fase (1.59.1)
 
-[`rg-phase-head.html`](rg-phase-head.html) — la testa del blocco della fase coi gesti in una riga loro, a
-quattro gruppi, e «Elimina la fase» in fondo a destra. Senza CSS locale: va aperta a 1150, 820 e 375 px
-(la components library la mostra in un iframe da telefono, tavola 78), perché sotto i 680 px la fila
-diventa un bottone per riga e la soglia dipende dal viewport.
+[`rg-phase-head.html`](rg-phase-head.html) — la testa del blocco della fase con la tendina «Azioni» **aperta**
+(`rg-action-menu--start --caret`, voci a gruppi titolati, «Elimina la fase» in fondo) e accanto l'avviso delle
+fasi doppie. Senza CSS locale: va aperta a 1150 e 375 px (la components library la mostra in un iframe da
+telefono, tavola 78), perché sotto i 680 px la lista si apre larga quanto la testa e la soglia dipende dal
+viewport.

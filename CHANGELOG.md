@@ -9,38 +9,47 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 
 ## 1.59.1 — 2026-12-01 (proposta, ramo `fase-testata`)
 
-**Patch.** Nessuna classe o token aggiunto, rimosso o rinominato. Cambia la disposizione della testa del blocco
-della fase (`rg-phase-panel__head`) e la riga «Fase N di M» (`__kind`). Il ramo `tablet-compatto` (proposta
-1.60.0, solo `rg-floor*`, `rg-side-mark`, `rg-bed-layout`) non è toccato.
+**Patch di numero, con classi additive.** Il numero 1.59.1 è stato deciso per non scavalcare il ramo
+`tablet-compatto` (proposta 1.60.0, solo `rg-floor*`, `rg-side-mark`, `rg-bed-layout`, non toccato). A
+rigore di semver le sette classi nuove di `rg-action-menu` sono una **minor**: nessuna classe o token
+esistente è stato tolto o rinominato, e il menu «Altre azioni» di prima non cambia. Nessun token nuovo.
 
-### La testa della fase: i gesti in una riga loro
+### La testa della fase: i gesti in una tendina
 
 Giudizio sulla 1.59.0, a ~1150 px: «quei bottoni sembra che volino e non si capiscono nemmeno che sono
-cliccabili; alcune scritte si spezzano altre no, le altezze non sono uguali».
+cliccabili; alcune scritte si spezzano altre no, le altezze non sono uguali». Una prima stesura (dieci bottoni
+a gruppi sotto il titolo, «Elimina la fase» spinta a destra) è stata scartata da Lorenzo: **i gesti stanno
+sempre a sinistra, in una tendina «Azioni»**, e fuori resta solo l'avviso delle fasi doppie.
 
 - **`__heading` e `__gestures` a riga intera** (`flex: 1 1 100%`; erano `1 1 32ch` e `none`), e `__head` allinea in
-  alto (`align-items: flex-start`, era `center`): i gesti non si centrano più su un titolo alto tre righe, e il
-  titolo non perde larghezza per far posto ai gesti. `__gestures` è rientrata sul filo del titolo come `__meta` e
-  `__purpose`. Ordine visivo = ordine del markup: titolo, gesti, titoletto, riepilogo, documento.
-- **Tutti i bottoni della fila alti 40 px** (44 su `pointer: coarse`): `rg-button` e `rg-icon-button` dentro
-  `__gestures`, compresi i `<summary>` dei menu, gli `<a>` e un eventuale `--small`. Prima: 41 i bottoni di testo
-  (interlinea del corpo), 40 l'icona, 32 i piccoli.
-- **«Elimina la fase» in fondo a destra** sopra i 680 px: l'ultimo `rg-action-group`, se contiene
-  `rg-button--danger` o `rg-icon-button--danger`, ha `margin-inline-start: auto` e niente filetto. Il controllo sul
-  pericolo (`:has`) evita che, senza il gruppo dell'eliminazione, «Cambia tipo…» finisca a destra da solo.
-- **Il filetto fra i gruppi resta, ma non resta mai appeso a inizio riga.** Ogni gruppo della fila lo porta fuori
-  dal suo filo (margine negativo = filetto + 12 px) e una striscia del colore del pannello larga un filetto copre la
-  colonna dove cade quello di un gruppo a inizio riga. Misurato a 1150 px con quattro gruppi: prima della
-  correzione il gruppo 2 e il 3 andavano a capo col filetto in testa e i bottoni a x 106 invece di 85; dopo, tutti
-  a 85. A 1700 px i gruppi 1 e 2 stanno sulla stessa riga col filetto fra loro.
-- **Sotto i 680 px un bottone per riga**, a tutta larghezza, testo a sinistra; 16 px fra i gruppi e 4 dentro,
-  niente filetto (dalla 1.58.1, resta). Una voce più lunga della riga va a capo dentro il suo bottone. Misurato a
-  375 px: pagina 375 su 375, dieci bottoni larghi 309 e alti 40; a 280 px «Fasi doppie nelle altre parti · 8» va
-  su due righe (57 px) e la pagina resta 280.
-- **Nel markup** (lo cambia la piattaforma, il DS non lo impone): gesti `rg-button rg-button--secondary` con icona
-  e testo invece di `--ghost`; «Elimina la fase» `rg-button rg-button--danger` con icona e testo invece del
-  `rg-icon-button` a sola icona della 1.19.0. Gruppi nell'ordine: fasi di questa parte, altre parti, questa
-  fase, eliminare.
+  alto (`align-items: flex-start`, era `center`): niente più gesti centrati su un titolo di tre righe, e il titolo
+  non perde larghezza. `__gestures` è a sinistra, sul filo del titolo come `__meta` e `__purpose`. Ordine visivo =
+  ordine del markup: titolo, gesti, titoletto, riepilogo, documento.
+- **Bottoni della riga alti 40 px** (44 su `pointer: coarse`): `rg-button` e `rg-icon-button` dentro `__gestures`,
+  compresi il `<summary>` della tendina e l'`<a>` dell'avviso. Prima 41 per l'interlinea del corpo.
+- **Al telefono** (sotto i 680 px) la lista della tendina si apre larga quanto la testa, subito sotto il bottone,
+  con voci da 44 px. Misurato a 375 px: pagina 375, lista da x 33 a 342.
+- Per chi ha ancora gesti a bottoni nella testa restano le regole della 1.58.1 sotto i 680 px (gruppi mai più
+  larghi della testa, nessun filetto fra loro).
+
+### La tendina dei gesti di un oggetto (`rg-action-menu`, variante dichiarata)
+
+- `rg-action-menu--start` — la lista si apre allineata a **sinistra** del bottone (di norma `right: 0`).
+- `rg-action-menu--caret` — la freccia dopo la parola, disegnata dal DS (due filetti, come `rg-floor__who`); a
+  tendina aperta si gira in su. Niente «▾» nel testo.
+- `rg-action-menu__group` + `__heading` + `__sublist` — gruppi di voci con un titoletto: `<li>` con un testo (con
+  `id`) e una `<ul>` annidata con `aria-labelledby`. Il titoletto non si clicca e non si tabula.
+- `rg-action-menu__separator` — filetto prima del gruppo distruttivo, `<li aria-hidden="true">`.
+- `rg-action-menu__item--danger` — la voce di pericolo, rossa, con icona e testo; più lo stato disabilitato delle
+  voci (`disabled` / `aria-disabled`).
+- Al telefono ogni lista resta dentro la finestra (`max-width: 100vw - 32 px`) e le voci vanno a capo.
+- **Eccezione dichiarata** alla regola del menu «Altre azioni» («solo azioni secondarie e non distruttive, al
+  massimo sei voci»): la tendina dei gesti contiene **tutte** le azioni di **un** oggetto, a gruppi, e
+  l'eliminazione come ultima voce, separata, rossa e con la conferma. Regole in
+  [action-group](components/action-group.md#la-tendina-dei-gesti-di-un-oggetto-1591).
+
+Misurato a 1150 px: «Azioni» 92×40 e l'avviso 246×40 sul filo del titolo (x 85), lista da x 85 larga 245, titoletti
+29, voci 40, icona 16×16 centrata sulla voce, «Elimina la fase» in rosso dopo il separatore.
 
 ### «Fase N di M»: il punto in coda (`rg-phase-panel__kind`)
 
@@ -50,12 +59,13 @@ una riga, non ne apre mai una. Ogni voce va a capo intera finché ci sta e si sp
 lunga della riga (`overflow-wrap: anywhere`, niente `nowrap`). Stessa luce di prima (8 · 8);
 `__kind > .rg-dept-label` resta nero.
 
-**Pagina nuova**: `examples/rg-phase-head.html`. Vetrina, tavola 78. Doc: [phase-switch](components/phase-switch.md#la-testa-della-fase-i-gesti-in-una-riga-loro-1591),
-[action-group](components/action-group.md).
+**Pagina nuova**: `examples/rg-phase-head.html`, con la tendina aperta. Vetrina, tavola 78. Doc:
+[phase-switch](components/phase-switch.md#la-testa-della-fase-i-gesti-in-una-tendina-1591),
+[action-group](components/action-group.md#la-tendina-dei-gesti-di-un-oggetto-1591).
 
 **Per chi aggiorna**: il markup vecchio (gesti `--ghost`, cestino a sola icona) continua a funzionare, ma ora sta in
-una riga sua sotto il titolo e non più accanto. Il markup nuovo **non** va usato col CSS 1.59.0: misurato a
-1150 px, la fila intera resta accanto al titolo e la pagina si allarga a 2027 px.
+una riga sua sotto il titolo e non più accanto. Il markup nuovo va usato solo con questo CSS: con la 1.59.0 la
+lista della tendina si aprirebbe verso sinistra, fuori dal pannello, e i titoletti non avrebbero stile.
 
 ## 1.59.0 — 2026-12-01
 

@@ -68,6 +68,9 @@
        reparto; --short per la schermata senza barra in fondo. Solo presentazione della tavola. */
     .specimen-viewport--tablet { width: 820px; height: 1000px; }
     .specimen-viewport--short { height: 760px; }
+    /* Finestra da TABLET in ORIZZONTALE (tavola 78, proposta 1.60.0): 1180 x 820, dove il floor va in due
+       colonne. Solo presentazione della tavola. */
+    .specimen-viewport--landscape { width: 1180px; height: 820px; }
     /* Finestra da DESKTOP rimpicciolita (tavola 65): la pagina vera a 1440 px, scalata a 2/3, perche lo split
        di revisione ha due colonne solo da 1200 px di finestra. Solo presentazione della tavola. */
     .specimen-desk { width: 960px; max-width: 100%; height: 587px; overflow: hidden; border: 1px solid var(--rg-color-border-strong); background: var(--rg-color-white); }
@@ -117,7 +120,7 @@
   <div class="specimen-shell">
     <nav class="specimen-nav" aria-label="Indice componenti"><ol>
       <li><a href="#typography">Typography</a></li><li><a href="#colors">Colors</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#inputs">Inputs</a></li><li><a href="#tables">Tables</a></li><li><a href="#cards">Cards</a></li><li><a href="#badges">Badges</a></li><li><a href="#navigation">Navigation</a></li><li><a href="#alerts">Alerts</a></li><li><a href="#data">Technical Data</a></li><li><a href="#forms">Control Groups</a></li><li><a href="#layout">Layout Blocks</a></li><li><a href="#modal">Modal</a></li><li><a href="#chips">Chips</a></li><li><a href="#folders">Folders</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#appshell">App-shell</a></li><li><a href="#lightbox">Lightbox</a></li><li><a href="#lists">Lists</a></li><li><a href="#steps">Steps</a></li><li><a href="#tool-panel">Tool panel</a></li><li><a href="#section-card">Section card</a></li><li><a href="#materials-row">Materiali</a></li><li><a href="#file-card">File card</a></li><li><a href="#worksheet-block">Blocco stampabile</a></li><li><a href="#dept-band">Banda di reparto</a></li><li><a href="#dept-mark">Segno del reparto</a></li><li><a href="#fill-field">Campo a penna</a></li><li><a href="#operation-row">Sequenza compilabile</a></li><li><a href="#phase-switch">Fasi e pannello</a></li><li><a href="#page-header">Testata di pagina</a></li><li><a href="#form-row">Riga di campi</a></li><li><a href="#icons">Icone</a></li><li><a href="#action-group">Azioni</a></li><li><a href="#part-mark">Identità delle parti</a></li><li><a href="#document">Documento</a></li><li><a href="#operation-sequence">Sequenza di operazioni</a></li><li><a href="#worksheet-compact">Fascicolo compatto</a></li><li><a href="#worksheet-compact-v2">Fascicolo, seconda versione</a></li><li><a href="#bed-layout">Gruppi e pezzi sul piano</a></li>
-    <li><a href="#proposal">Proposte di modifica</a></li><li><a href="#scope">Ambito della fase</a></li><li><a href="#worksheet-foot">Piede del gruppo</a></li><li><a href="#worksheet-head">Testata a tre zone</a></li><li><a href="#worksheet-fields">Campi in quattro colonne</a></li><li><a href="#worksheet-note">Nota con l’etichetta dentro</a></li><li><a href="#table-hand">Tabella da scrivere a mano</a></li><li><a href="#topbar-mobile">La barra sul telefono</a></li><li><a href="#twin">Fasi gemelle</a></li><li><a href="#phase-purpose">Titoletto della fase</a></li><li><a href="#screen-a4">Il foglio a schermo</a></li><li><a href="#lookup">Il campo che chiede all&#8217;archivio</a></li><li><a href="#drawer">Il pannello laterale</a></li><li><a href="#chat">La conversazione</a></li><li><a href="#lookup-groups">L&#8217;archivio a gruppi</a></li><li><a href="#worksheet-key">Il campo chiave</a></li><li><a href="#table-sub">La sottoriga di carta</a></li><li><a href="#worksheet-wide">Il campo largo</a></li><li><a href="#thumb">La foto in testa alla riga</a></li><li><a href="#pdf-frame">Il PDF incorporato</a></li><li><a href="#print-fit">I gradini di stampa</a></li><li><a href="#worksheet-sign">Il piede del ricamo</a></li><li><a href="#filter-bar">La barra dei filtri</a></li><li><a href="#list-page">La pagina elenco</a></li><li><a href="#review-split">Lo split di revisione</a></li><li><a href="#hotspots">I riquadri sulla pagina</a></li><li><a href="#worksheet-figure">Il disegno in testata</a></li><li><a href="#floor">Il tablet di reparto</a></li><li><a href="#floor-who">Chi sei?</a></li><li><a href="#floor-neighbors">Prima e dopo</a></li><li><a href="#floor-setting">La riga da cambiare</a></li><li><a href="#floor-card">La riga a valori grandi</a></li><li><a href="#floor-locked">Scritto altrove, chiuso</a></li><li><a href="#changed">Il cambiato dal reparto</a></li><li><a href="#change-sheet">Il foglio dei cambi</a></li><li><a href="#change-notice">L&#8217;avviso sottile</a></li><li><a href="#side-mark">Il lato del pezzo</a></li></ol></nav>
+    <li><a href="#proposal">Proposte di modifica</a></li><li><a href="#scope">Ambito della fase</a></li><li><a href="#worksheet-foot">Piede del gruppo</a></li><li><a href="#worksheet-head">Testata a tre zone</a></li><li><a href="#worksheet-fields">Campi in quattro colonne</a></li><li><a href="#worksheet-note">Nota con l’etichetta dentro</a></li><li><a href="#table-hand">Tabella da scrivere a mano</a></li><li><a href="#topbar-mobile">La barra sul telefono</a></li><li><a href="#twin">Fasi gemelle</a></li><li><a href="#phase-purpose">Titoletto della fase</a></li><li><a href="#screen-a4">Il foglio a schermo</a></li><li><a href="#lookup">Il campo che chiede all&#8217;archivio</a></li><li><a href="#drawer">Il pannello laterale</a></li><li><a href="#chat">La conversazione</a></li><li><a href="#lookup-groups">L&#8217;archivio a gruppi</a></li><li><a href="#worksheet-key">Il campo chiave</a></li><li><a href="#table-sub">La sottoriga di carta</a></li><li><a href="#worksheet-wide">Il campo largo</a></li><li><a href="#thumb">La foto in testa alla riga</a></li><li><a href="#pdf-frame">Il PDF incorporato</a></li><li><a href="#print-fit">I gradini di stampa</a></li><li><a href="#worksheet-sign">Il piede del ricamo</a></li><li><a href="#filter-bar">La barra dei filtri</a></li><li><a href="#list-page">La pagina elenco</a></li><li><a href="#review-split">Lo split di revisione</a></li><li><a href="#hotspots">I riquadri sulla pagina</a></li><li><a href="#worksheet-figure">Il disegno in testata</a></li><li><a href="#floor">Il tablet di reparto</a></li><li><a href="#floor-who">Chi sei?</a></li><li><a href="#floor-neighbors">Prima e dopo</a></li><li><a href="#floor-setting">La riga da cambiare</a></li><li><a href="#floor-card">La riga a valori grandi</a></li><li><a href="#floor-locked">Scritto altrove, chiuso</a></li><li><a href="#changed">Il cambiato dal reparto</a></li><li><a href="#change-sheet">Il foglio dei cambi</a></li><li><a href="#change-notice">L&#8217;avviso sottile</a></li><li><a href="#side-mark">Il lato del pezzo</a></li><li><a href="#floor-compact">Il tablet compatto</a></li><li><a href="#floor-fold">Il riquadro che si richiude</a></li></ol></nav>
     <main class="specimen-main">
       <header class="specimen-intro"><p class="rg-label">RG / System foundation</p><h1>Componenti per strumenti di ricerca, ricamo e manifattura tessile.</h1><p>Una tavola tecnica di primitive riutilizzabili. Il nero e il bianco costruiscono la gerarchia; i colori Perugino annotano informazioni secondarie senza definire l'identità permanente.</p><div class="specimen-index">12 FAMIGLIE · 70+ ESEMPI · HTML/CSS · FRAMEWORK AGNOSTIC</div></header>
 
@@ -4214,31 +4217,35 @@ Ho gi&#224; provato a ricaricare la pagina.</p></div>
         </div>
       </section>
       <section class="specimen-section" id="floor-card">
-        <div class="specimen-section__head"><span class="specimen-section__index">72</span><h2>Una riga della scheda, a valori grandi (proposta 1.59.0)</h2><p><code class="rg-mono">rg-floor-card</code>: titoletto maiuscolo, valori mono a 36 con l’unità piccola e l’etichetta <strong>sotto</strong>, tre per riga (due al telefono), azione larga sotto. Il valore: normale, <strong>cambiato</strong> (<code class="rg-mono">rg-changed</code> + «era <del>180</del>»), <strong>vuoto</strong> (trattino). La card: <strong>da compilare</strong> (<code class="rg-mono">--todo</code>) e <strong>in modifica</strong> (<code class="rg-mono">--editing</code>, campi da 64 col testo a 20). Vedi components/floor-card.md.</p></div>
+        <div class="specimen-section__head"><span class="specimen-section__index">72</span><h2>Una riga della scheda, a valori grandi (proposta 1.59.0)</h2><p><code class="rg-mono">rg-floor-card</code>: titoletto maiuscolo, valori mono a 36 con l’unità piccola e l’etichetta <strong>sotto</strong>, tre per riga (anche al telefono, a 28 da 1.60.0); in testa (<code class="rg-mono">__head</code>) il lato e «Cambia» stretto a destra (<code class="rg-mono">__change</code>). Il valore: normale, <strong>cambiato</strong> (<code class="rg-mono">rg-changed</code> + «era <del>180</del>»), <strong>vuoto</strong> (trattino). La card: <strong>da compilare</strong> (<code class="rg-mono">--todo</code>) e <strong>in modifica</strong> (<code class="rg-mono">--editing</code>, campi da 64 col testo a 20). Vedi components/floor-card.md.</p></div>
         <div class="specimen-grid">
           <div class="specimen-cell specimen-cell--half"><span class="specimen-label">1 · Normale, col tempo cambiato dal reparto</span><div class="specimen-stage specimen-stage--page">
             <section class="rg-floor-card" aria-labelledby="spec-p1 spec-p1-lato">
-              <h3 class="rg-floor-card__title" id="spec-p1">Pressata 1</h3>
-              <p class="rg-floor-card__side rg-side-mark rg-side-mark--davanti" id="spec-p1-lato">Davanti</p>
+              <div class="rg-floor-card__head">
+                <h3 class="rg-floor-card__title" id="spec-p1">Pressata 1</h3>
+                <p class="rg-floor-card__side rg-side-mark rg-side-mark--davanti" id="spec-p1-lato">Davanti</p>
+                <a class="rg-button rg-button--secondary rg-floor-card__change" href="#floor-card" aria-describedby="spec-p1">Cambia</a>
+              </div>
               <dl class="rg-floor-card__values">
                 <div class="rg-floor-card__value"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number">155<span class="rg-floor-card__unit">°C</span></dd></div>
                 <div class="rg-floor-card__value"><dt class="rg-floor-card__label">pressione</dt><dd class="rg-floor-card__number">0,6<span class="rg-floor-card__unit">bar</span></dd></div>
                 <div class="rg-floor-card__value rg-changed"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number">200<span class="rg-floor-card__unit">s</span></dd><dd class="rg-changed__was">era <del>180</del></dd></div>
               </dl>
-              <div class="rg-floor-card__actions"><a class="rg-button rg-button--secondary" href="#floor-card" aria-describedby="spec-p1">Cambia</a></div>
             </section>
           </div></div>
           <div class="specimen-cell specimen-cell--half"><span class="specimen-label">2 · Da compilare — la scheda non ha i valori</span><div class="specimen-stage specimen-stage--page">
             <section class="rg-floor-card rg-floor-card--todo" aria-labelledby="spec-p2 spec-p2-lato">
-              <h3 class="rg-floor-card__title" id="spec-p2">Pressata 2</h3>
-              <p class="rg-floor-card__side rg-side-mark rg-side-mark--dietro" id="spec-p2-lato">Dietro</p>
+              <div class="rg-floor-card__head">
+                <h3 class="rg-floor-card__title" id="spec-p2">Pressata 2</h3>
+                <p class="rg-floor-card__side rg-side-mark rg-side-mark--dietro" id="spec-p2-lato">Dietro</p>
+                <a class="rg-button rg-button--primary rg-floor-card__change" href="#floor-card" aria-describedby="spec-p2">Scrivi i valori</a>
+              </div>
               <p class="rg-floor-card__alert"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>La scheda non ha i valori: scrivili tu.</p>
               <dl class="rg-floor-card__values">
                 <div class="rg-floor-card__value rg-floor-card__value--empty"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">°C</span></dd></div>
                 <div class="rg-floor-card__value rg-floor-card__value--empty"><dt class="rg-floor-card__label">pressione</dt><dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">bar</span></dd></div>
                 <div class="rg-floor-card__value rg-floor-card__value--empty"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">s</span></dd></div>
               </dl>
-              <div class="rg-floor-card__actions"><a class="rg-button rg-button--primary" href="#floor-card" aria-describedby="spec-p2">Scrivi i valori</a></div>
             </section>
           </div></div>
           <div class="specimen-cell specimen-cell--half"><span class="specimen-label">3 · In modifica — campi da 64, testo a 20, «Annulla» e «Salva»</span><div class="specimen-stage specimen-stage--page">
@@ -4258,14 +4265,16 @@ Ho gi&#224; provato a ricaricare la pagina.</p></div>
           </div></div>
           <div class="specimen-cell specimen-cell--half"><span class="specimen-label">4 · Davanti e dietro (sabbiatura); svuotato dal reparto — cambiato e vuoto insieme</span><div class="specimen-stage specimen-stage--page">
             <section class="rg-floor-card" aria-labelledby="spec-p3 spec-p3-lato">
-              <h3 class="rg-floor-card__title" id="spec-p3">Sabbiatura</h3>
-              <p class="rg-floor-card__side rg-side-mark rg-side-mark--entrambi" id="spec-p3-lato"><span class="rg-side-mark__part">Davanti</span> <span class="rg-side-mark__and">e</span> <span class="rg-side-mark__part">Dietro</span></p>
+              <div class="rg-floor-card__head">
+                <h3 class="rg-floor-card__title" id="spec-p3">Sabbiatura</h3>
+                <p class="rg-floor-card__side rg-side-mark rg-side-mark--entrambi" id="spec-p3-lato"><span class="rg-side-mark__part">Davanti</span> <span class="rg-side-mark__and">e</span> <span class="rg-side-mark__part">Dietro</span></p>
+                <a class="rg-button rg-button--secondary rg-floor-card__change" href="#floor-card" aria-describedby="spec-p3">Cambia</a>
+              </div>
               <dl class="rg-floor-card__values">
                 <div class="rg-floor-card__value"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number">155<span class="rg-floor-card__unit">°C</span></dd></div>
                 <div class="rg-floor-card__value rg-floor-card__value--empty rg-changed"><dt class="rg-floor-card__label">pressione</dt><dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">bar</span></dd><dd class="rg-changed__was">era <del>0,6</del></dd></div>
                 <div class="rg-floor-card__value"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number">180<span class="rg-floor-card__unit">s</span></dd></div>
               </dl>
-              <div class="rg-floor-card__actions"><a class="rg-button rg-button--secondary" href="#floor-card" aria-describedby="spec-p3">Cambia</a></div>
             </section>
           </div></div>
         </div>
@@ -4341,6 +4350,51 @@ Ho gi&#224; provato a ricaricare la pagina.</p></div>
             <span class="rg-side-mark rg-side-mark--small rg-side-mark--entrambi"><span class="rg-side-mark__part">Davanti</span> <span class="rg-side-mark__and">e</span> <span class="rg-side-mark__part">Dietro</span></span>
           </div></div>
         </div>
+      </section>
+      <section class="specimen-section" id="floor-compact">
+        <div class="specimen-section__head"><span class="specimen-section__index">78</span><h2>Il tablet compatto (proposta 1.60.0)</h2><p>«Ci vuole un sacco di scroll per arrivare in fondo» e «quello che rimane fisso è davvero tanto grande, al telefono» (Lorenzo, 01/12). La stessa pressatura della pagina vera, con il <strong>telefono compatto</strong> (barra nera da 48 che scorre via, barra delle azioni da 65, prima/dopo e scelte affiancati, «Cambia» nella testa della card, tre valori per riga, disegno e misure richiusi) e il <strong>tablet orizzontale in due colonne</strong> (<code class="rg-mono">rg-floor__context</code> a sinistra, <code class="rg-mono">rg-floor__work</code> a destra). Vedi components/floor.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">1 · Telefono, 375 × 812 — pagina 1387 px, 1,71 schermate (era 2936, 3,62); fermo solo l’8% (era 21%) (<a href="rg-floor-pressatura.html">aprila a tutta finestra</a>)</span><div class="specimen-stage specimen-stage--page"><iframe class="specimen-viewport specimen-viewport--tall" src="rg-floor-pressatura.html" title="Tablet di reparto compatto, telefono 375 px" loading="lazy"></iframe></div></div>
+          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">2 · Tablet verticale, 820 × 1180 — 2196 px, 1,86 schermate (era 2776, 2,35): il disegno resta aperto, le misure si richiudono</span><div class="specimen-stage specimen-stage--page"><iframe class="specimen-viewport specimen-viewport--tablet" src="rg-floor-pressatura.html" title="Tablet di reparto compatto, tablet verticale 820 px" loading="lazy"></iframe></div></div>
+          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">3 · Tablet orizzontale, 1180 × 820 — due colonne, 1401 px, 1,71 schermate (era 3004, 3,66)</span><div class="specimen-stage specimen-stage--page"><iframe class="specimen-viewport specimen-viewport--landscape" src="rg-floor-pressatura.html" title="Tablet di reparto compatto, tablet orizzontale 1180 px" loading="lazy"></iframe></div></div>
+        </div>
+        <p class="specimen-note"><strong>Bersagli.</strong> Al telefono nessuno sotto 44 (indietro 48, «Cambia» 44, i riquadri che si richiudono 48, «Problema» 78 × 48, «Fatta» 48); sul tablet nessuno sotto 56. «Problema» al telefono mette la parola piccola sotto l’icona: stretto, ma la parola resta.</p>
+      </section>
+      <section class="specimen-section" id="floor-fold">
+        <div class="specimen-section__head"><span class="specimen-section__index">79</span><h2>Il riquadro che si richiude (proposta 1.60.0)</h2><p><code class="rg-mono">rg-floor-fold</code> su un <code class="rg-mono">&lt;details&gt;</code> che è anche una <code class="rg-mono">rg-floor-card</code> o una <code class="rg-mono">rg-floor-locked</code>: da chiuso una riga sola col titolo, il succo (<code class="rg-mono">__hint</code>) e il segno + / −. La pagina lo scrive aperto; tre righe di script lo chiudono dove il DS lo vuole chiuso (<code class="rg-mono">--rg-floor-fold-start</code>). Vedi components/floor-fold.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">1 · Chiuso — il disegno della pressa e le misure</span><div class="specimen-stage specimen-column">
+            <details class="rg-floor-card rg-floor-fold">
+              <summary class="rg-floor-fold__summary"><h3 class="rg-floor-card__title">Il prodotto nella pressa · a cassetto</h3><span class="rg-floor-fold__hint">1 prodotto per pressata</span></summary>
+              <div class="rg-floor-fold__content"><p class="rg-floor-card__label">Piano 80 × 50 cm · margine 2 cm · 1 prodotto per pressata</p></div>
+            </details>
+            <details class="rg-floor-locked rg-floor-fold">
+              <summary class="rg-floor-fold__summary"><h3 class="rg-floor-locked__title" id="spec-fold-misure">Misure delle parti · dal ricamo</h3><span class="rg-floor-fold__hint">3 parti</span></summary>
+              <div class="rg-floor-fold__content">
+                <table class="rg-floor-locked__table"><tbody>
+                  <tr><th scope="row">DAVANTI - DIETRO</th><td>46,7 × 85,4 cm</td></tr>
+                  <tr><th scope="row">LATO · 2 pezzi</th><td>19,8 × 34,4 cm</td></tr>
+                  <tr><th scope="row">TASCA DAVANTI</th><td>27,3 × 22,2 cm</td></tr>
+                </tbody></table>
+                <a class="rg-floor-locked__edit" href="#floor-fold" aria-describedby="spec-fold-misure">Modifica</a>
+              </div>
+            </details>
+          </div></div>
+          <div class="specimen-cell specimen-cell--half"><span class="specimen-label">2 · Aperto — le misure, «Modifica» in fondo al riquadro</span><div class="specimen-stage specimen-column">
+            <details class="rg-floor-locked rg-floor-fold" open>
+              <summary class="rg-floor-fold__summary"><h3 class="rg-floor-locked__title" id="spec-fold-misure-2">Misure delle parti · dal ricamo</h3><span class="rg-floor-fold__hint">3 parti</span></summary>
+              <div class="rg-floor-fold__content">
+                <table class="rg-floor-locked__table"><tbody>
+                  <tr><th scope="row">DAVANTI - DIETRO</th><td>46,7 × 85,4 cm</td></tr>
+                  <tr><th scope="row">LATO · 2 pezzi</th><td>19,8 × 34,4 cm</td></tr>
+                  <tr><th scope="row">TASCA DAVANTI</th><td>27,3 × 22,2 cm</td></tr>
+                </tbody></table>
+                <a class="rg-floor-locked__edit" href="#floor-fold" aria-describedby="spec-fold-misure-2">Modifica</a>
+              </div>
+            </details>
+          </div></div>
+        </div>
+        <p class="specimen-note"><strong>Chiuso solo dove conviene, e mai se c’è da fare.</strong> Al telefono partono chiusi tutti; sotto 1024 px anche le misure chiuse; mai una card <code class="rg-mono">--todo</code> (il prodotto non entra nella pressa) né un riquadro con un valore <code class="rg-mono">rg-changed</code> dentro. Senza script resta tutto aperto, come in 1.59.0.</p>
       </section>
     </main>
   </div>

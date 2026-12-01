@@ -52,5 +52,6 @@ in una finestra sua (nella components library stanno dentro iframe da 820 e da 3
 - [`rg-floor-chi-sei.html`](rg-floor-chi-sei.html) — «Chi sei?», senza barra in fondo;
 - [`rg-floor-tre-azioni.html`](rg-floor-tre-azioni.html) — tre azioni e una card in modifica;
 - [`rg-floor-appshell.html`](rg-floor-appshell.html) — la stessa Pressatura dentro `rg-appshell`, come la serve la piattaforma.
+- [`rg-floor-pressatura.html`](rg-floor-pressatura.html) — (1.60.0) la pressatura **compatta** con tutto quello che ha la pagina vera (disegno della pressa, quattro righe, misure); da guardare a 375 × 812, 820 × 1180 e 1180 × 820 (due colonne). Lo script in fondo è quello di `rg-floor-fold`.
 
 `rg-floor-prodotto.svg` è il segnaposto della foto del prodotto, non un'icona del set.

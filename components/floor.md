@@ -1,4 +1,4 @@
-# Floor (la schermata del tablet di reparto) — proposta 1.59.0
+# Floor (la schermata del tablet di reparto) — proposta 1.59.0, compatta 1.60.0
 
 ## Scopo
 
@@ -8,7 +8,7 @@ per il reparto, o il telefono (375 px). Pilota: **Pressatura**. Nasce dalla bozz
 
 Quattro pezzi in colonna:
 
-1. **la barra in alto**, nera e ferma: la fase («PRESSATURA fase 2 di 10») e, a destra, il bottone col nome
+1. **la barra in alto**, nera, ferma sul tablet (al telefono scorre via, da 1.60.0): la fase («PRESSATURA fase 2 di 10») e, a destra, il bottone col nome
    di chi lavora («Marco ▾»), che porta a [«Chi sei?»](floor-who.md);
 2. **la testa del prodotto**: foto da 88 px ([`rg-thumb`](thumb.md) ingrandita), titolo grande, una riga piccola;
 3. **il corpo**: i blocchi del lavoro ([prima/dopo](floor-neighbors.md), [righe da cambiare](floor-setting.md),
@@ -41,7 +41,9 @@ Nessuna variante della schermata. Gli elementi:
 | `rg-floor__who` | Il bottone col nome di chi lavora; la freccia in giù la disegna il DS. Dentro `rg-floor__who-name`. |
 | `rg-floor__product` | La testa del prodotto: un `rg-thumb` (portato a 88) e `rg-floor__heading`. |
 | `rg-floor__heading` | `rg-floor__title` (28 grassetto, è l'`<h1>` della pagina) e `rg-floor__meta` (16, grigio). |
-| `rg-floor__body` | Il corpo: una colonna con 16 px fra i blocchi. |
+| `rg-floor__body` | Il corpo: una colonna con 16 px fra i blocchi (12 al telefono). |
+| `rg-floor__context` | (1.60.0) Dentro il corpo: quello che sta **intorno** al lavoro — prima/dopo, scelte, disegno della pressa, misure. Da 1024 px è la colonna di sinistra (5/12); sotto non esiste per l'impaginazione (`display: contents`). |
+| `rg-floor__work` | (1.60.0) Dentro il corpo, dopo `__context`: **il lavoro**, le card delle righe. Da 1024 px è la colonna di destra (7/12). |
 | `rg-floor__actions` | La barra delle azioni, `position: fixed` in fondo. Dentro solo `rg-button`. |
 | `rg-floor__main` | Sul `rg-button` principale (di norma `rg-button--primary`): prende lo spazio che resta, testo 28 grassetto. |
 
@@ -55,11 +57,24 @@ Nessuna variante della schermata. Gli elementi:
 - **L'ordine dei bottoni è quello visivo**: secondarie a sinistra, principale **ultima, a destra**, sotto il
   pollice. Secondaria stretta: `rg-button--outline` («Problema», grigia: non è il lavoro); terza facoltativa:
   `rg-button--secondary` («Pausa», nera: è il lavoro).
-- **Al telefono** (≤ 680 px) tutto sta a 16 px dai bordi, la foto scende a 64, il titolo a 20, «fase 2 di 10»
-  va sotto il nome, la barra resta **in fondo e su una riga**, alta 64. Le secondarie non si stringono mai (la
-  parola resta intera); si stringe la principale, che va a capo fra le parole. Con **tre** azioni le
-  secondarie perdono l'icona (è un rinforzo, `aria-hidden`): misurato a 375 px, Problema 94 · Pausa 71 ·
-  Fine ricamo 161, nessuno sforamento.
+- **Al telefono** (≤ 680 px), compatta da 1.60.0 («ci vuole un sacco di scroll» e «quello che rimane fisso è
+  davvero tanto grande», Lorenzo): la barra nera è alta **48** e **scorre via** con la pagina (fase e nome si
+  ritrovano tornando in cima; ogni card dice già la sua riga); resta ferma **solo la barra delle azioni**, alta
+  **65** (bottoni da 48). Foto 56, titolo 16, tutto a 12 dai bordi e 12 fra i blocchi. Una secondaria **con
+  icona** («Problema») mette la parola a 14 **sotto** l'icona, come una barra di schede: larga 78 invece di 126,
+  e la parola resta. Le secondarie senza icona («Pausa») restano parola. Con tre azioni nessuno perde niente:
+  misurato a 375 px Problema 78 · Pausa 71 · Fine ricamo 186. Bersagli: nessuno sotto 44.
+- **Tablet orizzontale** (≥ 1024 px, da 1.60.0): con `__context` e `__work` nel corpo, **due colonne** 5 a 7 (a
+  1180 px: 462 e 646). A sinistra prima/dopo, scelte (etichetta e «Cambia» sopra, valore sotto), disegno e
+  misure; a destra le card. Le barre restano, un po' più basse perché l'altezza è poca: in alto 64, in fondo 89
+  (bottoni da 64). Senza i due contenitori la schermata resta in una colonna, come prima. Gli avvisi («Fatta»,
+  «Scritto sulla scheda»), «Chi sei?» e «Cosa non va?» stanno nel corpo **fuori** dai due: vanno sopra, larghi.
+- **Tablet verticale** (681–1023 px): come in 1.59.0, salvo le teste compatte delle card e le misure che partono
+  richiuse ([floor-fold](floor-fold.md)).
+- **Misurato** con `examples/rg-floor-pressatura.html` (la pressatura della pagina vera: prima/dopo, 2 scelte,
+  disegno, 4 righe, 5 misure), in Chrome, prima (1.59.0) → dopo (1.60.0): telefono 375 × 812 **2936 → 1387 px**
+  (3,62 → 1,71 schermate; fermo 21% → 8%); tablet verticale 820 × 1180 **2776 → 2196** (2,35 → 1,86); tablet
+  orizzontale 1180 × 820 **3004 → 1401** (3,66 → 1,71; fermo 22% → 19%).
 - **Il nome di chi lavora** è un collegamento a «Chi sei?», non un menu: un testo nascosto davanti dice «Chi
   lavora:». Un nome lungo si tronca con i puntini (il bottone non supera metà barra).
 - **Senza barra delle azioni** («Chi sei?») la schermata non riserva niente in fondo.
@@ -122,7 +137,13 @@ stesso, pagina 375.
   </div>
 
   <main class="rg-floor__body">
-    <!-- rg-floor-neighbors, rg-floor-settings, rg-floor-card, rg-floor-locked … -->
+    <!-- avvisi, «Chi sei?», «Cosa non va?»: qui, fuori dalle due colonne -->
+    <div class="rg-floor__context">
+      <!-- rg-floor-neighbors, rg-floor-settings, il disegno (rg-floor-card rg-floor-fold), le misure (rg-floor-locked rg-floor-fold) -->
+    </div>
+    <div class="rg-floor__work">
+      <!-- una rg-floor-card per riga della scheda -->
+    </div>
   </main>
 
   <div class="rg-floor__actions">
@@ -134,5 +155,9 @@ stesso, pagina 375.
 
 Con la terza azione: `<button class="rg-button rg-button--secondary" type="button">Pausa</button>` fra le due.
 
-Le pagine intere: `examples/rg-floor.html` (Pressatura), `examples/rg-floor-chi-sei.html`,
+Con [`rg-floor-fold`](floor-fold.md) la pagina aggiunge, dopo la schermata, le tre righe di script che
+chiudono al caricamento i riquadri che il DS vuole chiusi a quella larghezza.
+
+Le pagine intere: `examples/rg-floor-pressatura.html` (la pressatura compatta, con tutto: si guarda a 375, 820
+e 1180), `examples/rg-floor.html` (Pressatura, 1.59.0), `examples/rg-floor-chi-sei.html`,
 `examples/rg-floor-tre-azioni.html` (tre azioni e una card in modifica).

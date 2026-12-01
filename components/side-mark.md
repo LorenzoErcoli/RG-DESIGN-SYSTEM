@@ -24,7 +24,7 @@ bianco, quindi regge anche la fotocopia e la scala di grigi.
 
 | Misura | Altezza | Parola | Dove |
 | --- | --- | --- | --- |
-| grande (base) | 56 (48 al telefono) | 28 grassetto maiuscolo (20 al telefono) | la card del tablet, con `rg-floor-card__side` |
+| grande (base) | 56 (48 al telefono; **36** nella testa della card, `rg-floor-card__head`, da 1.60.0) | 28 grassetto maiuscolo (20 al telefono; **16** nella testa della card) | la card del tablet, con `rg-floor-card__side` |
 | `--small` | 24 | 12 grassetto maiuscolo | la colonna dei nomi di [rg-change-sheet](change-sheet.md), accanto a un nome |
 
 ## Uso e limiti

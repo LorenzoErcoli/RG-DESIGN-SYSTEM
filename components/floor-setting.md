@@ -12,7 +12,7 @@ Nessuna.
 
 | Elemento | Cosa porta |
 | --- | --- |
-| `rg-floor-settings` | La griglia: due colonne, una al telefono. |
+| `rg-floor-settings` | La griglia: due colonne, **anche al telefono** (da 1.60.0). Al telefono, e nella colonna stretta del tablet orizzontale (`rg-floor__context`), l'etichetta e «Cambia» (alto 44 al telefono) stanno sulla prima riga e il valore sotto, a tutta larghezza: stesso markup. |
 | `rg-floor-setting` | Una riga: riquadro bianco col filetto nero. |
 | `rg-floor-setting__label` | «Scopo», maiuscolo piccolo. |
 | `rg-floor-setting__value` | «rimozione garze», 20 grassetto. |

@@ -7,6 +7,56 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.60.0 — proposta (ramo `tablet-compatto`, non rilasciata)
+
+**Minor.** Il tablet di reparto compatto. Nessun token nuovo, nessuna classe tolta o rinominata; un
+componente nuovo (`rg-floor-fold`) e quattro elementi nuovi (`rg-floor__context`, `rg-floor__work`,
+`rg-floor-card__head`, `rg-floor-card__change`). **Cambia l'aspetto al telefono** delle classi `rg-floor*`
+esistenti anche senza toccare il markup (vedi sotto): da guardare quando si sposta il pin.
+
+Lorenzo, provata sul server la 1.59.0: «più funzionale ma ci vuole un sacco di scroll per arrivare in fondo»;
+«il fatto che rimane sempre fisso è davvero tanto grande (al telefono)»; «c'è da capire su tablet orizzontale
+come funziona».
+
+### Al telefono (≤ 680 px), con il markup di 1.59.0
+
+- `rg-floor__bar` alta **48** e **non più ferma**: scorre via con la pagina. Resta ferma solo la barra delle
+  azioni, alta **65** (bottoni da 48, era 97). Fermo: 21% → 8% dello schermo.
+- Una secondaria con icona («Problema») mette la parola a 14 **sotto** l'icona (78 × 48, era 126 di larghezza).
+  Tolta la regola 1.59.0 che con tre azioni toglieva le icone: non serve più (Problema 78 · Pausa 71 · Fine
+  ricamo 186 a 375).
+- Testa del prodotto: foto 56, titolo 16 (97 → 73 px). Corpo a 12 dai bordi e 12 fra i blocchi.
+- `rg-floor-neighbors` **affiancati** (188 → 118); `rg-floor-settings` in **due colonne**, «Cambia» da 44 sulla
+  riga dell'etichetta (176 → 77).
+- `rg-floor-card`: **tre valori per riga** col numero a 28 (era 36 in due colonne), padding 12.
+
+### Nuovo, con un markup in più
+
+- `rg-floor-card__head` + `rg-floor-card__change` — titoletto, lato e «Cambia» (o «Scrivi i valori» primario)
+  in una riga, il bottone stretto a destra, al posto del bottone a tutta larghezza sotto i valori. Al telefono il
+  lato nella testa è medio (36 px, parola 16). [floor-card](components/floor-card.md)
+- `rg-floor-fold` — il disegno della pressa e le misure chiuse si **richiudono** (`<details>` che è anche
+  `rg-floor-card` o `rg-floor-locked`): chiusi sono una riga col titolo, il succo e + / −. La pagina li scrive
+  aperti; `--rg-floor-fold-start` dice dove conviene chiuderli e tre righe di script lo fanno al caricamento
+  (telefono: tutti; sotto 1024 px: le misure; mai una card `--todo` o con un valore cambiato).
+  [floor-fold](components/floor-fold.md)
+- `rg-floor__context` e `rg-floor__work` — da **1024 px** (tablet orizzontale) il corpo va in **due colonne**,
+  5 a 7: a sinistra prima/dopo, scelte, disegno, misure; a destra le righe. Sotto 1024 non impaginano niente
+  (`display: contents`). Barre a 1024+: 64 in alto e 89 in fondo (bottoni da 64). [floor](components/floor.md)
+
+### Misure
+
+`examples/rg-floor-pressatura.html` (la pressatura della pagina vera: prima/dopo, due scelte, disegno, quattro
+righe, cinque misure), Chrome; prima con il CSS e il markup di 1.59.0, dopo con quelli di 1.60.0:
+
+| Finestra | Prima | Dopo |
+| --- | --- | --- |
+| telefono 375 × 812 | 2936 px, 3,62 schermate; fermo 169 px (21%) | **1387 px, 1,71**; fermo 65 px (8%) |
+| tablet verticale 820 × 1180 | 2776 px, 2,35 | **2196 px, 1,86** |
+| tablet orizzontale 1180 × 820 | 3004 px, 3,66; una colonna da 1132 | **1401 px, 1,71**; due colonne 462 + 646 |
+
+Nessun bersaglio sotto 44 al telefono né sotto 56 sul tablet; nessuno sforamento in larghezza.
+
 ## 1.59.0 — 2026-12-01
 
 **Minor.** Un token nuovo (`--rg-color-changed`, con due derivati) e dieci componenti nuovi, tutti additivi:

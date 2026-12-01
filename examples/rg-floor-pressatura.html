@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RG — tablet di reparto compatto: la pressatura intera</title>
+  <!-- Base RG importata nello stesso ordine richiesto alle applicazioni. Qui NON c'e CSS locale.
+       La schermata del tablet di reparto COMPATTA (proposta 1.60.0), con tutto quello che ha la pagina
+       vera della Pressatura (templates/avanzamento_reparto.html nella piattaforma): prima/dopo, le due
+       scelte, il disegno della pressa, quattro righe della scheda (una senza lato, una con un valore
+       cambiato, una da compilare) e le misure chiuse. Dentro rg-appshell, come la serve la piattaforma.
+       Si guarda a 375 x 812 (telefono), 820 x 1180 (tablet verticale) e 1180 x 820 (tablet orizzontale,
+       due colonne). Lo script in fondo e quello di rg-floor-fold: chiude al caricamento i riquadri che
+       il DS vuole chiusi a questa larghezza. -->
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles/rg-core.css">
+  <link rel="stylesheet" href="../styles/rg-typography.css">
+  <link rel="stylesheet" href="../styles/rg-components.css">
+  <link rel="stylesheet" href="../styles/rg-layout.css">
+  <link rel="stylesheet" href="../styles/rg-utilities.css">
+</head>
+<body>
+<div class="rg-appshell">
+
+  <header class="rg-topbar rg-topbar--app rg-topbar--sticky">
+    <a class="rg-topbar__brand" href="#">RG</a>
+    <details class="rg-topbar__menu-toggle"><summary>Menu</summary></details>
+    <div class="rg-topbar__menu">
+      <nav class="rg-topbar__nav" aria-label="Navigazione principale"><a href="#">Codice</a></nav>
+      <div class="rg-topbar__actions"><span class="rg-small">Pressatura e soffiatura</span><button class="rg-button rg-button--secondary rg-button--small" type="button">Esci</button></div>
+    </div>
+  </header>
+
+  <main class="rg-appshell__main">
+<div class="rg-floor">
+
+  <header class="rg-floor__bar">
+    <a class="rg-floor__back" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-indietro"></use></svg><span class="rg-u-visually-hidden">Tutte le fasi</span></a>
+    <p class="rg-floor__phase">Pressatura<span class="rg-floor__step">fase 2 di 10</span></p>
+    <a class="rg-floor__who" href="rg-floor-chi-sei.html"><span class="rg-u-visually-hidden">Chi lavora: </span><span class="rg-floor__who-name">Marco</span></a>
+  </header>
+
+  <div class="rg-floor__product">
+    <img class="rg-thumb" src="rg-floor-prodotto.svg" alt="">
+    <div class="rg-floor__heading">
+      <h1 class="rg-floor__title">MAGIC SHOPPER LARGE · OCELOT</h1>
+      <p class="rg-floor__meta">tutto il prodotto · 1 prodotto per pressata</p>
+    </div>
+  </div>
+
+  <div class="rg-floor__body">
+
+    <div class="rg-floor__context">
+
+      <div class="rg-floor-neighbors">
+        <div class="rg-floor-neighbors__item">
+          <p class="rg-floor-neighbors__label">Prima</p>
+          <p class="rg-floor-neighbors__name">Ricamo · non segnata</p>
+          <p class="rg-floor-neighbors__note">Con «Fatta» la segni fatta anche lei</p>
+        </div>
+        <div class="rg-floor-neighbors__item">
+          <p class="rg-floor-neighbors__label">Dopo</p>
+          <p class="rg-floor-neighbors__name">Sabbiatura e soffiatura</p>
+        </div>
+      </div>
+
+      <div class="rg-floor-settings">
+        <div class="rg-floor-setting">
+          <p class="rg-floor-setting__label" id="scelta-1">Scopo</p>
+          <p class="rg-floor-setting__value">rimozione garze</p>
+          <a class="rg-button rg-button--secondary rg-floor-setting__change" href="#" aria-describedby="scelta-1">Cambia</a>
+        </div>
+        <div class="rg-floor-setting">
+          <p class="rg-floor-setting__label" id="scelta-2">Pressa</p>
+          <p class="rg-floor-setting__value">a cassetto</p>
+          <a class="rg-button rg-button--secondary rg-floor-setting__change" href="#" aria-describedby="scelta-2">Cambia</a>
+        </div>
+      </div>
+
+      <details class="rg-floor-card rg-floor-fold" open>
+        <summary class="rg-floor-fold__summary">
+          <h2 class="rg-floor-card__title" id="piano-titolo">Il prodotto nella pressa · a cassetto</h2>
+          <span class="rg-floor-fold__hint">1 prodotto per pressata</span>
+        </summary>
+        <div class="rg-floor-fold__content">
+          <div class="rg-bed-layout">
+            <svg class="rg-bed-layout__plan" viewBox="-1 -1 82 52" width="100%" role="img" aria-label="Piano 80 × 50 cm: 1 prodotto per pressata.">
+              <rect class="rg-bed-layout__bed" x="0" y="0" width="80" height="50"/>
+              <rect class="rg-bed-layout__slot rg-bed-layout__slot--used" x="2" y="2" width="46.7" height="42"><title>DAVANTI - DIETRO</title></rect>
+              <text x="25.35" y="23" text-anchor="middle" dominant-baseline="middle" font-size="2.6" fill="currentColor">DAVANTI - DIETRO</text>
+              <rect class="rg-bed-layout__slot rg-bed-layout__slot--used" x="51" y="2" width="19.8" height="34.4"><title>LATO</title></rect>
+              <text x="60.9" y="19.2" text-anchor="middle" dominant-baseline="middle" font-size="2.6" fill="currentColor">LATO</text>
+              <rect class="rg-bed-layout__slot rg-bed-layout__slot--used" x="51" y="38" width="27.3" height="10"><title>TASCA</title></rect>
+              <text x="64.65" y="43" text-anchor="middle" dominant-baseline="middle" font-size="2.6" fill="currentColor">TASCA</text>
+            </svg>
+          </div>
+          <p class="rg-floor-card__label">Piano 80 × 50 cm · margine 2 cm · 1 prodotto per pressata</p>
+        </div>
+      </details>
+
+      <details class="rg-floor-locked rg-floor-fold" open>
+        <summary class="rg-floor-fold__summary">
+          <h2 class="rg-floor-locked__title" id="misure">Misure delle parti · dal ricamo</h2>
+          <span class="rg-floor-fold__hint">5 parti</span>
+        </summary>
+        <div class="rg-floor-fold__content">
+          <div class="rg-table-wrap"><table class="rg-floor-locked__table"><tbody>
+            <tr><th scope="row">DAVANTI - DIETRO</th><td>46,7 × 85,4 cm</td></tr>
+            <tr><th scope="row">LATO · 2 pezzi</th><td>19,8 × 34,4 cm</td></tr>
+            <tr><th scope="row">TASCA DAVANTI</th><td>27,3 × 22,2 cm</td></tr>
+            <tr><th scope="row">MANICO · 2 pezzi</th><td>4,0 × 60,0 cm</td></tr>
+            <tr><th scope="row">PATTA</th><td>18,0 × 9,5 cm</td></tr>
+          </tbody></table></div>
+          <a class="rg-floor-locked__edit" href="#" aria-describedby="misure">Modifica</a>
+        </div>
+      </details>
+
+    </div>
+
+    <div class="rg-floor__work">
+
+      <section class="rg-floor-card" aria-labelledby="c1">
+        <div class="rg-floor-card__head">
+          <h2 class="rg-floor-card__title" id="c1">1. Pre-pressatura</h2>
+          <a class="rg-button rg-button--secondary rg-floor-card__change" href="#" aria-describedby="c1">Cambia</a>
+        </div>
+        <dl class="rg-floor-card__values">
+          <div class="rg-floor-card__value"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number">150<span class="rg-floor-card__unit">°C</span></dd></div>
+          <div class="rg-floor-card__value"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number">5<span class="rg-floor-card__unit">s</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="rg-floor-card" aria-labelledby="c2 c2-lato">
+        <div class="rg-floor-card__head">
+          <h2 class="rg-floor-card__title" id="c2">2. Pressatura</h2>
+          <p class="rg-floor-card__side rg-side-mark rg-side-mark--davanti" id="c2-lato">Davanti</p>
+          <a class="rg-button rg-button--secondary rg-floor-card__change" href="#" aria-describedby="c2">Cambia</a>
+        </div>
+        <dl class="rg-floor-card__values">
+          <div class="rg-floor-card__value"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number">155<span class="rg-floor-card__unit">°C</span></dd></div>
+          <div class="rg-floor-card__value"><dt class="rg-floor-card__label">pressione</dt><dd class="rg-floor-card__number">0,6<span class="rg-floor-card__unit">bar</span></dd></div>
+          <div class="rg-floor-card__value rg-changed"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number">200<span class="rg-floor-card__unit">s</span></dd><dd class="rg-changed__was">era <del>180</del></dd></div>
+        </dl>
+      </section>
+
+      <section class="rg-floor-card" aria-labelledby="c3 c3-lato">
+        <div class="rg-floor-card__head">
+          <h2 class="rg-floor-card__title" id="c3">3. Pressatura</h2>
+          <p class="rg-floor-card__side rg-side-mark rg-side-mark--dietro" id="c3-lato">Dietro</p>
+          <a class="rg-button rg-button--secondary rg-floor-card__change" href="#" aria-describedby="c3">Cambia</a>
+        </div>
+        <dl class="rg-floor-card__values">
+          <div class="rg-floor-card__value"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number">155<span class="rg-floor-card__unit">°C</span></dd></div>
+          <div class="rg-floor-card__value"><dt class="rg-floor-card__label">pressione</dt><dd class="rg-floor-card__number">0,6<span class="rg-floor-card__unit">bar</span></dd></div>
+          <div class="rg-floor-card__value"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number">180<span class="rg-floor-card__unit">s</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="rg-floor-card rg-floor-card--todo" aria-labelledby="c4 c4-lato">
+        <div class="rg-floor-card__head">
+          <h2 class="rg-floor-card__title" id="c4">4. Pressatura · finitura</h2>
+          <p class="rg-floor-card__side rg-side-mark rg-side-mark--davanti" id="c4-lato">Davanti</p>
+          <a class="rg-button rg-button--primary rg-floor-card__change" href="#" aria-describedby="c4">Scrivi i valori</a>
+        </div>
+        <p class="rg-floor-card__alert"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>La scheda non ha i valori: scrivili tu.</p>
+        <dl class="rg-floor-card__values">
+          <div class="rg-floor-card__value rg-floor-card__value--empty"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">°C</span></dd></div>
+          <div class="rg-floor-card__value rg-floor-card__value--empty"><dt class="rg-floor-card__label">pressione</dt><dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">bar</span></dd></div>
+          <div class="rg-floor-card__value rg-floor-card__value--empty"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">s</span></dd></div>
+        </dl>
+      </section>
+
+    </div>
+
+  </div>
+
+  <div class="rg-floor__actions">
+    <a class="rg-button rg-button--outline" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Problema</a>
+    <button class="rg-button rg-button--primary rg-floor__main" type="button"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-conferma"></use></svg>Fatta</button>
+  </div>
+
+</div>
+  </main>
+
+</div>
+<script>
+/* rg-floor-fold: chiude al caricamento i riquadri che il DS vuole chiusi a questa larghezza. */
+document.querySelectorAll("details.rg-floor-fold[open]").forEach(function (d) {
+  if (getComputedStyle(d).getPropertyValue("--rg-floor-fold-start").trim() === "closed") { d.open = false; }
+});
+</script>
+</body>
+</html>

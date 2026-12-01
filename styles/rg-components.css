@@ -3555,8 +3555,8 @@ a.rg-icon-button { text-decoration: none; }
    pollice). La barra in fondo e position: fixed, non sticky: la schermata e la pagina intera e la barra
    non deve mai andarsene. Il corpo le lascia lo spazio (padding-bottom della schermata, solo se la barra
    c'e) e il documento riserva la stessa altezza a un campo raggiunto col Tab (scroll-padding, WCAG 2.4.11). */
-.rg-floor { --rg-floor-action: calc(var(--rg-space-16) + var(--rg-space-3)); display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; color: var(--rg-color-text-primary); background: var(--rg-color-background); }
-.rg-floor:has(> .rg-floor__actions) { padding-bottom: calc(var(--rg-floor-action) + 2 * var(--rg-space-4) + var(--rg-border-hairline) + var(--rg-space-4) + env(safe-area-inset-bottom)); }
+.rg-floor { --rg-floor-action: calc(var(--rg-space-16) + var(--rg-space-3)); --rg-floor-actions-pad: var(--rg-space-4); display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; color: var(--rg-color-text-primary); background: var(--rg-color-background); }
+.rg-floor:has(> .rg-floor__actions) { padding-bottom: calc(var(--rg-floor-action) + 2 * var(--rg-floor-actions-pad) + var(--rg-border-hairline) + var(--rg-space-4) + env(safe-area-inset-bottom)); }
 :root:has(.rg-floor__bar) { scroll-padding-block-start: calc(var(--rg-space-16) + var(--rg-space-2) + var(--rg-space-4)); }
 :root:has(.rg-floor__actions) { scroll-padding-block-end: calc(var(--rg-space-16) + var(--rg-space-3) + 3 * var(--rg-space-4)); }
 /* La barra in alto: nero pieno come rg-topbar, ferma. Il fuoco qui e BIANCO: un anello nero su nero
@@ -3586,29 +3586,59 @@ a.rg-icon-button { text-decoration: none; }
    rg-button--primary, l'ultimo a destra) prende tutto lo spazio che resta, gli altri sono larghi quanto
    la parola. Filetto nero sopra, come rg-action-bar: la stacca dal contenuto che le scorre sotto, senza
    ombra. Sopra il fondo del telefono senza tasto (safe-area, che vale 0 dove non c'e). */
-.rg-floor__actions { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--rg-z-sticky); display: flex; align-items: stretch; gap: var(--rg-space-3); padding: var(--rg-space-4) var(--rg-space-6) calc(var(--rg-space-4) + env(safe-area-inset-bottom)); background: var(--rg-color-surface-raised); border-top: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-strong); }
+.rg-floor__actions { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--rg-z-sticky); display: flex; align-items: stretch; gap: var(--rg-space-3); padding: var(--rg-floor-actions-pad) var(--rg-space-6) calc(var(--rg-floor-actions-pad) + env(safe-area-inset-bottom)); background: var(--rg-color-surface-raised); border-top: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-strong); }
 /* Le secondarie non si stringono mai (la parola resta intera); si stringe solo la principale, che va a
    capo fra le parole e, solo se una parola da sola non ci sta, dentro la parola. */
 .rg-floor__actions > .rg-button { flex: none; min-height: var(--rg-floor-action); padding: var(--rg-space-2) var(--rg-space-6); font-size: var(--rg-font-size-lg); line-height: var(--rg-line-height-heading); text-align: center; }
 .rg-floor__actions > .rg-button > .rg-icon { --rg-icon-size: var(--rg-space-6); }
 .rg-floor__actions > .rg-floor__main { flex: 1 1 0; min-width: 0; font-size: var(--rg-font-size-xl); font-weight: var(--rg-weight-bold); overflow-wrap: anywhere; }
-/* AL TELEFONO. Tutto a 16 dai bordi; foto 64 e titolo a 20; la barra resta in fondo e su UNA riga: i
-   bottoni si stringono (min-width 0) e la parola va a capo dentro il bottone invece di sforare. */
+/* DUE COLONNE (proposta 1.60.0): il corpo si divide in __context (quello che sta intorno al lavoro: prima/
+   dopo, scelte, disegno della pressa, misure) e __work (le righe della scheda). Sotto 1024 px i due
+   contenitori non esistono per l'impaginazione (display: contents): i blocchi stanno nella colonna unica,
+   nell'ordine della pagina, con lo stesso passo di 16. Da 1024 px (tablet ORIZZONTALE) stanno affiancati,
+   5 a 7: a 1180 px la colonna unica era larga 1165 e le card mezze vuote. Tutto cio che sta nel corpo FUORI
+   dai due (gli avvisi «Fatta», «Chi sei?», «Cosa non va?») resta largo quanto il corpo, sopra le colonne. */
+.rg-floor__context, .rg-floor__work { display: contents; }
+@media (min-width: 1024px) {
+  .rg-floor__body:has(> .rg-floor__context) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--rg-space-6); }
+  .rg-floor__body:has(> .rg-floor__context) > * { grid-column: 1 / -1; }
+  .rg-floor__body > .rg-floor__context, .rg-floor__body > .rg-floor__work { display: grid; align-content: start; gap: var(--rg-space-4); min-width: 0; }
+  .rg-floor__body > .rg-floor__context { grid-column: 1; }
+  .rg-floor__body > .rg-floor__work { grid-column: 2; }
+  /* In orizzontale l'altezza e poca (820): barre un po' piu basse, bersagli sempre da 56-64. */
+  .rg-floor { --rg-floor-action: var(--rg-space-16); --rg-floor-actions-pad: var(--rg-space-3); }
+  .rg-floor__bar { min-height: var(--rg-space-16); padding-block: var(--rg-space-1); }
+  :root:has(.rg-floor__bar) { scroll-padding-block-start: calc(var(--rg-space-16) + var(--rg-space-4)); }
+  :root:has(.rg-floor__actions) { scroll-padding-block-end: calc(var(--rg-space-16) + 2 * var(--rg-space-3) + var(--rg-space-4)); }
+}
+/* AL TELEFONO (compatto da 1.60.0: «ci vuole un sacco di scroll» e «quello che rimane fisso e davvero tanto
+   grande», Lorenzo). Le barre ferme erano 72 + 97 = 21% dello schermo; adesso:
+   - la barra nera e alta 48 e SCORRE VIA con la pagina (position: relative): fase e nome si ritrovano
+     tornando in cima, e ogni card dice gia la sua riga. Ferma resta solo la barra delle azioni;
+   - la barra delle azioni e alta 65 (bottoni da 48 + 8 sopra e sotto): la principale col testo a 20 e
+     grassetto; una secondaria CON ICONA (di norma «Problema») mette la parola piccola SOTTO l'icona,
+     come una barra di schede: stretta (~70), ma la parola resta. Con tre azioni nessuno perde niente;
+   - foto 56, titolo a 16; tutto a 12 dai bordi e 12 fra i blocchi. */
 @media (max-width: 680px) {
-  .rg-floor { --rg-floor-action: var(--rg-space-16); }
-  .rg-floor__bar { padding-inline: var(--rg-space-4); }
+  .rg-floor { --rg-floor-action: var(--rg-space-12); --rg-floor-actions-pad: var(--rg-space-2); }
+  .rg-floor__bar { position: relative; gap: var(--rg-space-2); min-height: var(--rg-space-12); padding: 0 var(--rg-space-3) 0 var(--rg-space-4); }
+  .rg-floor__back { min-width: var(--rg-space-12); min-height: var(--rg-space-12); }
   .rg-floor__phase, .rg-floor__who { font-size: var(--rg-font-size-md); }
-  .rg-floor__step { display: block; margin-inline-start: 0; }
-  .rg-floor__product { gap: var(--rg-space-3); padding: var(--rg-space-3) var(--rg-space-4); }
-  .rg-floor__product > .rg-thumb { width: var(--rg-space-16); height: var(--rg-space-16); }
-  .rg-floor__title { font-size: var(--rg-font-size-lg); }
+  .rg-floor__step { display: block; margin-inline-start: 0; font-size: var(--rg-font-size-sm); }
+  .rg-floor__who { gap: var(--rg-space-2); min-height: calc(var(--rg-space-12) - var(--rg-space-1)); padding-inline: var(--rg-space-3); }
+  .rg-floor__product { gap: var(--rg-space-3); padding: var(--rg-space-2) var(--rg-space-3); }
+  .rg-floor__product > .rg-thumb { width: calc(var(--rg-space-12) + var(--rg-space-2)); height: calc(var(--rg-space-12) + var(--rg-space-2)); }
+  .rg-floor__heading { gap: 0; }
+  .rg-floor__title { font-size: var(--rg-font-size-md); }
   .rg-floor__meta { font-size: var(--rg-font-size-sm); }
-  .rg-floor__body { padding: var(--rg-space-4); }
-  .rg-floor__actions { gap: var(--rg-space-2); padding-inline: var(--rg-space-4); }
+  .rg-floor__body { gap: var(--rg-space-3); padding: var(--rg-space-3); }
+  .rg-floor__actions { gap: var(--rg-space-2); padding-inline: var(--rg-space-3); }
   .rg-floor__actions > .rg-button { padding-inline: var(--rg-space-3); font-size: var(--rg-font-size-md); }
   .rg-floor__actions > .rg-floor__main { font-size: var(--rg-font-size-lg); }
-  /* Con TRE azioni le secondarie perdono l'icona (che e solo un rinforzo, aria-hidden): la parola resta. */
-  .rg-floor__actions:has(> .rg-button:nth-child(3)) > .rg-button:not(.rg-floor__main) > .rg-icon { display: none; }
+  .rg-floor__actions > .rg-button:not(.rg-floor__main):has(> .rg-icon) { flex-direction: column; gap: 0; padding: 0 var(--rg-space-2); font-size: var(--rg-font-size-sm); line-height: var(--rg-line-height-tight); }
+  .rg-floor__actions > .rg-button:not(.rg-floor__main) > .rg-icon { --rg-icon-size: calc(var(--rg-space-4) + var(--rg-space-1)); }
+  :root:has(.rg-floor__bar) { scroll-padding-block-start: var(--rg-space-4); }
+  :root:has(.rg-floor__actions) { scroll-padding-block-end: calc(var(--rg-space-12) + 2 * var(--rg-space-2) + var(--rg-space-4)); }
 }
 
 /* ── PRIMA / DOPO: rg-floor-neighbors ──────────────────────────────────────────────────────────────
@@ -3622,7 +3652,15 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
 .rg-floor-neighbors__label { margin: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
 .rg-floor-neighbors__name { margin: 0; font-size: var(--rg-font-size-lg); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
 .rg-floor-neighbors__note { margin: 0; color: var(--rg-color-warning); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); }
-@media (max-width: 680px) { .rg-floor-neighbors { grid-template-columns: minmax(0, 1fr); } }
+/* Al telefono (1.60.0) restano AFFIANCATI, compatti: etichetta a 12, nome a 16, nota a 14. Uno sotto l'altro
+   costavano 188-212 px per due righe da leggere. */
+@media (max-width: 680px) {
+  .rg-floor-neighbors { gap: var(--rg-space-2); }
+  .rg-floor-neighbors__item { gap: 0; padding: var(--rg-space-2) var(--rg-space-3); }
+  .rg-floor-neighbors__label { font-size: var(--rg-font-size-xs); }
+  .rg-floor-neighbors__name { font-size: var(--rg-font-size-md); }
+  .rg-floor-neighbors__note { margin-top: var(--rg-space-1); font-size: var(--rg-font-size-sm); }
+}
 
 /* ── RIGA CORTA DA CAMBIARE: rg-floor-setting ──────────────────────────────────────────────────────
    Scopo, tipo di pressa: etichetta, valore a parole e il bottone «Cambia» a destra, alto 56. Filetto
@@ -3634,7 +3672,22 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
 .rg-floor-setting__change { grid-area: change; min-height: calc(var(--rg-space-12) + var(--rg-space-2)); font-size: var(--rg-font-size-md); }
 /* Cambiato dal reparto: rg-changed sulla riga, e «era …» sotto il valore, nella colonna del testo. */
 .rg-floor-setting > .rg-changed__was { grid-column: 1; margin-top: var(--rg-space-1); font-size: var(--rg-font-size-md); }
-@media (max-width: 680px) { .rg-floor-settings { grid-template-columns: minmax(0, 1fr); } }
+/* Al telefono (1.60.0) restano in DUE colonne: l'etichetta e «Cambia» (alto 44) sulla prima riga, il valore
+   sotto a tutta larghezza. Lo stesso nella colonna stretta del tablet orizzontale (rg-floor__context). */
+@media (max-width: 680px) {
+  .rg-floor-settings { gap: var(--rg-space-2); }
+  .rg-floor-setting { grid-template-areas: "label change" "value value"; column-gap: var(--rg-space-2); padding: var(--rg-space-1) var(--rg-space-1) var(--rg-space-2) var(--rg-space-3); }
+  .rg-floor-setting__label { align-self: center; font-size: var(--rg-font-size-xs); }
+  .rg-floor-setting__value { font-size: var(--rg-font-size-md); }
+  .rg-floor-setting__change { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); padding-inline: var(--rg-space-3); font-size: var(--rg-font-size-sm); }
+  .rg-floor-setting > .rg-changed__was { grid-column: 1 / -1; font-size: var(--rg-font-size-sm); }
+}
+@media (min-width: 1024px) {
+  .rg-floor__context .rg-floor-setting { grid-template-areas: "label change" "value value"; padding-block: var(--rg-space-2) var(--rg-space-3); }
+  .rg-floor__context .rg-floor-setting__label { align-self: center; }
+  .rg-floor__context .rg-floor-setting > .rg-changed__was { grid-column: 1 / -1; }
+  .rg-floor__context .rg-floor-card__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* ── UNA RIGA DELLA SCHEDA: rg-floor-card ──────────────────────────────────────────────────────────
    «Pressata 1 · davanti»: un titoletto e i suoi VALORI GRANDI, tre per riga (due al telefono), e sotto
@@ -3670,9 +3723,31 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
    sforava la colonna al telefono); l'unita e larga quanto la sua parola. */
 .rg-floor-card__fields .rg-field-with-unit { grid-template-columns: minmax(0, 1fr) auto; }
 .rg-floor-card__fields .rg-field-with-unit > span { min-width: var(--rg-space-12); padding-inline: var(--rg-space-3); font-size: var(--rg-font-size-md); }
+/* LA TESTA DELLA CARD (proposta 1.60.0). __head mette su una riga il titoletto, il lato (rg-side-mark con
+   __side) e il bottone __change («Cambia», o «Scrivi i valori» in rg-button--primary sulla card --todo),
+   stretto e a destra, al posto del bottone a tutta larghezza sotto i valori: costava 80 px per card. Sul
+   tablet e una riga sola (alta 56); al telefono il titoletto sta sopra il lato e «Cambia» (alto 44) a destra
+   di tutti e due. __actions resta per i bottoni del modulo in modifica (Annulla / Salva). */
+.rg-floor-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-space-2) var(--rg-space-4); min-width: 0; }
+.rg-floor-card__head > .rg-floor-card__title { min-width: 0; overflow-wrap: anywhere; }
+.rg-floor-card__change { flex: none; margin-inline-start: auto; min-height: calc(var(--rg-space-12) + var(--rg-space-2)); padding-inline: var(--rg-space-6); font-size: var(--rg-font-size-md); }
+/* AL TELEFONO (1.60.0): a 12 dai bordi; TRE valori per riga come sul tablet, il numero a 28 (era 36, in due
+   colonne) e l'unita e l'etichetta a 14. Nel modulo in modifica i campi restano due per riga. */
 @media (max-width: 680px) {
-  .rg-floor-card { padding-left: var(--rg-space-4); }
-  .rg-floor-card__values, .rg-floor-card__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rg-floor-card { gap: var(--rg-space-3); padding: var(--rg-space-3); }
+  .rg-floor-card__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title change" "side change"; gap: var(--rg-space-2) var(--rg-space-3); }
+  .rg-floor-card__head:not(:has(> .rg-floor-card__side)) { grid-template-areas: "title change"; }
+  .rg-floor-card__head > .rg-floor-card__title { grid-area: title; }
+  .rg-floor-card__head > .rg-floor-card__side { grid-area: side; }
+  .rg-floor-card__change { grid-area: change; margin: 0; min-height: calc(var(--rg-space-12) - var(--rg-space-1)); padding-inline: var(--rg-space-3); font-size: var(--rg-font-size-sm); }
+  .rg-floor-card__alert { padding: var(--rg-space-1) var(--rg-space-2); font-size: var(--rg-font-size-sm); }
+  .rg-floor-card__values { gap: var(--rg-space-1); }
+  .rg-floor-card__value { padding: var(--rg-space-1) var(--rg-space-2); }
+  .rg-floor-card__number { font-size: var(--rg-font-size-xl); }
+  .rg-floor-card__unit { font-size: var(--rg-font-size-sm); }
+  .rg-floor-card__label { margin-top: 0; font-size: var(--rg-font-size-sm); }
+  .rg-floor-card__value > .rg-changed__was { margin-top: 0; font-size: var(--rg-font-size-sm); }
+  .rg-floor-card__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rg-floor-card__actions > .rg-button { font-size: var(--rg-font-size-md); }
 }
 
@@ -3709,6 +3784,13 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
   .rg-side-mark:not(.rg-side-mark--small) { font-size: var(--rg-font-size-lg); }
   .rg-side-mark:not(.rg-side-mark--small) :is(.rg-side-mark__and) { font-size: var(--rg-font-size-md); }
   .rg-side-mark--davanti:not(.rg-side-mark--small), .rg-side-mark--dietro:not(.rg-side-mark--small), .rg-side-mark:not(.rg-side-mark--small) > .rg-side-mark__part { min-height: var(--rg-space-12); padding-inline: var(--rg-space-3); }
+}
+/* Nella testa della card (1.60.0, rg-floor-card__head): sul tablet resta GRANDE, accanto al titoletto; al
+   telefono MEDIO, alto 36 con la parola a 16, sotto il titoletto. Pieno e vuoto restano (contorno da 3). */
+@media (max-width: 680px) {
+  .rg-floor-card__head > .rg-side-mark { font-size: var(--rg-font-size-md); }
+  .rg-floor-card__head > .rg-side-mark--davanti, .rg-floor-card__head > .rg-side-mark--dietro, .rg-floor-card__head > .rg-side-mark > .rg-side-mark__part { min-height: calc(var(--rg-space-8) + var(--rg-space-1)); padding-inline: var(--rg-space-3); }
+  .rg-floor-card__head > .rg-side-mark > .rg-side-mark__and { font-size: var(--rg-font-size-sm); }
 }
 @media (forced-colors: active) {
   /* Il pieno deve restare pieno: e lui la differenza col vuoto. */
@@ -3756,6 +3838,36 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
 .rg-floor-locked__table { width: 100%; border-collapse: collapse; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); }
 .rg-floor-locked__table :is(th, td) { padding: var(--rg-space-1) 0; font-weight: var(--rg-weight-regular); text-align: left; vertical-align: baseline; }
 .rg-floor-locked__table td { padding-inline-start: var(--rg-space-3); font-family: var(--rg-font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* ── SI RICHIUDE: rg-floor-fold (proposta 1.60.0) ───────────────────────────────────────────────────
+   Il disegno della pressa e le misure chiuse, al telefono, erano 327 + 254 px di cose da guardare una volta
+   sola. rg-floor-fold si mette su un <details> che e ANCHE una rg-floor-card o una rg-floor-locked (il
+   bordo resta il loro: filetto nero, tratteggio). Il <summary> (__summary, alto 56, 48 al telefono) porta il
+   titolo e una riga __hint che dice il succo da chiuso («1 prodotto per pressata», «5 parti»); a destra il
+   segno + / − del DS (lo stesso di rg-disclosure, che segue [open]). Il resto sta in __content.
+   APERTO O CHIUSO SECONDO LA LARGHEZZA. La pagina lo scrive APERTO (open): senza script si vede tutto, come
+   prima. La variabile --rg-floor-fold-start dice com'e meglio che parta, a questa larghezza: «closed» al
+   telefono per tutti, e sotto 1024 anche per le misure chiuse (rg-floor-locked); mai per una card --todo o
+   con un valore cambiato (rg-changed) dentro, che restano aperte. Lo script di tre righe della doc chiude
+   al caricamento quelle che la vogliono chiusa; dopo decide chi tocca. */
+.rg-floor-fold { --rg-floor-fold-start: open; display: block; padding-block: 0; }
+.rg-floor-fold__summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--rg-space-3); min-height: calc(var(--rg-space-12) + var(--rg-space-2)); padding-block: var(--rg-space-2); list-style: none; cursor: pointer; }
+.rg-floor-fold__summary::-webkit-details-marker { display: none; }
+.rg-floor-fold__summary > * { grid-column: 1; }
+.rg-floor-fold__summary::after { content: "+"; content: "+" / ""; grid-column: 2; grid-row: 1 / span 2; width: var(--rg-space-8); color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-xl); line-height: var(--rg-line-height-tight); text-align: center; }
+.rg-floor-fold[open] > .rg-floor-fold__summary::after { content: "\2212"; content: "\2212" / ""; }
+.rg-floor-fold:has(> .rg-floor-fold__summary:hover) { border-color: var(--rg-color-black); }
+.rg-floor-fold__hint { color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); }
+.rg-floor-fold__content { display: grid; gap: var(--rg-space-3); min-width: 0; padding-bottom: var(--rg-space-4); }
+.rg-floor-fold__content > .rg-floor-locked__edit { justify-self: end; }
+@media (max-width: 680px) {
+  .rg-floor-fold { --rg-floor-fold-start: closed; }
+  .rg-floor-fold__summary { min-height: var(--rg-space-12); padding-block: var(--rg-space-1); }
+  .rg-floor-fold__hint { font-size: var(--rg-font-size-sm); }
+  .rg-floor-fold__content { gap: var(--rg-space-2); padding-bottom: var(--rg-space-3); }
+}
+@media (max-width: 1023px) { .rg-floor-locked.rg-floor-fold { --rg-floor-fold-start: closed; } }
+.rg-floor-fold.rg-floor-card--todo, .rg-floor-fold:has(.rg-changed) { --rg-floor-fold-start: open; }
 
 /* ── IL FOGLIO DEI CAMBI DI UNA FASE, PER L'UFFICIO: rg-change-sheet ───────────────────────────────
    Al computer, alla larghezza della piattaforma. La fase INTERA, non una scheda per valore: testata

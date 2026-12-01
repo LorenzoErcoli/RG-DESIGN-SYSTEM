@@ -30,6 +30,9 @@ Nessuna.
 - **Lungo l'elenco**: le prime 3–4 righe e poi «e altre 2 parti», senza valore. «Modifica» porta alla pagina
   completa.
 - **Fondo bianco**, non il rientrante: sul fondo di pagina una superficie rientrante non si posa (regole §6).
+- **Che si richiude** (da 1.60.0): lo stesso riquadro su un `<details class="rg-floor-locked rg-floor-fold">`,
+  col titolo nel `<summary>` e «Modifica» **in fondo** al contenuto (un collegamento non va dentro il
+  `<summary>`). Parte chiuso al telefono e sul tablet verticale, aperto da 1024 px. Vedi [floor-fold](floor-fold.md).
 
 ## Struttura
 

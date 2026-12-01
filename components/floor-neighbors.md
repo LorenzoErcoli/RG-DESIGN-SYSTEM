@@ -13,7 +13,7 @@ Nessuna.
 
 | Elemento | Cosa porta |
 | --- | --- |
-| `rg-floor-neighbors` | I due riquadri affiancati (uno sotto l'altro al telefono). |
+| `rg-floor-neighbors` | I due riquadri affiancati, anche al telefono (da 1.60.0). |
 | `rg-floor-neighbors__item` | Un riquadro: `<div>`, oppure `<a>` se porta a quella fase (nero all'hover, fuoco globale). |
 | `rg-floor-neighbors__label` | «Prima» / «Dopo», maiuscolo piccolo. |
 | `rg-floor-neighbors__name` | La fase e il suo stato, 20 px. |
@@ -24,7 +24,7 @@ Nessuna.
 - **La nota è una frase, non un colore**: deve dire da sola cosa succede. Una riga, due al massimo.
 - **Senza una fase prima o dopo** il riquadro resta e lo dice: «È la prima fase», «È l'ultima fase». I due
   riquadri restano sempre due, così «Prima» sta sempre a sinistra.
-- **Al telefono** (≤ 680 px) uno sotto l'altro.
+- **Al telefono** (≤ 680 px) restano **affiancati** e compatti (da 1.60.0): etichetta a 12, nome a 16, nota a 14. Uno sotto l'altro costavano 188–212 px per due righe da leggere; affiancati 118.
 
 ## Struttura
 

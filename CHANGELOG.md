@@ -9,7 +9,7 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 
 ## 1.59.0 — proposta (ramo `tablet-reparto`, non rilasciata)
 
-**Minor.** Un token nuovo (`--rg-color-changed`, con due derivati) e nove componenti nuovi, tutti additivi:
+**Minor.** Un token nuovo (`--rg-color-changed`, con due derivati) e dieci componenti nuovi, tutti additivi:
 nessuna classe o token esistente cambia. `dsVersion` resta 1.58.0 fino al rilascio.
 
 ### Il tablet di reparto (`rg-floor` e famiglia)
@@ -30,6 +30,11 @@ nero = si cambia, grigio = si legge, tratteggio = chiuso.
   (`position: relative`), restando ferma solo la barra del floor. Misurato nella piattaforma a 820 px prima:
   barra a 32 px dai bordi (741 su 805), e le due barre ferme a `top: 0` con la nera sopra «Esci». Pagina
   `examples/rg-floor-appshell.html`.
+- `rg-side-mark` — **il lato del pezzo** («rendi ben evidente DAVANTI o DIETRO», Lorenzo): davanti **pieno**
+  (nero, parola bianca), dietro **vuoto** (contorno nero da 3 px), davanti e dietro i due affiancati. Per
+  figura, non per colore: regge la fotocopia. Grande in testa alla card (`rg-floor-card__side`, 56 px e
+  parola a 28; 48 e 20 al telefono), piccolo (`--small`, 24 px) nel nome di riga di `rg-change-sheet`. Per
+  pressatura e sabbiatura. [side-mark](components/side-mark.md)
 - `rg-floor-neighbors` — prima / dopo, con la nota d'avviso facoltativa. [floor-neighbors](components/floor-neighbors.md)
 - `rg-floor-setting` (in `rg-floor-settings`) — riga corta a parole con «Cambia». [floor-setting](components/floor-setting.md)
 - `rg-floor-card` — una riga della scheda a valori grandi (mono 36), tre per riga; valore normale, cambiato,
@@ -55,7 +60,7 @@ nero = si cambia, grigio = si legge, tratteggio = chiuso.
   altro colore. [change-notice](components/change-notice.md)
 
 **Icone che mancano nel set**: pausa e lucchetto ([icons](components/icons.md)). Pagine nuove:
-`examples/rg-floor.html`, `rg-floor-chi-sei.html`, `rg-floor-tre-azioni.html`; vetrina, tavole 68–76.
+`examples/rg-floor.html`, `rg-floor-chi-sei.html`, `rg-floor-tre-azioni.html`; vetrina, tavole 68–77.
 
 ## 1.58.1 — proposta (ramo `fase-gesti-telefono`, non rilasciata)
 

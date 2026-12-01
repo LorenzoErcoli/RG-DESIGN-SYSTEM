@@ -7472,6 +7472,7 @@
         ],
         "elements": [
           "rg-floor-card__title",
+          "rg-floor-card__side",
           "rg-floor-card__alert",
           "rg-floor-card__values",
           "rg-floor-card__value",
@@ -7492,7 +7493,11 @@
           "rg-input--numeric",
           "rg-select",
           "rg-button--primary",
-          "rg-button--secondary"
+          "rg-button--secondary",
+          "rg-side-mark",
+          "rg-side-mark--davanti",
+          "rg-side-mark--dietro",
+          "rg-side-mark--entrambi"
         ]
       },
       "variants": [
@@ -7501,7 +7506,8 @@
         "valore vuoto (--empty: trattino del DS)",
         "cambiato e vuoto insieme (svuotato dal reparto)",
         "--todo (da compilare: filetto d'avviso + __alert, azione principale)",
-        "--editing (campi da 64, testo 20, Annulla/Salva)"
+        "--editing (campi da 64, testo 20, Annulla/Salva)",
+        "con il lato del pezzo in testa (rg-floor-card__side + rg-side-mark)"
       ],
       "states": [
         "default",
@@ -7539,8 +7545,8 @@
       ],
       "doc": "components/floor-card.md",
       "specimenAnchor": "floor-card",
-      "snippet": "<section class=\"rg-floor-card\" aria-labelledby=\"pressata-1\"><h2 class=\"rg-floor-card__title\" id=\"pressata-1\">Pressata 1 · davanti</h2><dl class=\"rg-floor-card__values\"><div class=\"rg-floor-card__value\"><dt class=\"rg-floor-card__label\">temperatura</dt><dd class=\"rg-floor-card__number\">155<span class=\"rg-floor-card__unit\">°C</span></dd></div><div class=\"rg-floor-card__value rg-changed\"><dt class=\"rg-floor-card__label\">tempo</dt><dd class=\"rg-floor-card__number\">200<span class=\"rg-floor-card__unit\">s</span></dd><dd class=\"rg-changed__was\">era <del>180</del></dd></div></dl><div class=\"rg-floor-card__actions\"><a class=\"rg-button rg-button--secondary\" href=\"#\" aria-describedby=\"pressata-1\">Cambia</a></div></section>",
-      "notes": "PROPOSTA 1.59.0. dl > div > dt (etichetta) + dd (numero): il numero sta sopra con order, il lettore legge prima l'etichetta. Numero mono 36 bold tabulare, unita mono 20 grigia, etichetta 16 grigia. Tre colonne, due sotto 680 px. Vuoto: il DS disegna il trattino (content con testo alternativo vuoto), l'app scrive 'vuoto' in rg-u-visually-hidden; l'unita resta. --todo: border-left 4 px warning + __alert con icona avviso; l'azione diventa rg-button--primary 'Scrivi i valori'. --editing: outline nero in piu (2 px totali), __form > __fields con rg-field, rg-input--numeric inputmode decimal, rg-field-with-unit (qui a colonna intera, unita a 16), rg-select; input/select 64 px testo 20, etichetta 16; __actions Annulla (secondaria) e Salva (primaria, ultima, 2/3). Valore cambiato: rg-changed sul __value, rg-changed__was come terzo dd.",
+      "snippet": "<section class=\"rg-floor-card\" aria-labelledby=\"pressata-1 pressata-1-lato\"><h2 class=\"rg-floor-card__title\" id=\"pressata-1\">Pressata 1</h2><p class=\"rg-floor-card__side rg-side-mark rg-side-mark--davanti\" id=\"pressata-1-lato\">Davanti</p><dl class=\"rg-floor-card__values\"><div class=\"rg-floor-card__value\"><dt class=\"rg-floor-card__label\">temperatura</dt><dd class=\"rg-floor-card__number\">155<span class=\"rg-floor-card__unit\">°C</span></dd></div><div class=\"rg-floor-card__value rg-changed\"><dt class=\"rg-floor-card__label\">tempo</dt><dd class=\"rg-floor-card__number\">200<span class=\"rg-floor-card__unit\">s</span></dd><dd class=\"rg-changed__was\">era <del>180</del></dd></div></dl><div class=\"rg-floor-card__actions\"><a class=\"rg-button rg-button--secondary\" href=\"#\" aria-describedby=\"pressata-1\">Cambia</a></div></section>",
+      "notes": "PROPOSTA 1.59.0. dl > div > dt (etichetta) + dd (numero): il numero sta sopra con order, il lettore legge prima l'etichetta. Numero mono 36 bold tabulare, unita mono 20 grigia, etichetta 16 grigia. Tre colonne, due sotto 680 px. Vuoto: il DS disegna il trattino (content con testo alternativo vuoto), l'app scrive 'vuoto' in rg-u-visually-hidden; l'unita resta. --todo: border-left 4 px warning + __alert con icona avviso; l'azione diventa rg-button--primary 'Scrivi i valori'. --editing: outline nero in piu (2 px totali), __form > __fields con rg-field, rg-input--numeric inputmode decimal, rg-field-with-unit (qui a colonna intera, unita a 16), rg-select; input/select 64 px testo 20, etichetta 16; __actions Annulla (secondaria) e Salva (primaria, ultima, 2/3). Valore cambiato: rg-changed sul __value, rg-changed__was come terzo dd. LATO DEL PEZZO (stessa proposta, richiesta di Lorenzo «rendi ben evidente DAVANTI o DIETRO»): non piu nel titoletto; rg-floor-card__side + rg-side-mark subito sotto il titolo, prima di avviso e valori; aria-labelledby col titolo e il lato.",
       "keywords": [
         "card",
         "riga della scheda",
@@ -7565,7 +7571,12 @@
         "annulla",
         "tablet",
         "reparto",
-        "parametri"
+        "parametri",
+        "davanti",
+        "dietro",
+        "lato",
+        "lato del pezzo",
+        "davanti e dietro"
       ]
     },
     {
@@ -7828,7 +7839,9 @@
           "rg-changed__was",
           "rg-button--primary",
           "rg-button--secondary",
-          "rg-change-notice"
+          "rg-change-notice",
+          "rg-side-mark",
+          "rg-side-mark--small"
         ]
       },
       "variants": [
@@ -7873,7 +7886,7 @@
       "doc": "components/change-sheet.md",
       "specimenAnchor": "change-sheet",
       "snippet": "<section class=\"rg-change-sheet\" aria-labelledby=\"cambi-88\"><header class=\"rg-change-sheet__head\"><h2 class=\"rg-change-sheet__title\" id=\"cambi-88\">Pressatura · fase 2 · MAGIC SHOPPER LARGE · OCELOT</h2><p class=\"rg-change-sheet__meta\">fatta da Marco · oggi 10:14</p></header><ul class=\"rg-change-sheet__legend\"><li class=\"rg-change-sheet__key rg-change-sheet__key--changed\">cambiato dal reparto, sotto com'era</li><li class=\"rg-change-sheet__key\">uguale a prima</li></ul><div class=\"rg-change-sheet__row\"><p class=\"rg-change-sheet__name\">Pressata 1 · davanti</p><dl class=\"rg-change-sheet__cells\"><div class=\"rg-change-sheet__cell\"><dt class=\"rg-change-sheet__label\">Temperatura</dt><dd class=\"rg-change-sheet__value\">155 °C</dd></div><div class=\"rg-change-sheet__cell rg-changed\"><dt class=\"rg-change-sheet__label\">Tempo</dt><dd class=\"rg-change-sheet__value\">200 s</dd><dd class=\"rg-changed__was\">era <del>180 s</del></dd></div></dl></div><footer class=\"rg-change-sheet__foot\"><p class=\"rg-change-sheet__note\">Quello che scrive il reparto è giusto ed è già sulla scheda.</p><div class=\"rg-change-sheet__actions\"><a class=\"rg-button rg-button--secondary\" href=\"#\">Scrivi al reparto</a><button class=\"rg-button rg-button--primary\" type=\"submit\"><svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/ds/icons/rg-icons.svg#rg-icon-conferma\"></use></svg>Ho visto i cambi</button></div></footer></section>",
-      "notes": "PROPOSTA 1.59.0. Sostituisce la pagina 'Chi ha scritto cosa' (una scheda per valore, tutte uguali): la fase intera, niente da approvare, solo da vedere. Riga = griglia [nome 200 px | celle]; celle in --rg-change-sheet-cols colonne fisse (4) per allinearsi fra righe; sotto 680 px nome sopra e celle in 2 colonne, bottoni larghi. Cella cambiata = rg-changed (lo stesso giallo del tablet, per costruzione) + rg-changed__was. Righe --same: valori text-secondary. Legenda: quadratino 16 px, il --changed col fill e l'edge del token. Primaria ultima a destra.",
+      "notes": "PROPOSTA 1.59.0. Sostituisce la pagina 'Chi ha scritto cosa' (una scheda per valore, tutte uguali): la fase intera, niente da approvare, solo da vedere. Riga = griglia [nome 200 px | celle]; celle in --rg-change-sheet-cols colonne fisse (4) per allinearsi fra righe; sotto 680 px nome sopra e celle in 2 colonne, bottoni larghi. Cella cambiata = rg-changed (lo stesso giallo del tablet, per costruzione) + rg-changed__was. Righe --same: valori text-secondary. Legenda: quadratino 16 px, il --changed col fill e l'edge del token. Primaria ultima a destra. Il lato del pezzo dentro rg-change-sheet__name come rg-side-mark rg-side-mark--small, su una riga sua.",
       "keywords": [
         "foglio dei cambi",
         "cambi",
@@ -7894,7 +7907,10 @@
         "legenda",
         "fase intera",
         "change log",
-        "changes"
+        "changes",
+        "davanti",
+        "dietro",
+        "lato"
       ]
     },
     {
@@ -7972,6 +7988,97 @@
         "notifica",
         "tablet",
         "ufficio"
+      ]
+    },
+    {
+      "id": "side-mark",
+      "title": "Side mark — il lato del pezzo (davanti / dietro)",
+      "role": "Dire il lato del pezzo su cui si lavora (davanti, dietro, davanti e dietro) in modo che si riconosca da un metro anche senza leggere: davanti pieno, dietro vuoto, entrambi affiancati. Grande nella card del tablet, piccolo nel foglio dei cambi.",
+      "status": "beta",
+      "since": "1.59.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-side-mark",
+        "variants": [
+          "rg-side-mark--davanti",
+          "rg-side-mark--dietro",
+          "rg-side-mark--entrambi",
+          "rg-side-mark--small"
+        ],
+        "elements": [
+          "rg-side-mark__part",
+          "rg-side-mark__and"
+        ],
+        "related": [
+          "rg-floor-card__side",
+          "rg-change-sheet__name",
+          "rg-floor-card",
+          "rg-change-sheet"
+        ]
+      },
+      "variants": [
+        "davanti (pieno: nero, parola bianca)",
+        "dietro (vuoto: contorno nero 3 px)",
+        "entrambi (i due affiancati con «e»)",
+        "--small (24 px, parola 12, contorno 2 px)"
+      ],
+      "states": [
+        "default",
+        "telefono <= 680 px (48 px, parola 20)",
+        "forced-colors (il pieno resta pieno)",
+        "fotocopia"
+      ],
+      "tokens": [
+        "--rg-color-black",
+        "--rg-color-white",
+        "--rg-color-text-primary",
+        "--rg-font-identity",
+        "--rg-font-body",
+        "--rg-font-size-xs",
+        "--rg-font-size-md",
+        "--rg-font-size-lg",
+        "--rg-font-size-xl",
+        "--rg-space-1",
+        "--rg-space-2",
+        "--rg-space-3",
+        "--rg-space-4",
+        "--rg-space-6",
+        "--rg-space-12",
+        "--rg-border-strong",
+        "--rg-border-hairline",
+        "--rg-radius-md",
+        "--rg-radius-sm",
+        "--rg-letter-label",
+        "--rg-weight-bold"
+      ],
+      "doc": "components/side-mark.md",
+      "specimenAnchor": "side-mark",
+      "snippet": "<p class=\"rg-floor-card__side rg-side-mark rg-side-mark--dietro\" id=\"p2-lato\">Dietro</p>",
+      "notes": "PROPOSTA 1.59.0, richiesta di Lorenzo «rendi ben evidente DAVANTI o DIETRO» (pressatura e sabbiatura). Distinzione per FIGURA, non per colore: niente giallo del cambiato, niente stati; pieno contro vuoto regge fotocopia e grigi. Rettangolo, maiuscolo identitario grassetto: non e part-mark (tondo colorato) ne scope-mark (ambra). Base grande: min-height 56, padding 16, parola 28, contorno 3 px (border-strong + hairline); telefono 48 / 20 / padding 12. --small: 24, parola 12, contorno 2, radius sm. --entrambi: due __part (primo pieno, secondo vuoto) e __and «e» in testo corrente; ordine fisso davanti-dietro. justify-self start: in una griglia non si stira. Nella card: rg-floor-card__side subito dopo il titolo, aria-labelledby titolo + lato. Nel foglio: dentro rg-change-sheet__name, display flex su una riga sua. forced-colors: il pieno resta nero.",
+      "keywords": [
+        "lato",
+        "lato del pezzo",
+        "davanti",
+        "dietro",
+        "davanti e dietro",
+        "fronte",
+        "retro",
+        "front",
+        "back",
+        "both sides",
+        "side",
+        "faccia",
+        "pressatura",
+        "sabbiatura",
+        "pressata",
+        "pieno",
+        "vuoto",
+        "contorno",
+        "segno",
+        "timbro",
+        "tablet",
+        "reparto",
+        "foglio dei cambi"
       ]
     }
   ]

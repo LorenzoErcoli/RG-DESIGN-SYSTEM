@@ -22,7 +22,7 @@ Si arriva qui dall'[avviso sottile nel prodotto](change-notice.md).
 | `rg-change-sheet` | Il foglio: superficie bianca, filetto intermedio. |
 | `rg-change-sheet__head` | `rg-change-sheet__title` («Pressatura · fase 2 · MAGIC SHOPPER LARGE · OCELOT») e `rg-change-sheet__meta` («fatta da Marco · oggi 10:14»). |
 | `rg-change-sheet__legend` | Un `<ul>` di `rg-change-sheet__key`: «cambiato dal reparto, sotto com'era» / «uguale a prima». |
-| `rg-change-sheet__row` | Una riga della scheda: a sinistra `rg-change-sheet__name` (maiuscolo piccolo), a destra `rg-change-sheet__cells`. |
+| `rg-change-sheet__row` | Una riga della scheda: a sinistra `rg-change-sheet__name` (maiuscolo piccolo), a destra `rg-change-sheet__cells`. Il lato del pezzo va dentro il nome, come [`rg-side-mark rg-side-mark--small`](side-mark.md): scende su una riga sua, lo stesso segno del tablet in piccolo. |
 | `rg-change-sheet__cells` | Il `<dl>` delle celle, in **quattro colonne fisse** (si allineano da una riga all'altra). |
 | `rg-change-sheet__cell` | Una cella: `<dt class="rg-change-sheet__label">` e `<dd class="rg-change-sheet__value">` (mono 20). Cambiata: `+ rg-changed` e `<dd class="rg-changed__was">`. |
 | `rg-change-sheet__foot` | `rg-change-sheet__note` a sinistra, `rg-change-sheet__actions` a destra. |
@@ -54,7 +54,7 @@ Si arriva qui dall'[avviso sottile nel prodotto](change-notice.md).
     <li class="rg-change-sheet__key">uguale a prima</li>
   </ul>
   <div class="rg-change-sheet__row">
-    <p class="rg-change-sheet__name">Pressata 1 · davanti</p>
+    <p class="rg-change-sheet__name">Pressata 1 <span class="rg-side-mark rg-side-mark--small rg-side-mark--davanti">Davanti</span></p>
     <dl class="rg-change-sheet__cells">
       <div class="rg-change-sheet__cell"><dt class="rg-change-sheet__label">Temperatura</dt><dd class="rg-change-sheet__value">155 °C</dd></div>
       <div class="rg-change-sheet__cell"><dt class="rg-change-sheet__label">Pressione</dt><dd class="rg-change-sheet__value">0,6 bar</dd></div>

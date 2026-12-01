@@ -3676,6 +3676,45 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
   .rg-floor-card__actions > .rg-button { font-size: var(--rg-font-size-md); }
 }
 
+/* ── IL LATO DEL PEZZO: rg-side-mark (proposta 1.59.0) ─────────────────────────────────────────────
+   «Rendi ben evidente DAVANTI o DIETRO» (Lorenzo, 01/12): in pressatura e in sabbiatura il lato e
+   l'informazione che conta di piu, e stava solo nel titoletto piccolo. Un segno che si distingue da un
+   metro ANCHE SENZA LEGGERE, per FIGURA e non per colore (niente giallo del cambiato, niente stati):
+   - DAVANTI = PIENO: campitura nera, parola bianca;
+   - DIETRO  = VUOTO: contorno nero spesso (3 px), fondo bianco, parola nera;
+   - DAVANTI E DIETRO = i due segni affiancati, nell'ordine del lavoro, con «e» in mezzo.
+   Pieno contro vuoto regge la fotocopia e la scala di grigi (nero contro bianco, il massimo). Non si
+   confonde con rg-scope-mark (campitura AMBRA) ne con i badge (pillola, mono, 10 px): e un rettangolo in
+   bianco e nero, grande, in maiuscolo identitario.
+   Due misure: GRANDE (base: alto 56, parola a 28; 20 al telefono), per la card del tablet, dove sta in
+   testa con rg-floor-card__side; PICCOLA (--small: alta 24, parola a 12), nella colonna dei nomi di
+   rg-change-sheet e dovunque il lato accompagni un nome. Su <p> o su <span>: e un inline-flex. */
+.rg-side-mark { display: inline-flex; flex-wrap: wrap; justify-self: start; align-items: center; gap: var(--rg-space-2) var(--rg-space-3); margin: 0; color: var(--rg-color-text-primary); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xl); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-tight); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
+.rg-side-mark--davanti, .rg-side-mark--dietro, .rg-side-mark__part { display: inline-flex; align-items: center; min-height: calc(var(--rg-space-12) + var(--rg-space-2)); padding: 0 var(--rg-space-4); border: calc(var(--rg-border-strong) + var(--rg-border-hairline)) var(--rg-border-style) var(--rg-color-black); border-radius: var(--rg-radius-md); }
+.rg-side-mark--davanti, .rg-side-mark--entrambi > .rg-side-mark__part:first-child { color: var(--rg-color-white); background: var(--rg-color-black); }
+.rg-side-mark--dietro, .rg-side-mark--entrambi > .rg-side-mark__part:last-child { color: var(--rg-color-black); background: var(--rg-color-white); }
+/* «e» fra i due: testo corrente, non segno. */
+.rg-side-mark--entrambi { font-size: var(--rg-font-size-xl); }
+.rg-side-mark__and { font-family: var(--rg-font-body); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-regular); letter-spacing: var(--rg-letter-normal); text-transform: none; }
+/* PICCOLA: per la colonna dei nomi e le righe dense. Contorno da 2 px: a 24 px di altezza 3 sarebbero un blocco. */
+.rg-side-mark--small { gap: var(--rg-space-1) var(--rg-space-2); font-size: var(--rg-font-size-xs); line-height: var(--rg-line-height-technical); }
+.rg-side-mark--small.rg-side-mark--davanti, .rg-side-mark--small.rg-side-mark--dietro, .rg-side-mark--small > .rg-side-mark__part { min-height: var(--rg-space-6); padding: 0 var(--rg-space-2); border-width: var(--rg-border-strong); border-radius: var(--rg-radius-sm); }
+.rg-side-mark--small > .rg-side-mark__and { font-size: var(--rg-font-size-xs); }
+/* Nella card del tablet: in testa, sotto il titoletto e prima dei valori (o dell'avviso), larga quanto
+   le sue parole (justify-self start: in una griglia il segno non si stira mai). */
+.rg-floor-card__side { justify-self: start; }
+/* Nel foglio dei cambi: sotto il nome della riga, su una riga sua. */
+.rg-change-sheet__name > .rg-side-mark { display: flex; width: max-content; max-width: 100%; margin-top: var(--rg-space-1); letter-spacing: var(--rg-letter-label); }
+@media (max-width: 680px) {
+  .rg-side-mark:not(.rg-side-mark--small) { font-size: var(--rg-font-size-lg); }
+  .rg-side-mark:not(.rg-side-mark--small) :is(.rg-side-mark__and) { font-size: var(--rg-font-size-md); }
+  .rg-side-mark--davanti:not(.rg-side-mark--small), .rg-side-mark--dietro:not(.rg-side-mark--small), .rg-side-mark:not(.rg-side-mark--small) > .rg-side-mark__part { min-height: var(--rg-space-12); padding-inline: var(--rg-space-3); }
+}
+@media (forced-colors: active) {
+  /* Il pieno deve restare pieno: e lui la differenza col vuoto. */
+  .rg-side-mark--davanti, .rg-side-mark--entrambi > .rg-side-mark__part:first-child { forced-color-adjust: none; color: var(--rg-color-white); background: var(--rg-color-black); }
+}
+
 /* ── CHI SEI: rg-floor-who ─────────────────────────────────────────────────────────────────────────
    I nomi di chi lavora su questo tablet, bottoni da 88 in due colonne, nome a 28 grassetto. Chi ha
    lavorato per ultimo e PIENO nero (--current, con aria-current): la differenza e di figura, non di

@@ -6,7 +6,8 @@ Sul [tablet di reparto](floor.md), **una riga della scheda** della fase — «Pr
 **valori grandi** (temperatura, pressione, tempo) e sotto l'azione larga «Cambia». È il soggetto della
 schermata: chi lavora la guarda da un metro, col pezzo in mano.
 
-Valori in mono a 36 px con l'unità piccola accanto e l'etichetta **sotto**; tre per riga (due al telefono).
+Il **lato del pezzo** (davanti / dietro / davanti e dietro) sta in testa, grande, col segno
+[rg-side-mark](side-mark.md): è l'informazione che in reparto conta di più. Valori in mono a 36 px con l'unità piccola accanto e l'etichetta **sotto**; tre per riga (due al telefono).
 Filetto **nero**: si cambia qui.
 
 ## Varianti
@@ -27,7 +28,8 @@ Stati del **singolo valore** (`rg-floor-card__value`):
 
 | Elemento | Cosa porta |
 | --- | --- |
-| `rg-floor-card__title` | «Pressata 1 · davanti», maiuscolo 16 (`<h2>`). |
+| `rg-floor-card__title` | «Pressata 1», «Sabbiatura»: maiuscolo 16 (`<h2>`). Il lato non sta qui. |
+| `rg-floor-card__side` | Il **lato del pezzo**, grande, subito sotto il titolo: un [`rg-side-mark`](side-mark.md) (davanti pieno, dietro vuoto, davanti e dietro tutti e due). Facoltativo: solo dove la lavorazione ha un lato. |
 | `rg-floor-card__alert` | Solo in `--todo`: icona `avviso` + la frase. |
 | `rg-floor-card__values` | Il `<dl>` dei valori: tre colonne, due al telefono. |
 | `rg-floor-card__value` | Un valore: `<div>` con `<dt>` e `<dd>`. |
@@ -55,8 +57,9 @@ Stati del **singolo valore** (`rg-floor-card__value`):
 ## Struttura
 
 ```html
-<section class="rg-floor-card" aria-labelledby="pressata-1">
-  <h2 class="rg-floor-card__title" id="pressata-1">Pressata 1 · davanti</h2>
+<section class="rg-floor-card" aria-labelledby="pressata-1 pressata-1-lato">
+  <h2 class="rg-floor-card__title" id="pressata-1">Pressata 1</h2>
+  <p class="rg-floor-card__side rg-side-mark rg-side-mark--davanti" id="pressata-1-lato">Davanti</p>
   <dl class="rg-floor-card__values">
     <div class="rg-floor-card__value">
       <dt class="rg-floor-card__label">temperatura</dt>
@@ -81,8 +84,9 @@ Stati del **singolo valore** (`rg-floor-card__value`):
 Da compilare:
 
 ```html
-<section class="rg-floor-card rg-floor-card--todo" aria-labelledby="pressata-2">
-  <h2 class="rg-floor-card__title" id="pressata-2">Pressata 2 · dietro</h2>
+<section class="rg-floor-card rg-floor-card--todo" aria-labelledby="pressata-2 pressata-2-lato">
+  <h2 class="rg-floor-card__title" id="pressata-2">Pressata 2</h2>
+  <p class="rg-floor-card__side rg-side-mark rg-side-mark--dietro" id="pressata-2-lato">Dietro</p>
   <p class="rg-floor-card__alert"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-avviso"></use></svg>La scheda non ha i valori: scrivili tu.</p>
   <dl class="rg-floor-card__values">
     <div class="rg-floor-card__value rg-floor-card__value--empty">
@@ -100,8 +104,9 @@ Da compilare:
 In modifica:
 
 ```html
-<section class="rg-floor-card rg-floor-card--editing" aria-labelledby="pressata-2">
-  <h2 class="rg-floor-card__title" id="pressata-2">Pressata 2 · dietro</h2>
+<section class="rg-floor-card rg-floor-card--editing" aria-labelledby="pressata-2 pressata-2-lato">
+  <h2 class="rg-floor-card__title" id="pressata-2">Pressata 2</h2>
+  <p class="rg-floor-card__side rg-side-mark rg-side-mark--dietro" id="pressata-2-lato">Dietro</p>
   <form class="rg-floor-card__form" method="post" action="/reparto/fasi/88/righe/2">
     <div class="rg-floor-card__fields">
       <div class="rg-field">

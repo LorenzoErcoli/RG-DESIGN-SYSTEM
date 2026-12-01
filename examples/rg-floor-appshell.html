@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RG — tablet di reparto dentro l'app-shell</title>
+  <!-- Base RG importata nello stesso ordine richiesto alle applicazioni. Qui NON c'e CSS locale.
+       Il tablet di reparto (proposta 1.59.0) DENTRO rg-appshell, come lo serve la piattaforma (base.html
+       della postazione: topbar --app --sticky con «Codice», il reparto ed «Esci»). Nessuna classe in
+       piu: rg-floor figlio diretto di rg-appshell__main basta. La schermata va da bordo a bordo, la
+       topbar scorre via con la pagina e resta ferma la barra nera del floor. -->
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles/rg-core.css">
+  <link rel="stylesheet" href="../styles/rg-typography.css">
+  <link rel="stylesheet" href="../styles/rg-components.css">
+  <link rel="stylesheet" href="../styles/rg-layout.css">
+  <link rel="stylesheet" href="../styles/rg-utilities.css">
+</head>
+<body>
+<div class="rg-appshell">
+
+  <header class="rg-topbar rg-topbar--app rg-topbar--sticky">
+    <a class="rg-topbar__brand" href="#">RG</a>
+    <details class="rg-topbar__menu-toggle">
+      <summary>Menu</summary>
+    </details>
+    <div class="rg-topbar__menu">
+      <nav class="rg-topbar__nav" aria-label="Navigazione principale">
+        <a href="#">Codice</a>
+      </nav>
+      <div class="rg-topbar__actions">
+        <span class="rg-small">Pressatura e soffiatura</span>
+        <button class="rg-button rg-button--secondary rg-button--small" type="button">Esci</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="rg-appshell__main">
+<div class="rg-floor">
+
+  <header class="rg-floor__bar">
+    <a class="rg-floor__back" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-indietro"></use></svg><span class="rg-u-visually-hidden">Tutte le fasi</span></a>
+    <p class="rg-floor__phase">Pressatura<span class="rg-floor__step">fase 2 di 10</span></p>
+    <a class="rg-floor__who" href="rg-floor-chi-sei.html"><span class="rg-u-visually-hidden">Chi lavora: </span><span class="rg-floor__who-name">Marco</span></a>
+  </header>
+
+  <div class="rg-floor__product">
+    <img class="rg-thumb" src="rg-floor-prodotto.svg" alt="">
+    <div class="rg-floor__heading">
+      <h1 class="rg-floor__title">MAGIC SHOPPER LARGE · OCELOT</h1>
+      <p class="rg-floor__meta">tutto il prodotto · 1 prodotto per pressata</p>
+    </div>
+  </div>
+
+  <div class="rg-floor__body">
+
+    <div class="rg-floor-neighbors">
+      <div class="rg-floor-neighbors__item">
+        <p class="rg-floor-neighbors__label">Prima</p>
+        <p class="rg-floor-neighbors__name">Ricamo · non segnata</p>
+        <p class="rg-floor-neighbors__note">Con «Fatta» la segni fatta anche lei</p>
+      </div>
+      <div class="rg-floor-neighbors__item">
+        <p class="rg-floor-neighbors__label">Dopo</p>
+        <p class="rg-floor-neighbors__name">Sabbiatura e soffiatura</p>
+      </div>
+    </div>
+
+    <div class="rg-floor-settings">
+      <div class="rg-floor-setting">
+        <p class="rg-floor-setting__label" id="set-scopo">Scopo</p>
+        <p class="rg-floor-setting__value">rimozione garze</p>
+        <a class="rg-button rg-button--secondary rg-floor-setting__change" href="#" aria-describedby="set-scopo">Cambia</a>
+      </div>
+      <div class="rg-floor-setting">
+        <p class="rg-floor-setting__label" id="set-pressa">Pressa</p>
+        <p class="rg-floor-setting__value">a cassetto</p>
+        <a class="rg-button rg-button--secondary rg-floor-setting__change" href="#" aria-describedby="set-pressa">Cambia</a>
+      </div>
+    </div>
+
+    <section class="rg-floor-card" aria-labelledby="pressata-1">
+      <h2 class="rg-floor-card__title" id="pressata-1">Pressata 1 · davanti</h2>
+      <dl class="rg-floor-card__values">
+        <div class="rg-floor-card__value">
+          <dt class="rg-floor-card__label">temperatura</dt>
+          <dd class="rg-floor-card__number">155<span class="rg-floor-card__unit">°C</span></dd>
+        </div>
+        <div class="rg-floor-card__value">
+          <dt class="rg-floor-card__label">pressione</dt>
+          <dd class="rg-floor-card__number">0,6<span class="rg-floor-card__unit">bar</span></dd>
+        </div>
+        <div class="rg-floor-card__value rg-changed">
+          <dt class="rg-floor-card__label">tempo</dt>
+          <dd class="rg-floor-card__number">200<span class="rg-floor-card__unit">s</span></dd>
+          <dd class="rg-changed__was">era <del>180</del></dd>
+        </div>
+      </dl>
+      <div class="rg-floor-card__actions">
+        <a class="rg-button rg-button--secondary" href="#" aria-describedby="pressata-1">Cambia</a>
+      </div>
+    </section>
+
+    <section class="rg-floor-card rg-floor-card--todo" aria-labelledby="pressata-2">
+      <h2 class="rg-floor-card__title" id="pressata-2">Pressata 2 · dietro</h2>
+      <p class="rg-floor-card__alert"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>La scheda non ha i valori: scrivili tu.</p>
+      <dl class="rg-floor-card__values">
+        <div class="rg-floor-card__value rg-floor-card__value--empty">
+          <dt class="rg-floor-card__label">temperatura</dt>
+          <dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">°C</span></dd>
+        </div>
+        <div class="rg-floor-card__value rg-floor-card__value--empty">
+          <dt class="rg-floor-card__label">pressione</dt>
+          <dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">bar</span></dd>
+        </div>
+        <div class="rg-floor-card__value rg-floor-card__value--empty">
+          <dt class="rg-floor-card__label">tempo</dt>
+          <dd class="rg-floor-card__number"><span class="rg-u-visually-hidden">vuoto</span><span class="rg-floor-card__unit">s</span></dd>
+        </div>
+      </dl>
+      <div class="rg-floor-card__actions">
+        <a class="rg-button rg-button--primary" href="#" aria-describedby="pressata-2">Scrivi i valori</a>
+      </div>
+    </section>
+
+    <section class="rg-floor-locked" aria-labelledby="misure">
+      <div class="rg-floor-locked__head">
+        <h2 class="rg-floor-locked__title" id="misure">Misure delle parti · dal ricamo</h2>
+        <a class="rg-floor-locked__edit" href="#" aria-describedby="misure">Modifica</a>
+      </div>
+      <table class="rg-floor-locked__table">
+        <tbody>
+          <tr><th scope="row">DAVANTI - DIETRO</th><td>46,7 × 85,4 cm</td></tr>
+          <tr><th scope="row">LATO · 2 pezzi</th><td>19,8 × 34,4 cm</td></tr>
+          <tr><th scope="row">TASCA DAVANTI</th><td>27,3 × 22,2 cm</td></tr>
+          <tr><th scope="row">e altre 2 parti</th><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <div class="rg-floor__actions">
+    <a class="rg-button rg-button--outline" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Problema</a>
+    <button class="rg-button rg-button--primary rg-floor__main" type="button"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-conferma"></use></svg>Fatta</button>
+  </div>
+
+</div>
+  </main>
+
+</div>
+</body>
+</html>

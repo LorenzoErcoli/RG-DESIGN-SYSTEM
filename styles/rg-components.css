@@ -3557,6 +3557,7 @@ a.rg-icon-button { text-decoration: none; }
    c'e) e il documento riserva la stessa altezza a un campo raggiunto col Tab (scroll-padding, WCAG 2.4.11). */
 .rg-floor { --rg-floor-action: calc(var(--rg-space-16) + var(--rg-space-3)); display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; color: var(--rg-color-text-primary); background: var(--rg-color-background); }
 .rg-floor:has(> .rg-floor__actions) { padding-bottom: calc(var(--rg-floor-action) + 2 * var(--rg-space-4) + var(--rg-border-hairline) + var(--rg-space-4) + env(safe-area-inset-bottom)); }
+:root:has(.rg-floor__bar) { scroll-padding-block-start: calc(var(--rg-space-16) + var(--rg-space-2) + var(--rg-space-4)); }
 :root:has(.rg-floor__actions) { scroll-padding-block-end: calc(var(--rg-space-16) + var(--rg-space-3) + 3 * var(--rg-space-4)); }
 /* La barra in alto: nero pieno come rg-topbar, ferma. Il fuoco qui e BIANCO: un anello nero su nero
    non si vedrebbe (regole §11: focus visibile nero/bianco). */

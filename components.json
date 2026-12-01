@@ -7226,7 +7226,10 @@
           "rg-button--secondary",
           "rg-button--outline",
           "rg-icon",
-          "rg-u-visually-hidden"
+          "rg-u-visually-hidden",
+          "rg-appshell",
+          "rg-appshell__main",
+          "rg-topbar"
         ]
       },
       "variants": [
@@ -7274,7 +7277,7 @@
       "rulesRef": "design-rules.md#11-accessibilità-e-comportamento",
       "specimenAnchor": "floor",
       "snippet": "<div class=\"rg-floor\"><header class=\"rg-floor__bar\"><p class=\"rg-floor__phase\">Pressatura<span class=\"rg-floor__step\">fase 2 di 10</span></p><a class=\"rg-floor__who\" href=\"/reparto/chi-sei\"><span class=\"rg-u-visually-hidden\">Chi lavora: </span><span class=\"rg-floor__who-name\">Marco</span></a></header><div class=\"rg-floor__product\"><img class=\"rg-thumb\" src=\"/products/441/miniatura\" alt=\"\"><div class=\"rg-floor__heading\"><h1 class=\"rg-floor__title\">MAGIC SHOPPER LARGE · OCELOT</h1><p class=\"rg-floor__meta\">tutto il prodotto · 1 prodotto per pressata</p></div></div><main class=\"rg-floor__body\"></main><div class=\"rg-floor__actions\"><a class=\"rg-button rg-button--outline\" href=\"#\"><svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/ds/icons/rg-icons.svg#rg-icon-avviso\"></use></svg>Problema</a><button class=\"rg-button rg-button--primary rg-floor__main\" type=\"submit\"><svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/ds/icons/rg-icons.svg#rg-icon-conferma\"></use></svg>Fatta</button></div></div>",
-      "notes": "PROPOSTA 1.59.0, ramo tablet-reparto: tablet di reparto della RG Product Suite, pilota Pressatura, bozza approvata da Lorenzo il 01/12. Famiglia rg-floor* (shop floor); rg-dept-* resta il segno del reparto. Regole della famiglia: bersagli 56-64 px (~1 cm), poche scritte e valori grandi, colore solo per cambiato (rg-changed) o mancante (--todo), filetto nero = si cambia, grigio = si legge, tratteggio = chiuso. __bar sticky in alto, fuoco bianco. __actions position: fixed in fondo, figlia diretta di rg-floor: rg-floor:has(> __actions) si prende in fondo l'altezza della barra + safe-area, e :root riserva scroll-padding (WCAG 2.4.11). Bottoni rg-button alti 76 (64 sotto 680 px); le secondarie flex none (parola intera), la principale rg-floor__main flex 1 1 0 e min-width 0, ultima a destra. Con tre azioni sotto 680 px le secondarie perdono l'icona. Misurato a 375 px: Problema 126 / Fatta 209; Problema 94 / Pausa 71 / Fine ricamo 161, pagina 375. __who e un collegamento a Chi sei? con chevron disegnato dal DS; nome lungo troncato, massimo meta barra. Icone mancanti nel set: pausa e lucchetto. Pagine: examples/rg-floor.html, rg-floor-chi-sei.html, rg-floor-tre-azioni.html.",
+      "notes": "PROPOSTA 1.59.0, ramo tablet-reparto: tablet di reparto della RG Product Suite, pilota Pressatura, bozza approvata da Lorenzo il 01/12. Famiglia rg-floor* (shop floor); rg-dept-* resta il segno del reparto. Regole della famiglia: bersagli 56-64 px (~1 cm), poche scritte e valori grandi, colore solo per cambiato (rg-changed) o mancante (--todo), filetto nero = si cambia, grigio = si legge, tratteggio = chiuso. __bar sticky in alto, fuoco bianco. __actions position: fixed in fondo, figlia diretta di rg-floor: rg-floor:has(> __actions) si prende in fondo l'altezza della barra + safe-area, e :root riserva scroll-padding (WCAG 2.4.11). Bottoni rg-button alti 76 (64 sotto 680 px); le secondarie flex none (parola intera), la principale rg-floor__main flex 1 1 0 e min-width 0, ultima a destra. Con tre azioni sotto 680 px le secondarie perdono l'icona. Misurato a 375 px: Problema 126 / Fatta 209; Problema 94 / Pausa 71 / Fine ricamo 161, pagina 375. __who e un collegamento a Chi sei? con chevron disegnato dal DS; nome lungo troncato, massimo meta barra. Icone mancanti nel set: pausa e lucchetto. Pagine: examples/rg-floor.html, rg-floor-chi-sei.html, rg-floor-tre-azioni.html. DENTRO rg-appshell (stessa proposta): nessuna classe; con rg-floor figlio diretto di rg-appshell__main (regole in rg-layout.css) il main perde padding e max-width e diventa colonna flessibile (schermata da bordo a bordo, il floor riempie l'altezza sotto la topbar), e la rg-topbar figlia di rg-appshell diventa position relative con z-index dropdown: scorre via e resta ferma solo rg-floor__bar. Il corpo li e un div (niente main dentro main). Misurato nella piattaforma a 820 prima: barra a 32 px dai bordi (741 su 805), due barre sticky a top 0 con la nera sopra Esci; dopo, examples/rg-floor-appshell.html: barra 820 da left 0, topbar a -300 dopo 300 px di scorrimento. :root:has(.rg-floor__bar) riserva anche scroll-padding in alto.",
       "keywords": [
         "tablet",
         "tablet di reparto",
@@ -7308,7 +7311,14 @@
         "testa del prodotto",
         "foto prodotto",
         "fase N di M",
-        "safe-area"
+        "safe-area",
+        "appshell",
+        "app-shell",
+        "dentro la piattaforma",
+        "topbar che scorre via",
+        "due barre",
+        "tutta larghezza",
+        "bordo a bordo"
       ]
     },
     {

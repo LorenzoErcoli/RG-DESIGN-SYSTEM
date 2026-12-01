@@ -25,6 +25,11 @@ nero = si cambia, grigio = si legge, tratteggio = chiuso.
   destra; secondarie strette che non si stringono. Al telefono la barra resta su una riga: misurato a 375 px,
   Problema 126 · Fatta 209; con tre azioni Problema 94 · Pausa 71 · Fine ricamo 161, pagina 375.
   [floor](components/floor.md)
+- **Dentro `rg-appshell`**, senza classi in più: con `rg-floor` figlio diretto di `rg-appshell__main` il main
+  perde padding e larghezza massima (schermata da bordo a bordo) e la topbar dell'app scorre via
+  (`position: relative`), restando ferma solo la barra del floor. Misurato nella piattaforma a 820 px prima:
+  barra a 32 px dai bordi (741 su 805), e le due barre ferme a `top: 0` con la nera sopra «Esci». Pagina
+  `examples/rg-floor-appshell.html`.
 - `rg-floor-neighbors` — prima / dopo, con la nota d'avviso facoltativa. [floor-neighbors](components/floor-neighbors.md)
 - `rg-floor-setting` (in `rg-floor-settings`) — riga corta a parole con «Cambia». [floor-setting](components/floor-setting.md)
 - `rg-floor-card` — una riga della scheda a valori grandi (mono 36), tre per riga; valore normale, cambiato,

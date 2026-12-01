@@ -66,6 +66,22 @@
    Promosso da product-platform, v1.1.0. */
 .rg-appshell { display: flex; flex-direction: column; min-height: 100vh; }
 .rg-appshell__main { flex: 1; width: 100%; max-width: var(--rg-appshell-max, var(--rg-layout-content-max)); margin-inline: auto; padding: var(--rg-space-8); }
+/* IL TABLET DI REPARTO DENTRO L'APP-SHELL (proposta 1.59.0). Senza classi in piu: basta che rg-floor sia
+   figlio DIRETTO di rg-appshell__main. Misurato nella piattaforma a 820 px (base.html: topbar --app --sticky
+   e main da 32 px di padding) prima di queste righe: la barra nera del floor stava a 32 px dai bordi (741 su
+   805) e, scorrendo, le due barre sticky stavano entrambe a top 0 con lo stesso z-index: la nera copriva
+   «Esci». La scelta: la barra dell'APP SCORRE VIA con la pagina e resta ferma quella del FLOOR, che porta
+   cio che serve mentre si lavora (fase e chi lavora). Due barre ferme costerebbero 136 px di schermo,
+   e «Esci» e un gesto di fine turno, non di lavoro: si ritrova tornando in cima.
+   - main: niente padding ne larghezza massima (la schermata va da bordo a bordo, come nella finestra
+     sua), e colonna flessibile perche il floor riempia l'altezza che resta sotto la topbar invece di
+     chiedere altri 100vh;
+   - topbar: position relative, non sticky (relative e non static: il pannello del menu al telefono le
+     si appoggia), e sopra la barra del floor (gradino dropdown) finche e in vista, cosi un menu aperto
+     non le finisce sotto. */
+.rg-appshell__main:has(> .rg-floor) { display: flex; flex-direction: column; max-width: none; padding: 0; }
+.rg-appshell__main > .rg-floor { flex: 1 0 auto; min-height: 0; }
+.rg-appshell:has(> .rg-appshell__main > .rg-floor) > .rg-topbar { position: relative; z-index: var(--rg-z-dropdown); }
 
 /* Workspace — app-shell a 2 pannelli: parametri + canvas pan/zoom (pattern, v0.3.0).
    Riempie l'area sotto rg-topbar; l'app imposta l'altezza esterna. Il pan/zoom vive

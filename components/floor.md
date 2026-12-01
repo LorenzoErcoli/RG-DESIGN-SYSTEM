@@ -50,7 +50,8 @@ Nessuna variante della schermata. Gli elementi:
 - **La barra delle azioni è ferma, e il corpo le lascia lo spazio da solo.** Se `rg-floor` ha
   `rg-floor__actions` come figlio, si prende in fondo l'altezza della barra (più la *safe area* del telefono);
   e il documento riserva la stessa altezza a un campo raggiunto col Tab (`scroll-padding`, WCAG 2.4.11).
-  La barra va **figlia diretta** di `rg-floor`, dopo `rg-floor__body`.
+  La barra va **figlia diretta** di `rg-floor`, dopo `rg-floor__body`. Anche in alto il documento riserva
+  l'altezza della barra nera, così un campo raggiunto col Tab non le finisce sotto.
 - **L'ordine dei bottoni è quello visivo**: secondarie a sinistra, principale **ultima, a destra**, sotto il
   pollice. Secondaria stretta: `rg-button--outline` («Problema», grigia: non è il lavoro); terza facoltativa:
   `rg-button--secondary` («Pausa», nera: è il lavoro).
@@ -66,6 +67,41 @@ Nessuna variante della schermata. Gli elementi:
   (rg-icons) la **pausa** e il **lucchetto**: «Pausa» va per ora col solo testo; vedi [icons](icons.md).
 - **Non è una pagina d'ufficio.** Al computer la piattaforma resta com'è; quello che l'ufficio vede dei cambi
   del reparto è il [foglio dei cambi](change-sheet.md) e l'[avviso nel prodotto](change-notice.md).
+
+### Dentro l'app-shell della piattaforma
+
+La piattaforma serve la schermata dentro `rg-appshell` (base.html: `rg-topbar--app rg-topbar--sticky` con
+«RG · Codice · reparto · Esci», poi `rg-appshell__main`). **Nessuna classe in più**: basta che `rg-floor` sia
+**figlio diretto** di `rg-appshell__main`. Allora:
+
+- `rg-appshell__main` perde padding e larghezza massima: la schermata va **da bordo a bordo**;
+- la **topbar dell'app scorre via** con la pagina (diventa `position: relative`), e resta ferma solo la barra
+  nera del floor, che porta ciò che serve mentre si lavora (fase e chi lavora). Due barre ferme costerebbero
+  136 px; «Esci» è un gesto di fine turno e si ritrova tornando in cima. Finché è in vista la topbar sta sopra
+  la barra del floor, così il suo menu aperto al telefono non le finisce sotto;
+- il floor riempie l'altezza che resta sotto la topbar, senza chiedere altri 100vh;
+- dentro `<main class="rg-appshell__main">` il corpo è un `<div class="rg-floor__body">` (un `<main>` dentro un
+  `<main>` non va).
+
+Prima della regola, misurato nella piattaforma a 820 px: barra nera a 32 px dai bordi (741 su 805) e, scorrendo,
+le due barre ferme entrambe a `top: 0` con lo stesso z-index (la nera copriva «Esci»). Dopo, nella pagina
+d'esempio `examples/rg-floor-appshell.html` a 820: barra larga 820 da `left 0`; a 300 px di scorrimento topbar
+a −300 e barra del floor a 0; in fondo l'ultimo blocco finisce 40 px sopra la barra delle azioni. A 375 lo
+stesso, pagina 375.
+
+```html
+<div class="rg-appshell">
+  <header class="rg-topbar rg-topbar--app rg-topbar--sticky">…</header>
+  <main class="rg-appshell__main">
+    <div class="rg-floor">
+      <header class="rg-floor__bar">…</header>
+      <div class="rg-floor__product">…</div>
+      <div class="rg-floor__body">…</div>
+      <div class="rg-floor__actions">…</div>
+    </div>
+  </main>
+</div>
+```
 
 ## Struttura
 

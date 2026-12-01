@@ -7,10 +7,11 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
-## 1.59.0 — proposta (ramo `tablet-reparto`, non rilasciata)
+## 1.59.0 — 2026-12-01
 
 **Minor.** Un token nuovo (`--rg-color-changed`, con due derivati) e dieci componenti nuovi, tutti additivi:
-nessuna classe o token esistente cambia. `dsVersion` resta 1.58.0 fino al rilascio.
+nessuna classe o token esistente cambia. Comprende anche le correzioni al telefono preparate come 1.58.1
+(ramo `fase-gesti-telefono`, mai rilasciata da sola): sono in fondo a questa voce.
 
 ### Il tablet di reparto (`rg-floor` e famiglia)
 
@@ -62,12 +63,12 @@ nero = si cambia, grigio = si legge, tratteggio = chiuso.
 **Icone che mancano nel set**: pausa e lucchetto ([icons](components/icons.md)). Pagine nuove:
 `examples/rg-floor.html`, `rg-floor-chi-sei.html`, `rg-floor-tre-azioni.html`; vetrina, tavole 68–77.
 
-## 1.58.1 — proposta (ramo `fase-gesti-telefono`, non rilasciata)
+### Gesti della fase e didascalia del piano al telefono (preparata come 1.58.1)
 
-**Patch.** Nessuna classe o token aggiunto, rimosso o rinominato. Cambia solo il comportamento sotto
+**Patch dentro la 1.59.0.** Nessuna classe o token aggiunto, rimosso o rinominato. Cambia solo il comportamento sotto
 i 680 px; sopra non cambia niente.
 
-### I gesti sulla fase stanno nella testa, al telefono (`rg-phase-panel__gestures`)
+#### I gesti sulla fase stanno nella testa, al telefono (`rg-phase-panel__gestures`)
 
 Misurato nella piattaforma a 375 px: la pagina di una fase dentro un gruppo collegato era larga
 473 px e scorreva di lato. La causa: `__gestures` aveva `flex: none`. Con «Cambia le parti del gruppo»,
@@ -81,7 +82,7 @@ testa, con i font di sistema: a 375 px pagina larga 375 (prima 493), tre gesti s
 una riga sola; a 1008 px identica.
 [phase-switch](components/phase-switch.md#i-gesti-al-telefono-proposta-1581)
 
-### La didascalia del piano va a capo, al telefono (`rg-bed-layout`)
+#### La didascalia del piano va a capo, al telefono (`rg-bed-layout`)
 
 Secondo sforamento trovato a 375 px. `rg-bed-layout__title` e `__status` hanno `white-space: nowrap`, e
 in piattaforma lo stato di una pressatura diceva «calcolato: 1 prodotto completo per pressata, piano

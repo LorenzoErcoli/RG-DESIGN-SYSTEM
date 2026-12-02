@@ -57,10 +57,11 @@ in una finestra sua (nella components library stanno dentro iframe da 820 e da 3
 
 `rg-floor-prodotto.svg` è il segnaposto della foto del prodotto, non un'icona del set.
 
-## La testa della fase (1.62.0)
+## La testa della fase (1.62.0; tendina nell'angolo dalla 1.65.0)
 
 [`rg-phase-head.html`](rg-phase-head.html) — la testa del blocco della fase con la tendina «Azioni» **aperta**
-(`rg-action-menu--start --caret`, voci a gruppi titolati, «Elimina la fase» in fondo) e accanto l'avviso delle
-fasi doppie. Senza CSS locale: va aperta a 1150 e 375 px (la components library la mostra in un iframe da
-telefono, tavola 80), perché sotto i 680 px la lista si apre larga quanto la testa e la soglia dipende dal
-viewport.
+(`rg-action-menu--caret rg-phase-panel__menu`, voci a gruppi titolati, «Elimina la fase» in fondo)
+nell'**angolo in alto a destra**, sulla riga del titolo, e sotto il titolo l'avviso delle fasi doppie
+(`__gestures`). Senza CSS locale: va aperta a 1150 e 375 px (la components library la mostra in un iframe da
+telefono, tavola 80), perché sotto i 680 px la tendina va a capo sotto il titolo, a destra, e la soglia dipende
+dal viewport.

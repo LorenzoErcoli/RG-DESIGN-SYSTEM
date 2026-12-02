@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RG — la testa della fase, coi gesti in una riga loro</title>
+  <title>RG — la testa della fase, con la tendina nell’angolo</title>
   <!-- Base RG importata nello stesso ordine richiesto alle applicazioni. Qui NON c'e CSS locale.
-       La testa del blocco della fase (1.62.0): titolo a riga intera, poi la riga dei gesti sul filo
-       del titolo, a sinistra: la tendina «Azioni» (rg-action-menu --start --caret, qui APERTA) con le
-       voci a gruppi titolati e «Elimina la fase» in fondo, rossa, dopo il separatore; accanto il solo
-       avviso «Fasi doppie nelle altre parti · N». La riga «Fase N di M» ha il punto in coda alla voce
-       prima. Pagina da aprire a 1150 e 375 px: la components library la mostra in un iframe da telefono. -->
+       La testa del blocco della fase (1.62.0; tendina nell'angolo dalla 1.65.0): la tendina «Azioni»
+       (rg-action-menu --caret + rg-phase-panel__menu, qui APERTA) e' l'ultimo figlio di __heading, in
+       alto a destra sulla riga del titolo, col centro sul centro del numero; la lista si apre sotto,
+       allineata a destra. Sotto i 680 px va a capo su una riga sua, a destra, sotto il titolo. Sotto il
+       titolo, in __gestures, il solo avviso «Fasi doppie nelle altre parti · N». La riga «Fase N di M»
+       ha il punto in coda alla voce prima. Pagina da aprire a 1150 e 375 px: la components library la
+       mostra in un iframe da telefono. -->
   <link rel="stylesheet" href="../tokens.css">
   <link rel="stylesheet" href="../styles/rg-core.css">
   <link rel="stylesheet" href="../styles/rg-typography.css">
@@ -29,11 +31,8 @@
             <p class="rg-phase-panel__kind"><span>Fase 2 di 4</span><span>rimozione garze</span><span>Principale · con la 1 e la 3</span></p>
             <h2 class="rg-phase-panel__title" id="titolo-fase-2"><span class="rg-u-visually-hidden">Fase 2: </span>Pressatura e soffiatura iniziale</h2>
           </div>
-        </div>
-
-        <div class="rg-phase-panel__gestures" role="group" aria-label="Azioni sulla fase 2">
-          <details class="rg-action-menu rg-action-menu--start rg-action-menu--caret" open>
-            <summary class="rg-button rg-button--secondary rg-action-menu__trigger">Azioni</summary>
+          <details class="rg-action-menu rg-action-menu--caret rg-phase-panel__menu" open>
+            <summary class="rg-button rg-button--secondary rg-action-menu__trigger">Azioni<span class="rg-u-visually-hidden"> sulla fase 2</span></summary>
             <ul class="rg-action-menu__list">
               <li class="rg-action-menu__group">
                 <span class="rg-action-menu__heading" id="az-2-parte">In questa parte</span>
@@ -64,6 +63,9 @@
               <li><button class="rg-action-menu__item rg-action-menu__item--danger" type="submit" data-conferma="Si elimina «Pressatura e soffiatura iniziale» con le sue operazioni e i valori scritti."><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-elimina"></use></svg>Elimina la fase</button></li>
             </ul>
           </details>
+        </div>
+
+        <div class="rg-phase-panel__gestures" role="group" aria-label="Avvisi sulla fase 2">
           <a class="rg-button rg-button--secondary" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Fasi doppie nelle altre parti · 8</a>
         </div>
 

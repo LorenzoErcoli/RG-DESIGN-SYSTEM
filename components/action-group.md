@@ -20,7 +20,7 @@ quello che cerca, e «Elimina» sta a un bottone di distanza da «Costi».
 | `rg-action-menu__group`, `__heading`, `__sublist` | (1.62.0) un gruppo di voci col suo titoletto: `<li>` con un testo (`__heading`, con `id`) e una `<ul>` annidata con `aria-labelledby` |
 | `rg-action-menu__separator` | (1.62.0) filetto prima del gruppo distruttivo: `<li aria-hidden="true">` |
 | `rg-action-menu__item--danger` | (1.62.0) la voce di pericolo: rossa, con icona e testo, ultima |
-| **tendina dei gesti** | (1.62.0) variante dichiarata: `--start --caret`, tutte le azioni di **un** oggetto a gruppi titolati, l'eliminazione in fondo. Vedi *La tendina dei gesti di un oggetto* |
+| **tendina dei gesti** | (1.62.0) variante dichiarata: `--caret`, tutte le azioni di **un** oggetto a gruppi titolati, l'eliminazione in fondo. Dalla 1.65.0, nella testa della fase, sta nell'**angolo in alto a destra** (`rg-phase-panel__menu`) e si apre a destra, senza `--start`; dalla 1.62.0 alla 1.64.0 stava a sinistra, con `--start`. Vedi *La tendina dei gesti di un oggetto* |
 | `rg-table__actions` | la cella delle azioni di una riga di tabella |
 
 ## Uso e limiti
@@ -113,15 +113,18 @@ Testata del prodotto: quattro azioni a icona, una con testo, due nel menu, l'eli
 
 Variante **dichiarata** di `rg-action-menu`, nata nella testa del blocco della fase. Decisione di
 Lorenzo: i gesti della fase (più di sei, quattro famiglie, un'eliminazione) stanno **tutti in una
-tendina «Azioni»**, sotto il titolo e a sinistra; fuori resta solo un avviso. Il menu «Altre azioni»
-qui sopra non cambia: questa è un'altra cosa, con regole sue.
+tendina «Azioni»**; fuori resta solo un avviso. Il menu «Altre azioni» qui sopra non cambia: questa è
+un'altra cosa, con regole sue. **Dove sta** (1.65.0, decisione di Lorenzo del 02/12: «possiamo spostarle
+comunque nell'angolo alto a destra?»): nell'angolo in alto a destra della testa, sulla riga del titolo
+(`rg-phase-panel__menu`, vedi [phase-switch](phase-switch.md#la-tendina-nellangolo-1650)). Dalla 1.62.0
+alla 1.64.0 stava sotto il titolo e a sinistra, con `--start`: quella forma continua a funzionare.
 
 | | Menu «Altre azioni» | Tendina dei gesti |
 | --- | --- | --- |
 | che cosa contiene | le azioni **rare** e secondarie di una pagina | **tutte** le azioni di **un** oggetto (la fase), che non sono il lavoro principale della pagina |
 | quante voci | al massimo sei | quante ne servono, **a gruppi con un titoletto**; al massimo quattro gruppi |
 | eliminazione | mai | **sì, una**: l'ultima voce, dopo il separatore, rossa |
-| dove si apre | a destra (`right: 0`) | a **sinistra** del bottone (`--start`) |
+| dove si apre | a destra (`right: 0`) | nell'angolo (1.65.0) **a destra**, come l'altro (`right: 0`, senza `--start`); nella riga dei gesti a sinistra (1.62.0–1.64.0) a **sinistra** del bottone (`--start`) |
 | bottone | icona + testo («Altre azioni») | testo + **freccia del DS** (`--caret`): «Azioni» |
 
 **Le regole della tendina dei gesti.**
@@ -148,8 +151,9 @@ qui sopra non cambia: questa è un'altra cosa, con regole sue.
 - **La freccia la disegna il DS** (`--caret`, due filetti ruotati, come `rg-floor__who`): niente «▾» o
   «⌄» nel testo del bottone, che il lettore di schermo leggerebbe.
 - **Al telefono** la lista non esce mai dalla finestra (al massimo larga la finestra meno 32 px) e le
-  voci vanno a capo invece di allargarla. Dentro la testa della fase la lista si apre larga quanto la
-  testa, con voci da 44.
+  voci vanno a capo invece di allargarla. Nell'angolo della testa della fase (1.65.0) la lista si apre
+  sotto il bottone, allineata a destra, entro quel limite. Rimasta dentro `__gestures` (1.62.0–1.64.0)
+  si apre larga quanto la testa, con voci da 44.
 - **Stati**: voce a riposo, hover (sottolineata, nessun fondo), focus (contorno interno), disabilitata
   (`disabled` o `aria-disabled="true"`: grigio, niente sottolineatura; la ragione va scritta nella
   voce o accanto), tendina aperta (bordo nero sul bottone, freccia in su).

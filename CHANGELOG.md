@@ -7,6 +7,70 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.65.0 — 2026-12-02 (proposta, ramo `fase-azioni-destra`)
+
+**Minor.** Una classe nuova, `rg-phase-panel__menu`: lo slot della tendina «Azioni» nell'**angolo in alto a
+destra** della testa della fase. Nessun token nuovo, nessuna classe tolta o rinominata, nessuna regola tolta.
+
+Decisione di Lorenzo del 02/12, sulla testa della 1.62.0: «possiamo spostarle comunque nell'angolo alto a
+destra?».
+
+### La tendina nell'angolo (`rg-phase-panel__menu`)
+
+- **Dove.** La classe va sul `<details class="rg-action-menu rg-action-menu--caret">`, che diventa l'**ultimo
+  figlio di `__heading`**, dopo `__name`. Niente wrapper. Spinta a destra (`margin-inline-start: auto`), mai
+  stretta (`flex: none`); il titolo prende la larghezza che resta e va a capo fra le parole.
+- **In verticale.** Sulla riga del titolo, come `__num`, e mai centrata sul blocco. Il **centro del bottone cade
+  sul centro del numero**: `margin-top` = l'altezza di `__kind` (il numero scende di `__kind` + 4 ed è alto 32, il
+  bottone è alto 40). Al tocco (44) scende di 2 px in meno.
+- **Altezza.** 40, 44 su `pointer: coarse`, con lo stesso padding e la stessa interlinea dei bottoni di
+  `__gestures` (un `rg-button` da solo sarebbe 41). Il bottone resta `rg-button rg-button--secondary
+  rg-action-menu__trigger`.
+- **La lista** si apre sotto il bottone, **allineata a destra** (la regola generica di `rg-action-menu`), dentro la
+  testa. Niente `--start`: se è rimasto nel markup, nell'angolo il DS lo annulla. Al telefono vale il limite che
+  c'è già (larga al massimo la finestra meno 32 px). Le regole della 1.62.0 per la lista da bordo a bordo valgono
+  ancora solo dentro `__gestures`.
+- **Sotto i 680 px la tendina va a capo, a destra**: `__heading` va a capo, `__name` prende tutta la riga accanto
+  al numero e la tendina scende su una riga sua, sotto il titolo, spinta a destra, a 12 px dal titolo. Sempre,
+  non solo quando il titolo è lungo. Misurato in Chrome a 375 px sui nomi di catalogo: con la tendina nell'angolo
+  al titolo restavano 161 px (265 a capo). «Ricamo normale» e «Pressatura + Sabbiatura» non si spezzavano (due e tre
+  righe), ma «**Lavorazione** esterna», «**Applicazione** DTF», «**Applicazione** strass» e «Stampa **Muchcolours**»
+  sì, a metà parola (`overflow-wrap: anywhere`); a 360 px anche «sublimatica», a 320 anche «Pressatura» e
+  «Sabbiatura». A capo nessun nome si spezza, a 375, 360 e 320 px.
+- **Accessibilità.** Il `<summary>` porta «Azioni» più ` sulla fase N` nascosto alla vista
+  (`rg-u-visually-hidden`): fuori da `__gestures` non c'è più il gruppo con l'`aria-label` che lo diceva.
+
+### `__gestures`: solo gli avvisi
+
+Resta com'era (riga sua sotto il titolo, a sinistra sul suo filo, bottoni alti 40), ma dalla 1.65.0 porta solo
+gli **avvisi** sulla fase, oggi «Fasi doppie nelle altre parti · N», e la piattaforma la scrive solo quando un
+avviso c'è. Aggiornati i commenti nel CSS («I GESTI IN UNA RIGA LORO», «Tutto a sinistra»).
+
+### Misurato
+
+In Chrome su `examples/rg-phase-head.html` (tendina aperta, nove voci, font di sistema): a 1150 e a 681 px
+bottone 92 × 40 nell'angolo, centro a 114,4 come il numero, lista larga 245 allineata a destra dentro la testa;
+a 375 px pagina 375 su 375, titolo su due righe senza parole spezzate, bottone a capo sotto il titolo e a destra
+(x 250–342, il bordo della testa meno 16), lista da x 128 a 342. Al tocco (`pointer: coarse` emulato) a 1150 px
+il bottone è 92 × 44, col centro ancora a 114,4.
+
+### Documentazione
+
+[phase-switch](components/phase-switch.md#la-tendina-nellangolo-1650) (nuova sezione *La tendina nell'angolo*;
+rivisti la tabella delle classi, *Uso e limiti*, le tabelle delle zone della testa e *Da non fare*),
+[action-group](components/action-group.md#la-tendina-dei-gesti-di-un-oggetto-1620) (dove sta e da che parte
+si apre la tendina dei gesti), tavola 80 della vetrina, `examples/rg-phase-head.html` e il suo paragrafo in
+`examples/README.md`.
+
+### Compatibilità
+
+**Nessun intervento obbligatorio.** La tendina dentro `__gestures` (markup 1.62.0–1.64.0, con `--start`)
+continua a funzionare com'era: nessuna regola è stata tolta, e le misure della testa col CSS 1.64.0 e con questo
+sono identiche a 320, 375 e 1150 px. Per portarla nell'angolo: spostare il `<details>`
+in fondo a `__heading`, togliere `rg-action-menu--start`, aggiungere `rg-phase-panel__menu`, aggiungere
+`<span class="rg-u-visually-hidden"> sulla fase N</span>` nel `<summary>`; il `<ul>` non cambia. Se poi
+`__gestures` resta vuota, non si scrive.
+
 ## 1.64.0 — 2026-12-02
 
 **Minor.** Due icone nuove nel set `rg-icons.svg`, chieste dal ricamo sul tablet di reparto (1.63.0) e

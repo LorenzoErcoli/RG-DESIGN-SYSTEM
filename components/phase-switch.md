@@ -120,10 +120,11 @@ Variabile: `--rg-phase-switch-ground`, il fondo dietro la didascalia (default
 | Classe | Ruolo |
 | --- | --- |
 | `rg-phase-panel` | La fase. Con le linguette è anche il `role="tabpanel"` (`rg-phase-panel rg-tabpanel`). |
-| `rg-phase-panel__head` | Testa del blocco. Dalla 1.62.0 a righe intere, in quest'ordine: titolo (`__heading`), gesti (`__gestures`), titoletto (`__purpose`), riepilogo (`__summary`), documento (`__document`). Vedi *La testa della fase: i gesti in una tendina (1.62.0)*. |
-| `rg-phase-panel__heading` | (1.17.0) Numero, etichetta e nome. |
+| `rg-phase-panel__head` | Testa del blocco. Dalla 1.62.0 a righe intere, in quest'ordine: titolo (`__heading`, che dalla 1.65.0 porta in fondo la tendina «Azioni», `__menu`), avvisi (`__gestures`, solo se ce n'è uno), titoletto (`__purpose`), riepilogo (`__summary`), documento (`__document`). Vedi *La tendina nell'angolo (1.65.0)*. |
+| `rg-phase-panel__heading` | (1.17.0) Numero, etichetta e nome; dalla 1.65.0, in fondo, la tendina `__menu`. |
 | `rg-phase-panel__num` | (1.17.0) Il numero della fase, invertito come `rg-step__num` a fase aperta. `aria-hidden`: il numero lo dice il titolo. |
 | `rg-phase-panel__name` | (1.17.0) Colonna di etichetta e nome. |
+| `rg-phase-panel__menu` | **1.65.0.** Lo **slot della tendina «Azioni»** nell'angolo in alto a destra della testa. Va sul `<details class="rg-action-menu rg-action-menu--caret">`, **ultimo figlio di `__heading`**, dopo `__name`; niente wrapper. Spinta a destra, sulla riga del titolo, col centro del bottone sul centro del numero; alta 40 (44 al tocco); la lista si apre sotto, allineata a destra. Sotto i 680 px va a capo su una riga sua, a destra, sotto il titolo. Vedi *La tendina nell'angolo (1.65.0)*. |
 | `rg-scope-band` | **1.31.0.** La **fascia d'ambito**: primo figlio del blocco, **sopra** `__department`, quando la fase vale per tutto il prodotto e non per una parte. Campitura piena nel colore d'ambito (ambra dalla 1.32.0, parola in nero), da bordo a bordo, filetto nero forte sotto. Vedi [scope](scope.md). |
 | `rg-phase-panel__department` | **Proposta 1.21.0.** La **riga del reparto**: primo figlio del blocco, prima di `__head`. `rg-dept-label` con tessera e la parola «Reparto» (`rg-dept-label__kind`): «Reparto Ricamo», «Reparto da assegnare». Chiusa da un filetto neutro rientrato. Vedi *Il reparto in una riga sua*. |
 | `rg-phase-panel__kind` | (1.17.0) «Fase 2 di 4» e la relazione: «Principale · con la 3». **Dalla proposta 1.43.0 non porta più lo scopo**, che si ripeteva dal campo che lo scrive. Forma precedente: «Fase 2 di 4», poi lo scopo e la relazione: «Principale · con la 3», «Collegata · dopo la 2». Sempre, anche con una fase sola. Nella 1.20.0 il primo elemento era il reparto (`rg-dept-label`): **superato dalla proposta 1.21.0**, il reparto va in `__department`. |
@@ -138,7 +139,7 @@ Variabile: `--rg-phase-switch-ground`, il fondo dietro la didascalia (default
 | `rg-phase-panel__intro` | (1.17.0) Prima riga di una sezione: didascalia (`<p>`) a sinistra, azioni della sezione a destra. Prende il posto della testa di `rg-section-card`. |
 | `rg-phase-panel__actions` | (1.17.0) Le azioni della sezione, dentro `__intro`: al massimo una primaria. |
 | `rg-phase-panel__subsection` | (1.17.0) Un blocco dentro una sezione (per esempio «Materiali non riconosciuti» sopra la «Sequenza stop»): due consecutivi sono divisi da un filetto. |
-| `rg-phase-panel__gestures` | (1.18.0; **riga sua dalla 1.62.0**) La riga dei gesti sulla fase, sotto il titolo e sul suo filo, a sinistra: la **tendina «Azioni»** (`rg-action-menu rg-action-menu--start rg-action-menu--caret`) con tutte le azioni della fase a gruppi titolati e «Elimina la fase» in fondo, e accanto, quando c'è, il solo avviso «Fasi doppie nelle altre parti · N». Fino alla 1.61.0 i gesti erano bottoni in alto a destra, nella riga del titolo. |
+| `rg-phase-panel__gestures` | (1.18.0; **riga sua dalla 1.62.0**; **solo avvisi dalla 1.65.0**) La riga sotto il titolo e sul suo filo, a sinistra. Dalla 1.65.0 porta **solo gli avvisi** sulla fase, oggi «Fasi doppie nelle altre parti · N» (`<a class="rg-button rg-button--secondary">`), e si scrive solo quando un avviso c'è: la tendina «Azioni» sta nell'angolo (`__menu`). Dalla 1.62.0 alla 1.64.0 portava anche la tendina (`rg-action-menu--start --caret`), a sinistra: quel markup continua a funzionare. Fino alla 1.61.0 i gesti erano bottoni in alto a destra, nella riga del titolo. |
 | `rg-phase-panel__summary` | (1.18.0) Riepilogo (`__meta`) a sinistra e stato (`__status`) a destra, su una riga. |
 | `rg-phase-panel__document` | (1.18.0) La zona del documento della fase ([`rg-document`](document.md)), sotto il riepilogo e sopra le tab. |
 | `rg-phase-panel__foot` | **Superato dalla 1.18.0** (usare `__gestures`). Gesti sulla fase in fondo al blocco. |
@@ -200,11 +201,14 @@ striscia.
 - **L'istruzione sul costo (`€`) sta nella sezione che ha campi marcati**, subito sotto le tab, e i
   campi la richiamano con `aria-describedby`. Non va in testa alla pagina fra due filetti, dove
   diventa un livello di intestazione.
-- **I gesti sulla fase stanno nella testa del suo blocco** (`__gestures`, dalla 1.18.0), **in una
-  riga loro sotto il titolo** dalla 1.62.0 (fino alla 1.61.0 in alto a destra). Non nella testata
-  della pagina: in una pagina che mostra tre fasi non direbbe quale fase elimina. Non nel piede: in
-  fondo a una pagina lunga non si trovano. Dalla 1.62.0 stanno in una **tendina «Azioni»**: forma,
-  gruppi e misure in *La testa della fase: i gesti in una tendina (1.62.0)*.
+- **I gesti sulla fase stanno nella testa del suo blocco** (dalla 1.18.0), in una **tendina
+  «Azioni»** (dalla 1.62.0) che dalla 1.65.0 sta **nell'angolo in alto a destra**, sulla riga del
+  titolo (`__menu`); dalla 1.62.0 alla 1.64.0 stava in una riga sua sotto il titolo, a sinistra, e
+  fino alla 1.61.0 i gesti erano bottoni in alto a destra. Non nella testata della pagina: in una
+  pagina che mostra tre fasi non direbbe quale fase elimina. Non nel piede: in fondo a una pagina
+  lunga non si trovano. Forma e gruppi in *La testa della fase: i gesti in una tendina (1.62.0)*,
+  posto e misure in *La tendina nell'angolo (1.65.0)*. Sotto il titolo, in `__gestures`, restano
+  solo gli avvisi.
 - **Il salvataggio sta fuori dai pannelli:** salva tutte le fasi insieme, e dentro un pannello
   lascerebbe credere di salvare solo quello.
 - **Timbro di reparto a schermo sempre `--quiet`.** La palette categoriale a schermo convive con i
@@ -440,7 +444,7 @@ La testa del blocco ha ora quattro zone, in quest'ordine:
 | Zona | Classe | Che cosa |
 | --- | --- | --- |
 | Titolo | `rg-phase-panel__heading` | numero, «Fase N di M», nome |
-| **Gesti sulla fase** | `rg-phase-panel__gestures` | a destra del titolo: «Torna alla prima lettura», «Scollega» (nei gruppi), «Elimina fase». **Dalla 1.62.0 in una tendina «Azioni», sotto il titolo** |
+| **Gesti sulla fase** | `rg-phase-panel__gestures` | a destra del titolo: «Torna alla prima lettura», «Scollega» (nei gruppi), «Elimina fase». **Dalla 1.62.0 in una tendina «Azioni», sotto il titolo; dalla 1.65.0 la tendina torna nell'angolo in alto a destra (`__menu`), e `__gestures` porta solo gli avvisi** |
 | Riepilogo | `rg-phase-panel__summary` | `__meta` a sinistra, `__status` (costo, reparto) a destra |
 | **Documento** | `rg-phase-panel__document` | [`rg-document`](document.md): la scheda della fase, le sue azioni di lettura, il caricamento |
 
@@ -448,8 +452,9 @@ Regole:
 
 - ~~**I gesti sulla fase stanno in alto a destra, nella riga del titolo.**~~ **Superato dalla
   1.62.0**: in alto a destra, centrati su un titolo alto tre righe, i gesti «sembravano volare», e
-  toglievano larghezza al titolo. Ora stanno in una tendina sotto il titolo (vedi *La testa della
-  fase: i gesti in una tendina*). Resta vero il resto: sono i gesti che cambiano o tolgono i dati
+  toglievano larghezza al titolo. Ora stanno in una tendina (vedi *La testa della fase: i gesti in
+  una tendina*), che **dalla 1.65.0 torna nell'angolo in alto a destra**: un bottone solo, sulla riga
+  del titolo e non centrato sul blocco (vedi *La tendina nell'angolo*). Resta vero il resto: sono i gesti che cambiano o tolgono i dati
   della fase, si trovano senza scorrere, e stanno lontani dalle azioni sul documento.
 - **Icona + testo per «Torna alla prima lettura» e «Scollega»**: sono azioni rare e rischiose, senza
   un segno universale. «Elimina fase» a sola icona dalla 1.19.0; **dalla 1.62.0 è l'ultima voce della
@@ -845,7 +850,7 @@ composto (chi è lì sa su quale fase sta), è la cucitura.
 | Zona | Classe | Che cosa |
 | --- | --- | --- |
 | Titolo | `rg-phase-panel__heading` | numero, «Fase N di M», nome di catalogo |
-| Gesti sulla fase | `rg-phase-panel__gestures` | a destra del titolo; **dalla 1.62.0 una tendina «Azioni» in una riga sua, fra il titolo e il titoletto** |
+| Gesti sulla fase | `rg-phase-panel__gestures` | a destra del titolo; **dalla 1.62.0 una tendina «Azioni» in una riga sua, fra il titolo e il titoletto; dalla 1.65.0 la tendina sta nell'angolo (`__menu`, dentro la riga del titolo) e qui restano solo gli avvisi** |
 | **Titoletto** | `rg-phase-panel__purpose` | riga intera, sul filo del titolo: etichetta «Titoletto», campo, aiuto |
 | Riepilogo | `rg-phase-panel__summary` | `__meta` a sinistra, `__status` a destra |
 | Documento | `rg-phase-panel__document` | `rg-document` |
@@ -1032,6 +1037,11 @@ Sopra i 680 px non cambia niente: `__gestures` resta `flex: none` e il filetto f
 
 ### La testa della fase: i gesti in una tendina (1.62.0)
 
+> **Rivista dalla 1.65.0 per il posto della tendina**: sta nell'angolo in alto a destra, ultimo figlio
+> di `__heading` (`rg-phase-panel__menu`), senza `--start`. Le regole 1, 2, 3 e 6 qui sotto valgono per
+> il markup 1.62.0–1.64.0, che continua a funzionare; contenuto, gruppi, voci, «Elimina la fase» e
+> tastiera (regole 4 e 5) non cambiano. Vedi *La tendina nell'angolo (1.65.0)*.
+
 Il giudizio sulla 1.59.0, su uno schermo di ~1150 px: *«quei bottoni sembra che volino e non si
 capiscono nemmeno che sono cliccabili; alcune scritte si spezzano altre no, le altezze non sono
 uguali»*. Le cause, tutte nella testa:
@@ -1163,6 +1173,107 @@ e l'avviso lo dicono già la parola, l'icona e il numero.
 | 375 px | **pagina 375 su 375**; l'avviso va sotto «Azioni»; la lista va da x 33 a 342, **larga quanto la testa** (309), sopra l'avviso; voci da **44**; «Elimina la fase» ultima |
 | Prima: CSS 1.59.0 con dieci bottoni nella testa | a 1150 px la pagina si allargava a **2027 px** |
 
+### La tendina nell'angolo (1.65.0)
+
+Decisione di Lorenzo del 02/12, sulla testa della 1.62.0: *«possiamo spostarle comunque nell'angolo
+alto a destra?»*. La tendina «Azioni» lascia la riga `__gestures` e va **nell'angolo in alto a destra
+della testa**, sulla riga del titolo. Contenuto, gruppi, voci, «Elimina la fase» in fondo e tastiera
+sono quelli della 1.62.0; cambia solo il posto.
+
+**Perché non torna il «volano» della 1.59.0.** Allora i gesti erano una fila di bottoni centrata su un
+blocco alto tre righe, e si prendevano la larghezza del titolo. Qui c'è **un bottone solo** (92 px), che
+sta **sulla riga del titolo** e non al centro del blocco; il titolo va a capo fra le parole.
+
+**Lo slot: `rg-phase-panel__menu`.** È una classe in più sul `<details>` della tendina, che è
+l'**ultimo figlio di `__heading`**, dopo `__name`. Niente wrapper: il `<details>` è già il riferimento
+della sua lista (`position: relative`), e una scatola in più servirebbe solo a spostarlo.
+(`rg-phase-panel__actions` esiste già e vuol dire un'altra cosa: le azioni di una sezione, in
+`__intro`.)
+
+| Che cosa | Come |
+| --- | --- |
+| dove | spinta a destra (`margin-inline-start: auto`), mai stretta (`flex: none`) |
+| in verticale | sulla riga del titolo, come `__num`; **mai** `align-self: center`. Il **centro del bottone cade sul centro del numero**: `__num` scende di un'etichetta `__kind` + 4 ed è alto 32; il bottone è alto 40, quindi scende di 4 in meno (`margin-top` = l'altezza di `__kind`). Al tocco, alto 44, scende di altri 2. Se «Fase N di M» va su due righe il titolo scende e numero e bottone no, tutti e due: restano in pari fra loro (per il numero era già così) |
+| altezza | 40, 44 su `pointer: coarse`: stesso padding (8) e interlinea (1,4) dei bottoni di `__gestures`. Un `rg-button` da solo sarebbe 41 |
+| bottone | `rg-button rg-button--secondary rg-action-menu__trigger`, con `--caret` sul menu |
+| la lista | si apre **sotto il bottone, allineata a destra** (`right: 0`, la regola generica di `rg-action-menu`) e cresce verso sinistra, dentro la testa. **Niente `--start`**: se è rimasto nel markup, nell'angolo il DS lo annulla. Al telefono vale il limite che c'è già (larga al massimo la finestra meno 32 px, voci che vanno a capo) |
+
+Le regole della 1.62.0 per la tendina **dentro `__gestures`** sotto i 680 px (menu `position: static`,
+lista da bordo a bordo della testa) **non** valgono nell'angolo: `__heading` non è un riferimento per
+una lista, e non lo diventa.
+
+**Sotto i 680 px la tendina va a capo, a destra.** `__heading` va a capo (`flex-wrap: wrap`), `__name`
+prende tutta la riga accanto al numero, e la tendina scende su una riga sua, **sotto il titolo, spinta a
+destra**, a 12 px dal titolo (il `gap` di `__heading`). Succede sempre, non solo con un titolo lungo:
+il posto della tendina non dipende dal nome della fase. Senza la tendina non cambia niente. La ragione
+è misurata (Chrome, Arial perché AGNext non è caricato, pagina con 16 px di margine, sui nomi di
+catalogo delle fasi):
+
+| A 375 px | Tendina nell'angolo | Tendina a capo (1.65.0) |
+| --- | --- | --- |
+| larghezza del titolo | 161 px | 265 px |
+| «Ricamo normale» | due righe | una riga |
+| «Pressatura + Sabbiatura» | tre righe, a capo fra le parole | due righe, a capo fra le parole |
+| «Lavorazione esterna» | «Lavorazione» **spezzata a metà parola** (`overflow-wrap: anywhere`) | due righe, intera |
+| «Applicazione DTF», «Applicazione strass» | «Applicazione» **spezzata** | una riga |
+| «Stampa Muchcolours» | «Muchcolours» **spezzata**, tre righe | due righe, intera |
+| «Fase 2 di 4 · Principale» | due righe: il numero non cade più sul titolo | una riga |
+
+I due nomi dell'esempio, «Ricamo normale» e «Pressatura + Sabbiatura», a 375 px nell'angolo **non** si
+spezzano a metà: a decidere sono gli altri nomi del catalogo.
+
+A 360 px nell'angolo si spezza anche «sublimatica»; a 320 il titolo ha 106 px e si spezzano anche
+«Pressatura» e «Sabbiatura». A capo (265, 250 e 210 px) **nessun nome di catalogo si spezza** a 375, 360
+e 320. Sopra i 680 px (misurato a 681 e a 1150) il bottone sta nell'angolo, col centro sul centro del
+numero, anche al tocco (alto 44, misurato a 1150), e la lista aperta resta dentro i
+lati della testa.
+
+**`__gestures` resta, solo per gli avvisi.** Oggi l'unico è «Fasi doppie nelle altre parti · N»
+(`<a class="rg-button rg-button--secondary">` con `rg-icon-avviso`), e la piattaforma scrive la riga
+**solo quando l'avviso c'è**. Resta come nella 1.62.0: riga sua sotto il titolo, a sinistra sul suo filo,
+bottoni alti 40 (44 al tocco).
+
+**Accessibilità.** Il bottone dice di quale fase sono le azioni: «Azioni» più un pezzo nascosto alla
+vista, ` sulla fase 2` (`rg-u-visually-hidden`), perché il `role="group"` di `__gestures` che lo diceva
+nella 1.62.0 non lo contiene più. Il pezzo nascosto non cambia la larghezza del bottone. Nel markup la
+tendina viene dopo il titolo e prima degli avvisi: è anche l'ordine del Tab e del lettore di schermo.
+
+```html
+<header class="rg-phase-panel__head">
+  <div class="rg-phase-panel__heading">
+    <span class="rg-phase-panel__num" aria-hidden="true">2</span>
+    <div class="rg-phase-panel__name">
+      <p class="rg-phase-panel__kind"><span>Fase 2 di 4</span><span>rimozione garze</span><span>Principale · con la 1 e la 3</span></p>
+      <h2 class="rg-phase-panel__title" id="titolo-fase-2"><span class="rg-u-visually-hidden">Fase 2: </span>Pressatura</h2>
+    </div>
+    <details class="rg-action-menu rg-action-menu--caret rg-phase-panel__menu">
+      <summary class="rg-button rg-button--secondary rg-action-menu__trigger">Azioni<span class="rg-u-visually-hidden"> sulla fase 2</span></summary>
+      <ul class="rg-action-menu__list">
+        <!-- gruppi, separatore ed «Elimina la fase»: uguali alla 1.62.0 -->
+      </ul>
+    </details>
+  </div>
+
+  <!-- solo quando c'è un avviso -->
+  <div class="rg-phase-panel__gestures" role="group" aria-label="Avvisi sulla fase 2">
+    <a class="rg-button rg-button--secondary" href="…/doppie"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-avviso"></use></svg>Fasi doppie nelle altre parti · 8</a>
+  </div>
+
+  <div class="rg-phase-panel__purpose"><!-- il titoletto --></div>
+  <div class="rg-phase-panel__summary"><!-- __meta, __status --></div>
+  <div class="rg-phase-panel__document"><!-- se c'è --></div>
+</header>
+```
+
+**Dalla 1.62.0 alla 1.65.0, nel markup:** il `<details>` esce da `__gestures` ed entra in fondo a
+`__heading`; perde `rg-action-menu--start` e prende `rg-phase-panel__menu`; il `<summary>` prende
+` sulla fase N` nascosto alla vista. Il `<ul>` non cambia. Se poi `__gestures` resta vuota, non si scrive.
+
+**Compatibilità.** La tendina dentro `__gestures` (markup 1.62.0–1.64.0) continua a funzionare com'era:
+nessuna regola tolta, e misurato col CSS 1.64.0 e con questo a 320, 375 e 1150 px le posizioni e le
+misure della testa sono identiche. Pagina di prova, con la tendina aperta:
+[`examples/rg-phase-head.html`](../examples/rg-phase-head.html).
+
 ## Tastiera e accessibilità
 
 
@@ -1237,8 +1348,13 @@ document.addEventListener('keydown', (e) => {
 - **Una larghezza fissa o `flex: none` su `__gestures` o sui suoi gruppi sotto i 680 px** (dalla
   proposta 1.58.1): i gesti devono poter andare a capo nella testa, altrimenti la pagina scorre di lato.
 - **I gesti sulla fase come fila di bottoni, accanto al titolo o spinti a destra** (dalla 1.62.0): stanno
-  nella tendina «Azioni», sotto il titolo e a sinistra. Fuori dalla tendina solo l'avviso «Fasi doppie
-  nelle altre parti · N».
+  nella tendina «Azioni», che dalla 1.65.0 sta nell'angolo (`__menu`). Fuori dalla tendina solo l'avviso
+  «Fasi doppie nelle altre parti · N», in `__gestures`.
+- **La tendina nell'angolo con `--start`, centrata sul blocco, o in un wrapper** (dalla 1.65.0): niente
+  `--start` (la lista uscirebbe a destra; nell'angolo il DS lo annulla comunque), niente
+  `align-self: center` (è il «volano» della 1.59.0), e il `<details>` è figlio diretto di `__heading`.
+- **Un secondo bottone accanto alla tendina, nella riga del titolo** (dalla 1.65.0): nell'angolo sta un
+  bottone solo. Un avviso va in `__gestures`, sotto il titolo.
 - **«Elimina la fase» fuori dalla tendina, a sola icona, o non in fondo** (dalla 1.62.0): è l'ultima voce,
   dopo `rg-action-menu__separator`, con `rg-action-menu__item--danger`, icona e testo, e la conferma.
 - **Un secondo elenco dentro la tendina** per le voci con «…»: aprono una finestra (`rg-modal`).

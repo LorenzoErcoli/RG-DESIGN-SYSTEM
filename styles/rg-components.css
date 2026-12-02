@@ -907,7 +907,8 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
    ripete nel pannello»: in un gruppo il titolo sta sulla linguetta (il comando) e nella testa (il
    titolo di cio che si compila). */
 /* Riga intera dalla 1.62.0 (era flex: 1 1 32ch): accanto ai gesti il titolo perdeva la larghezza che
-   i gesti prendevano, e andava a capo a meta'. */
+   i gesti prendevano, e andava a capo a meta'. Dalla 1.65.0 la riga ha un terzo figlio facoltativo, in
+   fondo: la tendina «Azioni» nell'angolo (__menu). Un bottone solo, largo 92: non una fila. */
 .rg-phase-panel__heading { flex: 1 1 100%; min-width: 0; display: flex; align-items: flex-start; gap: var(--rg-space-3); }
 /* Il numero cade sulla linea del nome: salta l'altezza dell'etichetta sopra. */
 .rg-phase-panel__num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--rg-space-8); height: var(--rg-space-8); margin-top: calc(var(--rg-font-size-xs) * var(--rg-line-height-technical) + var(--rg-space-1)); color: var(--rg-color-white); background: var(--rg-color-black); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-black); border-radius: var(--rg-radius-sm); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-md); font-variant-numeric: tabular-nums; }
@@ -949,13 +950,46 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
    --start --caret, «Azioni», con le voci a gruppi titolati e «Elimina la fase» in fondo, rossa, dopo
    un separatore (vedi rg-action-menu). Accanto resta fuori soltanto un AVVISO, quando c'e' («Fasi
    doppie nelle altre parti · N», un <a class="rg-button rg-button--secondary">). Tutto a sinistra,
-   niente spinto a destra. */
+   niente spinto a destra.
+   DALLA 1.65.0 LA TENDINA STA NELL'ANGOLO (vedi __menu, qui sotto): ultimo figlio di __heading, in alto
+   a destra sulla riga del titolo. __gestures resta, ma porta SOLO GLI AVVISI (oggi «Fasi doppie nelle
+   altre parti · N»), e la piattaforma la scrive solo quando un avviso c'e'. Restano veri i tre punti
+   sopra: la riga degli avvisi non vola (riga sua, a sinistra sul filo del titolo), il titolo non divide
+   la riga con una fila di bottoni, le altezze sono uguali. Una tendina ancora dentro __gestures
+   (markup 1.62.0-1.64.0) continua a funzionare com'era. */
 .rg-phase-panel__gestures { position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: var(--rg-space-2); margin-inline-start: 0; padding-inline-start: calc(var(--rg-space-8) + var(--rg-space-3)); }
 .rg-phase-panel__gestures :is(.rg-button, .rg-icon-button) { min-height: calc(var(--rg-space-8) + var(--rg-space-2)); padding-block: var(--rg-space-2); line-height: var(--rg-line-height-technical); }
 .rg-phase-panel__gestures .rg-icon-button { min-width: calc(var(--rg-space-8) + var(--rg-space-2)); }
 @media (pointer: coarse) {
   .rg-phase-panel__gestures :is(.rg-button, .rg-icon-button) { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
   .rg-phase-panel__gestures .rg-icon-button { min-width: calc(var(--rg-space-12) - var(--rg-space-1)); }
+}
+/* LA TENDINA NELL'ANGOLO (1.65.0) — decisione di Lorenzo del 02/12 sulla 1.62.0: «possiamo spostarle
+   comunque nell'angolo alto a destra?». __menu e' lo SLOT della tendina «Azioni» nella testa: la
+   classe va sul <details class="rg-action-menu rg-action-menu--caret">, che e' l'ULTIMO figlio di
+   __heading, dopo __name. Nessun wrapper: il menu e' gia' il riferimento della sua lista.
+   - DOVE: spinta a destra (margin-inline-start: auto), mai stretta (flex: none). Il titolo prende la
+     larghezza che resta e va a capo fra le parole.
+   - IN VERTICALE: sulla riga del titolo, come __num, e mai centrata sul blocco (la causa del «volano»
+     della 1.59.0). Il CENTRO del bottone cade sul centro del numero: __num scende di un'etichetta
+     __kind + space-1 ed e' alto 32; il bottone e' alto 40, quindi scende di (40 - 32) / 2 = space-1 in
+     meno, cioe' della sola etichetta. Al tocco (44) di due pixel in meno ancora. Se __kind va su due
+     righe, scendono di una riga sola tutti e due, numero e bottone: restano in pari.
+   - ALTEZZA: 40, 44 su pointer: coarse, come i bottoni di __gestures (stesso padding e interlinea: un
+     rg-button da solo sarebbe 41).
+   - LA LISTA si apre sotto il bottone, ALLINEATA A DESTRA (la regola generica di rg-action-menu, right:
+     0): cresce verso sinistra, dentro la testa. Niente --start: nell'angolo la porterebbe fuori dalla
+     pagina, e se e' rimasto nel markup qui non vale. Al telefono vale il max-width della lista che c'e'
+     gia' (100vw meno i margini della pagina). Le regole «lista da bordo a bordo» di __gestures sotto i
+     680 px NON si applicano qui: __heading non e' un riferimento (niente position: relative).
+   - SOTTO I 680 PX la tendina va a capo su una riga sua, A DESTRA, sotto il titolo: vedi la regola
+     nel blocco del telefono, piu' giu'. */
+.rg-phase-panel__menu { flex: none; margin-inline-start: auto; margin-top: calc(var(--rg-font-size-xs) * var(--rg-line-height-technical)); }
+.rg-phase-panel__menu > .rg-action-menu__trigger { min-height: calc(var(--rg-space-8) + var(--rg-space-2)); padding-block: var(--rg-space-2); line-height: var(--rg-line-height-technical); }
+.rg-phase-panel__menu.rg-action-menu--start > .rg-action-menu__list { right: 0; left: auto; }
+@media (pointer: coarse) {
+  .rg-phase-panel__menu { margin-top: calc(var(--rg-font-size-xs) * var(--rg-line-height-technical) + var(--rg-space-1) - (var(--rg-space-12) - var(--rg-space-1) - var(--rg-space-8)) / 2); }
+  .rg-phase-panel__menu > .rg-action-menu__trigger { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
 }
 .rg-phase-panel__summary { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rg-space-2) var(--rg-space-6); padding-inline-start: calc(var(--rg-space-8) + var(--rg-space-3)); }
 .rg-phase-panel__summary > .rg-phase-panel__status { margin-inline-start: auto; }
@@ -1080,10 +1114,24 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
   /* LA TENDINA A TUTTA LARGHEZZA DELLA TESTA (1.62.0). Il menu smette di essere il riferimento della
      lista (position: static) e lo diventa __gestures (position: relative): la lista va da bordo a bordo
      della testa, subito sotto il bottone, e a 375 px non esce dalla pagina. Voci da 44 e testo che va
-     a capo invece di allargare la lista. */
+     a capo invece di allargare la lista. Dalla 1.65.0 vale solo per la tendina rimasta in __gestures
+     (markup 1.62.0-1.64.0): quella nell'angolo (__menu) apre la lista sotto di se', a destra. */
   .rg-phase-panel__gestures .rg-action-menu { position: static; }
   .rg-phase-panel__gestures .rg-action-menu .rg-action-menu__list { top: auto; right: 0; left: 0; min-width: 0; margin-top: var(--rg-space-1); }
   .rg-phase-panel__gestures .rg-action-menu__item { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); white-space: normal; }
+  /* LA TENDINA VA A CAPO, A DESTRA (1.65.0). Misurato in Chrome: con la tendina nell'angolo, a 375 px
+     al titolo restano 161 px (265 senza). «Ricamo normale» e «Pressatura + Sabbiatura» non si spezzano
+     (due e tre righe), ma tre parole dei nomi di catalogo non ci stanno e con overflow-wrap: anywhere
+     si spezzano a meta': «Lavorazione» (esterna), «Applicazione» (DTF, strass), «Muchcolours». A 360 px
+     anche «sublimatica»; a 320 (106 px) anche «Pressatura» e «Sabbiatura». A capo, nessuna si spezza a
+     375, 360 e 320. Quindi qui __name prende TUTTA la riga
+     accanto al numero e la tendina scende su una riga sua, sotto il titolo, spinta a destra
+     (margin-inline-start: auto, che vale gia'), a 12 px dal titolo (il gap di __heading). Sempre, non
+     solo quando il titolo e' lungo: il posto della tendina non dipende dal nome della fase. Senza
+     __menu non cambia niente: __name riempie una riga in cui c'era gia' solo lui. */
+  .rg-phase-panel__heading { flex-wrap: wrap; }
+  .rg-phase-panel__heading > .rg-phase-panel__name { flex: 1 1 calc(100% - var(--rg-space-8) - var(--rg-space-3)); }
+  .rg-phase-panel__menu { margin-top: 0; }
 }
 
 /* Modal / dialog — overlay con backdrop; shell riusabile (promosso da product-platform, v0.3.0) */

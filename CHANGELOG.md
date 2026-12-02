@@ -7,6 +7,53 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.63.0 — proposta (ramo `tablet-ricamo-163`, non rilasciata)
+
+**Minor.** Il **ricamo** sul tablet di reparto (bozza approvata da Lorenzo il 01/12, schermata 3). Nessun
+token nuovo, nessuna classe tolta o rinominata, nessun cambio d'aspetto per chi non usa le classi nuove.
+Tre componenti nuovi della famiglia `rg-floor*`; il resto (barra, testa, prima/dopo, fold, card) è quello di
+1.60.0.
+
+Decisioni di Lorenzo: il ricamatore corregge **stop per stop**; nel ricamo i tempi sono «inizio, pausa, fine
+ricamo» (solo nel ricamo); «Fine ricamo» = «Fatta». Niente guanti, tablet portato in giro; anche il telefono.
+
+### Nuovo
+
+- `rg-floor-timer` — il **contatore del ricamo**, in testa al corpo: stato in maiuscolo piccolo, tempo lavorato
+  grande in mono, a destra «iniziato alle 9:40», «1 pausa di 8 min». Stati per **figura**, non per tinta (la
+  bozza aveva il verde, tolto): `--idle` (da iniziare), `--running` (barra nera e pallino), `--paused` (due
+  stanghette, tempo grigio), senza variante = finito. [floor-timer](components/floor-timer.md)
+- `rg-floor-specs` — le **regolazioni di tutta la fase** (ago, timing, movimento, tensioni) in una riga che va a
+  capo, «Cambia» e la **scheda macchina (PDF)**. Non è `rg-chip` (che è un controllo): questi si leggono. Un
+  valore cambiato porta `rg-changed`. [floor-specs](components/floor-specs.md)
+- `rg-floor-runs` — i **fili a intervalli di stop**: una riga per tratto con lo stesso filo sopra (codice in
+  mono e il **nome** del colore: niente quadratino, la tinta non l'abbiamo), che si apre sui suoi stop; ogni stop
+  si apre sui suoi valori (filo sopra/sotto, tipologia ago, velocità, punto morto inf., punti) con `rg-changed` e
+  «Cambia». Tutto `<details>`, senza script. Una riga con uno stop cambiato porta `rg-floor-runs__mark`
+  («cambiato»). Righe da 56 (48 al telefono). [floor-runs](components/floor-runs.md)
+
+### La barra delle azioni del ricamo
+
+Nessuna classe nuova: da iniziare «Problema · **Inizia ricamo**»; in corso «Problema · Pausa · **Fine ricamo**»;
+in pausa «Problema · **Riprendi** · Fine ricamo» (Riprendi al posto di Pausa, `rg-button--secondary`); finito
+«Problema · Tutte le fasi». **Mancano nel set** le icone di **inizia/riprendi** e di **pausa**: solo testo
+([icons](components/icons.md)). «Fine ricamo» prende `conferma`.
+
+### Misure
+
+`examples/rg-floor-ricamo.html` (31 stop in 10 righe; aperti il tratto 21 – 22 e lo stop 22 con la velocità
+cambiata), Chrome:
+
+| Finestra | Pagina | Tutto chiuso |
+| --- | --- | --- |
+| telefono 375 × 812 | **1387 px**, 1,71 schermate | 1056 |
+| tablet verticale 820 × 1180 | **1655 px**, 1,40 | 1295 |
+| tablet orizzontale 1180 × 820 | **1377 px**, 1,68 (due colonne) | 1018 |
+
+In tutti gli stati (`?stato=inizio|pausa|fine|cambia`): nessuno sforamento in larghezza; bersagli al telefono
+≥ 44, sul tablet ≥ 56. Barra a 375: Problema 78 · Pausa 71 · Fine ricamo 186; in pausa Problema 78 · Riprendi
+86 · Fine ricamo 171.
+
 ## 1.62.0 — 2026-12-02
 
 **Minor.** Sette classi nuove di `rg-action-menu` (`--start`, `--caret`, `__group`, `__heading`, `__sublist`,

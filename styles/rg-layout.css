@@ -111,9 +111,9 @@
    sezione non c'e non lascia buchi. Vedi "Ordine canonico" in patterns/workspace.md. */
 .rg-param-section__index { flex: none; color: var(--rg-color-text-label); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-xs); font-variant-numeric: tabular-nums; }
 /* 16 px dalla 1.13.0: il titolo di gruppo del pannello stava allo stesso corpo delle label e
-   dei campi che governa, e non si distingueva da cio che intestava. Il peso resta medium: e una
-   label identitaria di gruppo, non un titolo di pagina. */
-.rg-param-section__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-md); font-weight: var(--rg-weight-medium); }
+   dei campi che governa, e non si distingueva da cio che intestava. Peso di contenitore
+   (--rg-weight-subheading, 600 dalla 1.61.0): intesta un gruppo, non una pagina. */
+.rg-param-section__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-md); font-weight: var(--rg-weight-subheading); }
 /* Sezione richiudibile: composizione sancita <details class="rg-param-section rg-disclosure">
    con <summary class="rg-param-section__header rg-disclosure__trigger">. La sezione porta gia il
    proprio filetto di chiusura, quindi la disclosure non ne aggiunge un secondo; il +/- resta

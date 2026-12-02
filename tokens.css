@@ -1,4 +1,4 @@
-/* RG Design System v1.46.0 — keep synchronized with tokens.json. */
+/* RG Design System v1.61.0 — keep synchronized with tokens.json. */
 :root {
   --rg-font-identity: AGNext, Arial, sans-serif;
   --rg-font-body: GT-America-Standard, Helvetica, Arial, sans-serif;
@@ -6,13 +6,21 @@
   --rg-font-size-xs: 12px; --rg-font-size-sm: 14px; --rg-font-size-md: 16px;
   --rg-font-size-lg: 20px; --rg-font-size-xl: 28px; --rg-font-size-2xl: 36px; --rg-font-size-display: 48px;
   --rg-line-height-tight: 1.1; --rg-line-height-heading: 1.2; --rg-line-height-body: 1.5; --rg-line-height-technical: 1.4;
-  --rg-weight-regular: 400; --rg-weight-medium: 500; --rg-weight-bold: 700;
+  --rg-weight-regular: 400; --rg-weight-medium: 500; --rg-weight-semibold: 600; --rg-weight-bold: 700;
   /* Peso del titolo (v1.13.0). Fino alla 1.12.0 nessuna classe di titolo dichiarava un peso:
      arrivava dallo user-agent, quindi rg-h1/rg-h2/rg-h3 su <h1>-<h3> uscivano TUTTE a 700 e la
      stessa classe su un <p> a 400. Il peso non portava informazione e dipendeva dall'elemento.
      Da qui in poi il peso lo dichiara il DS: --rg-weight-heading per il livello di pagina/sezione,
      --rg-weight-medium per il livello di contenitore (card, section card, H3). */
   --rg-weight-heading: var(--rg-weight-bold);
+  /* Peso del titolo di CONTENITORE (1.61.0): rg-h3, rg-card__title, rg-section-card__title,
+     rg-param-section__title, rg-modal__title, rg-drawer__title, rg-change-sheet__title. Fino alla
+     1.60.0 erano a --rg-weight-medium (500). Senza i font ufficiali AGNext ricade su Arial, che non ha
+     un medium: il browser portava 500 a 400 e il titolo si leggeva come testo corrente («Pantografo»
+     come una riga qualunque, Lorenzo 01/12). 600 e sopra la soglia: sul fallback esce col Bold di
+     Arial; con un AGNext che ha il semibold esce semibold. La gerarchia fra pagina e contenitore resta
+     affidata al CORPO (36 / 28 / 20), alla superficie e alla linea, non al peso (regole §3). */
+  --rg-weight-subheading: var(--rg-weight-semibold);
   --rg-letter-tight: -0.02em; --rg-letter-normal: 0; --rg-letter-label: 0.04em;
 
   --rg-color-black: #000000; --rg-color-white: #ffffff;

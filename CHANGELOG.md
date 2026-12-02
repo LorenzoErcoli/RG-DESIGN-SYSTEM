@@ -7,7 +7,7 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
-## 1.62.0 — 2026-12-02 (proposta, ramo `fase-testata-1.62`)
+## 1.62.0 — 2026-12-02
 
 **Minor.** Sette classi nuove di `rg-action-menu` (`--start`, `--caret`, `__group`, `__heading`, `__sublist`,
 `__separator`, `__item--danger`) e la testa della fase rivista. Nessun token nuovo, nessuna classe o token

@@ -50,16 +50,17 @@ Gli stati si separano per **figura**, non per tinta: la famiglia `rg-floor*` non
 
   | Stato | Barra delle azioni (`rg-floor__actions`) |
   | --- | --- |
-  | da iniziare | Problema · **Inizia ricamo** (`rg-floor__main`) |
-  | in corso | Problema · Pausa (`rg-button--secondary`) · **Fine ricamo** (`rg-floor__main`, icona `conferma`) |
-  | in pausa | Problema · **Riprendi** (`rg-button--secondary`, al posto di Pausa) · **Fine ricamo** |
+  | da iniziare | Problema · **Inizia ricamo** (`rg-floor__main`, icona `inizia`) |
+  | in corso | Problema · Pausa (`rg-button--secondary`, icona `pausa`) · **Fine ricamo** (`rg-floor__main`, icona `conferma`) |
+  | in pausa | Problema · **Riprendi** (`rg-button--secondary`, icona `inizia`, al posto di Pausa) · **Fine ricamo** |
   | finito | Problema · **Tutte le fasi** (come dopo «Fatta») |
 
-  Nessuna classe nuova per la barra: due o tre azioni ci sono già da 1.59.0. Misurato a 375 px: Problema 78 ·
-  Pausa 71 · Fine ricamo 186; in pausa Problema 78 · Riprendi 86 · Fine ricamo 171.
-- **Icone.** Nel set **mancano** quelle di **inizia/riprendi** (▶) e di **pausa** (❚❚): i bottoni vanno col
-  solo testo, e nessun carattere Unicode al posto dell'icona ([icons](icons.md)). «Fine ricamo» prende
-  `conferma`, come «Fatta».
+  Nessuna classe nuova per la barra: due o tre azioni ci sono già da 1.59.0. Misurato a 375 px (1.64.0, con le
+  icone): Problema 78 · Pausa 58 · Fine ricamo 199; in pausa Problema 78 · Riprendi 70 · Fine ricamo 187. Al
+  telefono «Pausa» e «Riprendi», che ora hanno l'icona, mettono la parola sotto l'icona come «Problema».
+- **Icone (1.64.0).** `inizia` (triangolo) per «Inizia ricamo» e per «Riprendi», `pausa` (due stanghette) per
+  «Pausa», `conferma` per «Fine ricamo», come «Fatta». Fino a 1.63.0 le prime due mancavano e i bottoni
+  andavano col solo testo ([icons](icons.md)).
 - **Misurato** con `examples/rg-floor-ricamo.html`: 85 px sul tablet (verticale e orizzontale), 66 al telefono.
 
 ## Struttura
@@ -117,12 +118,12 @@ La barra delle azioni, prima dell'inizio e in pausa:
 ```html
 <div class="rg-floor__actions">
   <a class="rg-button rg-button--outline" href="/reparto/fasi/88/problema"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-avviso"></use></svg>Problema</a>
-  <button class="rg-button rg-button--primary rg-floor__main" type="submit" form="inizia">Inizia ricamo</button>
+  <button class="rg-button rg-button--primary rg-floor__main" type="submit" form="inizia"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-inizia"></use></svg>Inizia ricamo</button>
 </div>
 
 <div class="rg-floor__actions">
   <a class="rg-button rg-button--outline" href="/reparto/fasi/88/problema"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-avviso"></use></svg>Problema</a>
-  <button class="rg-button rg-button--secondary" type="submit" form="riprendi">Riprendi</button>
+  <button class="rg-button rg-button--secondary" type="submit" form="riprendi"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-inizia"></use></svg>Riprendi</button>
   <button class="rg-button rg-button--primary rg-floor__main" type="submit" form="fine"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-conferma"></use></svg>Fine ricamo</button>
 </div>
 ```

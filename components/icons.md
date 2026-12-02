@@ -59,13 +59,20 @@ Il nome è l'**azione**, non la figura.
 | `segnala` | bandiera | Segnala | ⚑ |
 | `immagine` | cornice con monte | Scegli un'immagine…, Togli immagine | |
 | `informazione` | cerchio con i | note informative | ⓘ |
+| `inizia` | triangolo verso destra | Inizia ricamo, Riprendi (tablet di reparto, 1.64.0) | ▶ |
+| `pausa` | due stanghette | Pausa (tablet di reparto, 1.64.0) | ❚❚ |
 | `altro` | tre punti | trigger del menu «Altre azioni» | ⋯ |
 
-**Chieste e non ancora nel set (proposta 1.59.0, 1.63.0).** Il [tablet di reparto](floor.md) chiede una
-**pausa** («Pausa» nel ricamo), un **inizia** (il triangolo di «Inizia ricamo» e di «Riprendi», 1.63.0) e un
-**lucchetto** (dati scritti altrove, [rg-floor-locked](floor-locked.md)). Finché non entrano, «Pausa», «Inizia
-ricamo» e «Riprendi» vanno col solo testo e il blocco chiuso lo dicono tratteggio e grigio: nessun carattere al
-posto dell'icona. «Fine ricamo» usa `conferma` (è la «Fatta» del ricamo), non un quadrato di «stop».
+**Inizia e pausa (1.64.0).** Chieste dal ricamo sul [tablet di reparto](floor.md) (1.63.0), entrate in 1.64.0
+(«sì, aggiungi le icone», Lorenzo, 02/12). `inizia` è un triangolo **di solo contorno**, `pausa` sono **due
+stanghette di contorno** (rettangoli da 3,5 × 15): lo stesso tratto da 1,5 del set, nessun riempimento, alte
+uguali (4,5–19,5) così stanno in pari nella barra. «Riprendi» prende `inizia` (il gesto è lo stesso: si torna a
+ricamare), non una freccia di `ripristina`. «Fine ricamo» usa `conferma` (è la «Fatta» del ricamo), non un
+quadrato di «stop».
+
+**Chiesto e non ancora nel set (proposta 1.59.0).** Il **lucchetto** (dati scritti altrove,
+[rg-floor-locked](floor-locked.md)): finché non entra, il blocco chiuso lo dicono tratteggio e grigio, nessun
+carattere al posto dell'icona.
 
 **Frecce vicine, da non scambiare.** `sposta-su`/`sposta-giu` sono le frecce di `indietro`/`avanti`
 ruotate: asta intera e punta aperta, **nessuna base**. `scarica` e `carica` hanno la base (il file che

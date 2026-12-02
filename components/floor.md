@@ -64,8 +64,9 @@ Nessuna variante della schermata. Gli elementi:
   ritrovano tornando in cima; ogni card dice già la sua riga); resta ferma **solo la barra delle azioni**, alta
   **65** (bottoni da 48). Foto 56, titolo 16, tutto a 12 dai bordi e 12 fra i blocchi. Una secondaria **con
   icona** («Problema») mette la parola a 14 **sotto** l'icona, come una barra di schede: larga 78 invece di 126,
-  e la parola resta. Le secondarie senza icona («Pausa») restano parola. Con tre azioni nessuno perde niente:
-  misurato a 375 px Problema 78 · Pausa 71 · Fine ricamo 186. Bersagli: nessuno sotto 44.
+  e la parola resta; da 1.64.0 anche «Pausa» e «Riprendi», che hanno l'icona. Una secondaria senza icona resta
+  parola. Con tre azioni nessuno perde niente: misurato a 375 px Problema 78 · Pausa 58 · Fine ricamo 199 (in
+  pausa Problema 78 · Riprendi 70 · Fine ricamo 187). Bersagli: nessuno sotto 44.
 - **Tablet orizzontale** (≥ 1024 px, da 1.60.0): con `__context` e `__work` nel corpo, **due colonne** 5 a 7 (a
   1180 px: 462 e 646). A sinistra prima/dopo, scelte (etichetta e «Cambia» sopra, valore sotto), disegno e
   misure; a destra le card. Le barre restano, un po' più basse perché l'altezza è poca: in alto 64, in fondo 89
@@ -83,8 +84,8 @@ Nessuna variante della schermata. Gli elementi:
   lavora:». Un nome lungo si tronca con i puntini (il bottone non supera metà barra).
 - **Senza barra delle azioni** («Chi sei?») la schermata non riserva niente in fondo.
 - **Icone.** `conferma` per «Fatta» (e «Fine ricamo»), `avviso` per «Problema», `indietro` per il ritorno,
-  `documento` per la scheda macchina. **Mancano nel set** (rg-icons) la **pausa**, **inizia/riprendi** e il
-  **lucchetto**: «Pausa», «Inizia ricamo» e «Riprendi» vanno per ora col solo testo; vedi [icons](icons.md).
+  `documento` per la scheda macchina; da 1.64.0 `inizia` per «Inizia ricamo» e «Riprendi», `pausa` per
+  «Pausa». **Manca nel set** (rg-icons) il **lucchetto**; vedi [icons](icons.md).
 - **Non è una pagina d'ufficio.** Al computer la piattaforma resta com'è; quello che l'ufficio vede dei cambi
   del reparto è il [foglio dei cambi](change-sheet.md) e l'[avviso nel prodotto](change-notice.md).
 
@@ -180,7 +181,7 @@ stesso, pagina 375.
 </div>
 ```
 
-Con la terza azione: `<button class="rg-button rg-button--secondary" type="button">Pausa</button>` fra le due.
+Con la terza azione: `<button class="rg-button rg-button--secondary" type="button"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-pausa"></use></svg>Pausa</button>` fra le due.
 
 Con [`rg-floor-fold`](floor-fold.md) la pagina aggiunge, dopo la schermata, le tre righe di script che
 chiudono al caricamento i riquadri che il DS vuole chiusi a quella larghezza.

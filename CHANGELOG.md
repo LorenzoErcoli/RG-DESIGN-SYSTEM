@@ -7,6 +7,39 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.64.0 — 2026-12-02
+
+**Minor.** Due icone nuove nel set `rg-icons.svg`, chieste dal ricamo sul tablet di reparto (1.63.0) e
+approvate da Lorenzo il 02/12 («sì, aggiungi le icone»). Nessun token nuovo, nessuna classe nuova, tolta o
+rinominata; per chi non usa i due id nuovi non cambia niente.
+
+### Nuovo
+
+- `rg-icon-inizia` — **triangolo verso destra**, di solo contorno: «Inizia ricamo» e «Riprendi» (si torna a
+  ricamare: stesso gesto, stessa icona; non `ripristina`). Sostituisce ▶.
+- `rg-icon-pausa` — **due stanghette** di contorno (rettangoli 3,5 × 15): «Pausa». Sostituisce ❚❚.
+
+Disegno come il resto del set: tavola 24, tratto 1,5 a capi quadri e spigoli vivi, nessun riempimento,
+`currentColor`; le due figure sono alte uguali (4,5–19,5), così stanno in pari nella barra. Doc in
+[icons](components/icons.md) (tolte da «chieste»; resta chiesto solo il **lucchetto** di `rg-floor-locked`),
+tessere nella vetrina (il set passa da 38 a 40 icone).
+
+### Il ricamo sul tablet
+
+`examples/rg-floor-ricamo.html` e `examples/rg-floor-tre-azioni.html` usano le icone nei bottoni; aggiornati i
+frammenti di [floor-timer](components/floor-timer.md) e [floor](components/floor.md). Al telefono «Pausa» e
+«Riprendi», che ora hanno l'icona, mettono la parola **sotto** l'icona come «Problema» (regola di 1.60.0 per
+le secondarie con icona, nessun CSS nuovo). Misurato in Chrome a 375 × 812:
+
+| Stato | 1.63.0 | 1.64.0 |
+| --- | --- | --- |
+| da iniziare | Problema 78 · Inizia ricamo 265 | uguale (icona accanto alla parola) |
+| in corso | Problema 78 · Pausa 71 · Fine ricamo 186 | Problema 78 · Pausa **58** · Fine ricamo **199** |
+| in pausa | Problema 78 · Riprendi 86 · Fine ricamo 171 | Problema 78 · Riprendi **70** · Fine ricamo **187** |
+
+Altezza della pagina invariata (1387 / 1655 / 1377 px a 375, 820 e 1180); nessuno sforamento in larghezza;
+bersagli al telefono ≥ 44 (bottoni da 48), sul tablet ≥ 56.
+
 ## 1.63.0 — 2026-12-02
 
 **Minor.** Il **ricamo** sul tablet di reparto (bozza approvata da Lorenzo il 01/12, schermata 3). Nessun

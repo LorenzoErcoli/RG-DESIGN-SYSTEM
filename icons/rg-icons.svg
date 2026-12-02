@@ -42,5 +42,7 @@
 <symbol id="rg-icon-informazione" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.75v.5"/></symbol>
 <symbol id="rg-icon-segnala" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M5.5 21V3.5M5.5 4h13L15 8.5l3.5 4.5h-13"/></symbol>
 <symbol id="rg-icon-immagine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 4.5h17v15h-17zM3.5 16l5-5 5 5 2.5-2.5 4.5 4.5"/><circle cx="15.5" cy="9" r="1.5"/></symbol>
+<symbol id="rg-icon-inizia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 4.5v15L19 12z"/></symbol>
+<symbol id="rg-icon-pausa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M6.5 4.5H10v15H6.5zM14 4.5h3.5v15H14z"/></symbol>
 <symbol id="rg-icon-altro" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/></symbol>
 </svg>

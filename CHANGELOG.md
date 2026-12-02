@@ -7,7 +7,7 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
-## 1.65.0 — 2026-12-02 (proposta, ramo `fase-azioni-destra`)
+## 1.65.0 — 2026-12-02
 
 **Minor.** Una classe nuova, `rg-phase-panel__menu`: lo slot della tendina «Azioni» nell'**angolo in alto a
 destra** della testa della fase. Nessun token nuovo, nessuna classe tolta o rinominata, nessuna regola tolta.

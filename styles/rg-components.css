@@ -893,7 +893,9 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
 /* Attaccato alle linguette: sale di un filetto (la linguetta scelta ci si posa sopra e lo copre) e
    perde l'angolo tondo dove comincia la prima linguetta. */
 .rg-phase-switch ~ .rg-phase-panel { margin-top: calc(-1 * var(--rg-border-hairline)); border-start-start-radius: 0; }
-.rg-phase-panel__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rg-space-3) var(--rg-space-6); padding: var(--rg-space-4) var(--rg-space-6); border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+/* align-items: flex-start dalla 1.62.0 (era center): nulla nella testa si centra su un vicino alto tre
+   righe. Vedi I GESTI IN UNA RIGA LORO, sotto __gestures. */
+.rg-phase-panel__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--rg-space-3) var(--rg-space-6); padding: var(--rg-space-4) var(--rg-space-6); border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
 /* TESTA TITOLATA (v1.17.0) — il blocco della fase dice da solo «questa e una fase». Il giudizio da cui
    nasce: «ricamo normale va sotto e va fatto capire che e una fase e deve avere qualche cosa che mette
    insieme il titolo con quello che c'e sotto; il numero di fase e scomparso». Quindi la testa del
@@ -904,12 +906,21 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
    si comprime (rg-page-header--compact) e parla della parte. Rivede la regola 1.16 «il titolo non si
    ripete nel pannello»: in un gruppo il titolo sta sulla linguetta (il comando) e nella testa (il
    titolo di cio che si compila). */
-.rg-phase-panel__heading { flex: 1 1 32ch; min-width: 0; display: flex; align-items: flex-start; gap: var(--rg-space-3); }
+/* Riga intera dalla 1.62.0 (era flex: 1 1 32ch): accanto ai gesti il titolo perdeva la larghezza che
+   i gesti prendevano, e andava a capo a meta'. */
+.rg-phase-panel__heading { flex: 1 1 100%; min-width: 0; display: flex; align-items: flex-start; gap: var(--rg-space-3); }
 /* Il numero cade sulla linea del nome: salta l'altezza dell'etichetta sopra. */
 .rg-phase-panel__num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--rg-space-8); height: var(--rg-space-8); margin-top: calc(var(--rg-font-size-xs) * var(--rg-line-height-technical) + var(--rg-space-1)); color: var(--rg-color-white); background: var(--rg-color-black); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-black); border-radius: var(--rg-radius-sm); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-md); font-variant-numeric: tabular-nums; }
 .rg-phase-panel__name { min-width: 0; display: grid; gap: var(--rg-space-1); }
 .rg-phase-panel__kind { display: flex; flex-wrap: wrap; gap: 0 var(--rg-space-2); margin: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xs); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
-.rg-phase-panel__kind > * + *::before { content: "·"; content: "·" / ""; padding-right: var(--rg-space-2); color: var(--rg-color-neutral-400); }
+/* IL PUNTO E' LA CODA DELLA VOCE PRIMA (1.62.0). Fino alla 1.61.0 era il ::before della voce DOPO:
+   quando quella andava a capo il punto andava con lei, e la riga nuova cominciava con «·». Ora e'
+   l'::after di ogni voce tranne l'ultima, attaccato alla sua ultima parola (nessuno spazio fra i due,
+   quindi nessun punto di rottura): resta in fondo alla riga, mai in testa. Ogni voce e' un elemento
+   flessibile, quindi va a capo intera finche' ci sta; si spezza dentro di se' solo se e' piu' lunga
+   della riga (overflow-wrap), come una voce lunga al telefono. Stessa luce di prima: 8 · 8. */
+.rg-phase-panel__kind > * { min-width: 0; overflow-wrap: anywhere; }
+.rg-phase-panel__kind > *:not(:last-child)::after { content: "·"; content: "·" / ""; padding-left: var(--rg-space-2); color: var(--rg-color-neutral-400); }
 .rg-phase-panel__title { margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xl); font-weight: var(--rg-weight-heading); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
 .rg-phase-panel__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--rg-space-2); margin: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); line-height: var(--rg-line-height-technical); }
 .rg-phase-panel__meta > * + *::before { content: "·"; content: "·" / ""; padding-right: var(--rg-space-2); color: var(--rg-color-neutral-400); }
@@ -923,7 +934,29 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
    Elimina fase, con icona + testo e conferma), __summary (riepilogo a sinistra, stato a destra) e
    __document (rg-document, il documento della fase, una volta sola, sopra le tab). I gesti stanno
    nella riga del titolo e il documento due righe sotto: separati senza bisogno di un colore. */
-.rg-phase-panel__gestures { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--rg-space-2); margin-inline-start: auto; }
+/* I GESTI IN UNA RIGA LORO (1.62.0) — giudizio sulla 1.59.0, a ~1150 px: «quei bottoni sembra che
+   volino e non si capiscono nemmeno che sono cliccabili; alcune scritte si spezzano altre no, le
+   altezze non sono uguali». Tre cambi nella testa:
+   1) NON FLUTTUANO. __gestures era accanto al titolo, centrata (align-items: center della testa) su un
+      blocco alto tre righe: stava a mezz'aria. Ora e' una RIGA SUA, sotto __heading (riga intera anche
+      lei), ALLINEATA A SINISTRA sul filo del titolo come __meta, __summary e __purpose. Ordine visivo =
+      ordine del markup: titolo, gesti, titoletto.
+   2) IL TITOLO NON SI SPEZZA PIU' per far posto ai gesti: __heading non divide la riga con nessuno.
+   3) STESSA ALTEZZA. Ogni bottone della riga — il <summary> della tendina, un <a>, un <button> — e'
+      alto 40 (44 su pointer: coarse), anche con un --small nel markup.
+   UNA TENDINA (decisione di Lorenzo sulla prima stesura della 1.62.0, che aveva dieci bottoni a
+   gruppi e «Elimina la fase» in fondo a destra): i gesti sulla fase stanno in UN rg-action-menu
+   --start --caret, «Azioni», con le voci a gruppi titolati e «Elimina la fase» in fondo, rossa, dopo
+   un separatore (vedi rg-action-menu). Accanto resta fuori soltanto un AVVISO, quando c'e' («Fasi
+   doppie nelle altre parti · N», un <a class="rg-button rg-button--secondary">). Tutto a sinistra,
+   niente spinto a destra. */
+.rg-phase-panel__gestures { position: relative; flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: var(--rg-space-2); margin-inline-start: 0; padding-inline-start: calc(var(--rg-space-8) + var(--rg-space-3)); }
+.rg-phase-panel__gestures :is(.rg-button, .rg-icon-button) { min-height: calc(var(--rg-space-8) + var(--rg-space-2)); padding-block: var(--rg-space-2); line-height: var(--rg-line-height-technical); }
+.rg-phase-panel__gestures .rg-icon-button { min-width: calc(var(--rg-space-8) + var(--rg-space-2)); }
+@media (pointer: coarse) {
+  .rg-phase-panel__gestures :is(.rg-button, .rg-icon-button) { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
+  .rg-phase-panel__gestures .rg-icon-button { min-width: calc(var(--rg-space-12) - var(--rg-space-1)); }
+}
 .rg-phase-panel__summary { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rg-space-2) var(--rg-space-6); padding-inline-start: calc(var(--rg-space-8) + var(--rg-space-3)); }
 .rg-phase-panel__summary > .rg-phase-panel__status { margin-inline-start: auto; }
 .rg-phase-panel__document { flex-basis: 100%; min-width: 0; }
@@ -1037,18 +1070,20 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
      otto pixel piu' dentro (1.42.0; valeva gia' per la fascia d'ambito da sola). */
   .rg-phase-panel > .rg-scope-band, .rg-phase-panel > .rg-twin-band { padding-inline: var(--rg-space-4); }
   .rg-phase-panel__department { margin-inline: var(--rg-space-4); }
-  .rg-phase-panel__gestures { justify-content: flex-start; margin-inline-start: 0; }
-  /* I GESTI STANNO NELLA TESTA (proposta 1.58.1). Con flex: none i gesti erano larghi quanto il loro
-     contenuto: due bottoni con testo e «Elimina» fanno ~440 px in una testa di ~310, e la pagina di
-     una fase in un gruppo scorreva di lato a 375 px. Qui si possono stringere fino alla larghezza
-     della testa, e i gruppi dentro vanno a capo (rg-action-group ha gia flex-wrap). Se ci stanno
-     accanto al titolo ci restano, come prima. */
-  .rg-phase-panel__gestures { flex: 0 1 auto; min-width: 0; column-gap: var(--rg-space-4); }
+  /* I GESTI STANNO NELLA TESTA (proposta 1.58.1; rivista nella 1.62.0). Nella 1.58.1 __gestures si
+     stringeva accanto al titolo (flex: 0 1 auto); dalla 1.62.0 e' sempre una riga sua, e qui perde il
+     rientro come le altre zone. Restano della 1.58.1, per il markup a gruppi di bottoni: gruppi che
+     non superano la riga, e nessun filetto fra loro (andando a capo restava appeso a inizio riga). */
+  .rg-phase-panel__gestures { padding-inline-start: 0; column-gap: var(--rg-space-4); }
   .rg-phase-panel__gestures > .rg-action-group { min-width: 0; max-width: 100%; }
-  /* Niente filetto ne rientro fra i gruppi: quando il secondo va a capo, il filetto restava appeso a
-     inizio riga, staccato da cio che separa. Li divide lo spazio: 16 px fra i gruppi contro i 4 dentro
-     un gruppo, o la riga nuova. */
   .rg-phase-panel__gestures > .rg-action-group + .rg-action-group { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; }
+  /* LA TENDINA A TUTTA LARGHEZZA DELLA TESTA (1.62.0). Il menu smette di essere il riferimento della
+     lista (position: static) e lo diventa __gestures (position: relative): la lista va da bordo a bordo
+     della testa, subito sotto il bottone, e a 375 px non esce dalla pagina. Voci da 44 e testo che va
+     a capo invece di allargare la lista. */
+  .rg-phase-panel__gestures .rg-action-menu { position: static; }
+  .rg-phase-panel__gestures .rg-action-menu .rg-action-menu__list { top: auto; right: 0; left: 0; min-width: 0; margin-top: var(--rg-space-1); }
+  .rg-phase-panel__gestures .rg-action-menu__item { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); white-space: normal; }
 }
 
 /* Modal / dialog — overlay con backdrop; shell riusabile (promosso da product-platform, v0.3.0) */
@@ -2569,6 +2604,45 @@ a.rg-icon-button { text-decoration: none; }
 .rg-action-menu__item { display: flex; align-items: center; gap: var(--rg-space-2); width: 100%; min-height: 40px; padding: 0 var(--rg-space-4); color: var(--rg-color-text-primary); background: none; border: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .rg-action-menu__item:hover { text-decoration: underline; text-underline-offset: var(--rg-space-1); }
 .rg-action-menu__item:focus-visible { outline: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-focus); outline-offset: calc(-1 * var(--rg-border-strong)); }
+/* LA TENDINA DEI GESTI (1.62.0) — nata nella testa della fase: dieci gesti a gruppi in bottoni erano
+   una fila di tre righe; Lorenzo: «una tendina Azioni, sotto il titolo e a sinistra». Sei pezzi, tutti
+   facoltativi e additivi; il menu «Altre azioni» di prima non cambia.
+   - --start: la lista si apre allineata a SINISTRA del bottone (di norma a destra, right: 0). Serve a
+     un menu che sta a sinistra della pagina: allineata a destra uscirebbe dallo schermo.
+   - --caret: la freccia in giu' dopo la parola, disegnata dal DS (due filetti, come rg-floor__who: il
+     set non ha un'icona «apri il menu»); a tendina aperta si gira in su. Dice «si apre» anche senza
+     icona davanti.
+   - __group + __heading + __sublist: un GRUPPO di voci col suo titoletto. Il titoletto e' un testo,
+     non un controllo (nessun fondo, nessun hover, non si tabula): maiuscola a 12 in grigio label, come
+     ogni etichetta del DS. La sotto-lista e' una <ul> annidata con aria-labelledby sul titoletto: il
+     lettore di schermo dice «In questa parte, elenco, 3 elementi». Niente role="menu": resta una
+     disclosure, le voci si raggiungono con Tab (vedi «Menu altre azioni» sopra).
+   - __separator: un filetto neutro da bordo a bordo, prima del gruppo distruttivo. E' un <li>
+     aria-hidden: la lista resta fatta solo di voci.
+   - __item--danger: la voce di pericolo, in rosso pericolo con l'icona del cestino e il testo
+     («Elimina la fase»); mai sola, sempre ultima dopo il separatore, sempre con la conferma.
+     Lo stato non dipende dal colore: parola, cestino e posto in fondo lo dicono da soli.
+   - icone: la voce e' flex con gap 8 e l'icona del set e' flex: none a 16, centrata sulla riga.
+   ECCEZIONE DICHIARATA alla regola di questo menu («solo azioni secondarie e non distruttive»): nella
+   tendina dei gesti di un oggetto (la testa della fase) l'eliminazione STA nella tendina, perche'
+   e' il gesto di quell'oggetto e la tendina e' il posto unico dei suoi gesti. Le condizioni: ultima,
+   dopo il separatore, --danger, con icona e testo, con la conferma che nomina l'oggetto. */
+.rg-action-menu--start > .rg-action-menu__list { right: auto; left: 0; }
+.rg-action-menu--caret > .rg-action-menu__trigger::after { content: ""; flex: none; width: var(--rg-space-2); height: var(--rg-space-2); margin-top: calc(-1 * var(--rg-space-1)); margin-inline-start: var(--rg-space-1); border-right: var(--rg-border-strong) var(--rg-border-style) currentColor; border-bottom: var(--rg-border-strong) var(--rg-border-style) currentColor; transform: rotate(45deg); }
+.rg-action-menu--caret[open] > .rg-action-menu__trigger::after { margin-top: var(--rg-space-1); transform: rotate(-135deg); }
+.rg-action-menu__group { display: grid; }
+.rg-action-menu__group + .rg-action-menu__group { margin-top: var(--rg-space-2); }
+.rg-action-menu__heading { display: block; padding: var(--rg-space-2) var(--rg-space-4) var(--rg-space-1); color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xs); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
+.rg-action-menu__sublist { display: grid; margin: 0; padding: 0; list-style: none; }
+.rg-action-menu__separator { height: 0; margin: var(--rg-space-2) 0; border-top: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+.rg-action-menu__item--danger { color: var(--rg-color-danger); }
+.rg-action-menu__item:disabled, .rg-action-menu__item[aria-disabled="true"] { color: var(--rg-color-neutral-400); text-decoration: none; cursor: not-allowed; }
+/* Al telefono una lista non esce mai dalla finestra: al massimo larga quanto la finestra meno il
+   margine della pagina, e le voci vanno a capo invece di allargarla. */
+@media (max-width: 680px) {
+  .rg-action-menu__list { max-width: calc(100vw - 2 * var(--rg-space-4)); }
+  .rg-action-menu__item { white-space: normal; }
+}
 
 /* Azioni in riga di tabella (v1.17.0) — la colonna azioni e stretta quanto il suo contenuto, a destra,
    senza andare a capo. Le azioni ripetute su ogni riga sono a sola icona con suggerimento: con il

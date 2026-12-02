@@ -55,3 +55,11 @@ in una finestra sua (nella components library stanno dentro iframe da 820 e da 3
 - [`rg-floor-pressatura.html`](rg-floor-pressatura.html) — (1.60.0) la pressatura **compatta** con tutto quello che ha la pagina vera (disegno della pressa, quattro righe, misure); da guardare a 375 × 812, 820 × 1180 e 1180 × 820 (due colonne). Lo script in fondo è quello di `rg-floor-fold`.
 
 `rg-floor-prodotto.svg` è il segnaposto della foto del prodotto, non un'icona del set.
+
+## La testa della fase (1.62.0)
+
+[`rg-phase-head.html`](rg-phase-head.html) — la testa del blocco della fase con la tendina «Azioni» **aperta**
+(`rg-action-menu--start --caret`, voci a gruppi titolati, «Elimina la fase» in fondo) e accanto l'avviso delle
+fasi doppie. Senza CSS locale: va aperta a 1150 e 375 px (la components library la mostra in un iframe da
+telefono, tavola 80), perché sotto i 680 px la lista si apre larga quanto la testa e la soglia dipende dal
+viewport.

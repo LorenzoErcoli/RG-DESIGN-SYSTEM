@@ -7,7 +7,7 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
-## 1.63.0 — proposta (ramo `tablet-ricamo-163`, non rilasciata)
+## 1.63.0 — 2026-12-02
 
 **Minor.** Il **ricamo** sul tablet di reparto (bozza approvata da Lorenzo il 01/12, schermata 3). Nessun
 token nuovo, nessuna classe tolta o rinominata, nessun cambio d'aspetto per chi non usa le classi nuove.

@@ -1,4 +1,4 @@
-# Floor (la schermata del tablet di reparto) — proposta 1.59.0, compatta 1.60.0
+# Floor (la schermata del tablet di reparto) — proposta 1.59.0, compatta 1.60.0, ricamo 1.62.0
 
 ## Scopo
 
@@ -12,7 +12,9 @@ Quattro pezzi in colonna:
    di chi lavora («Marco ▾»), che porta a [«Chi sei?»](floor-who.md);
 2. **la testa del prodotto**: foto da 88 px ([`rg-thumb`](thumb.md) ingrandita), titolo grande, una riga piccola;
 3. **il corpo**: i blocchi del lavoro ([prima/dopo](floor-neighbors.md), [righe da cambiare](floor-setting.md),
-   [righe della scheda](floor-card.md), [dati chiusi](floor-locked.md));
+   [righe della scheda](floor-card.md), [dati chiusi](floor-locked.md); nel ricamo, da 1.62.0, il
+   [contatore](floor-timer.md), le [regolazioni di tutta la fase](floor-specs.md) e i [fili a intervalli di
+   stop](floor-runs.md));
 4. **la barra delle azioni**, ferma in **fondo** alla finestra: l'azione principale larga («Fatta») e una o due
    secondarie strette («Problema», «Pausa»).
 
@@ -80,10 +82,33 @@ Nessuna variante della schermata. Gli elementi:
 - **Il nome di chi lavora** è un collegamento a «Chi sei?», non un menu: un testo nascosto davanti dice «Chi
   lavora:». Un nome lungo si tronca con i puntini (il bottone non supera metà barra).
 - **Senza barra delle azioni** («Chi sei?») la schermata non riserva niente in fondo.
-- **Icone.** `conferma` per «Fatta», `avviso` per «Problema», `indietro` per il ritorno. **Mancano nel set**
-  (rg-icons) la **pausa** e il **lucchetto**: «Pausa» va per ora col solo testo; vedi [icons](icons.md).
+- **Icone.** `conferma` per «Fatta» (e «Fine ricamo»), `avviso` per «Problema», `indietro` per il ritorno,
+  `documento` per la scheda macchina. **Mancano nel set** (rg-icons) la **pausa**, **inizia/riprendi** e il
+  **lucchetto**: «Pausa», «Inizia ricamo» e «Riprendi» vanno per ora col solo testo; vedi [icons](icons.md).
 - **Non è una pagina d'ufficio.** Al computer la piattaforma resta com'è; quello che l'ufficio vede dei cambi
   del reparto è il [foglio dei cambi](change-sheet.md) e l'[avviso nel prodotto](change-notice.md).
+
+### Il ricamo (proposta 1.62.0)
+
+La schermata del ricamo (bozza approvata da Lorenzo il 01/12, schermata 3) è la stessa schermata, con tre
+blocchi suoi nel corpo:
+
+- in `rg-floor__context`: il [contatore](floor-timer.md) (`rg-floor-timer`: da iniziare, in corso, in pausa,
+  finito) e le [regolazioni di tutta la fase](floor-specs.md) (`rg-floor-specs`: ago, timing, movimento,
+  tensioni, «Cambia», scheda macchina in PDF);
+- in `rg-floor__work`: i [fili a intervalli di stop](floor-runs.md) (`rg-floor-runs`): una riga per tratto,
+  ogni riga si apre sui suoi stop, ogni stop sui suoi valori e «Cambia» (si corregge **stop per stop**).
+
+La barra delle azioni cambia con lo stato del ricamo, **senza classi nuove**: da iniziare «Problema · Inizia
+ricamo»; in corso «Problema · Pausa · Fine ricamo»; in pausa «Problema · Riprendi · Fine ricamo» (Riprendi al
+posto di Pausa, `rg-button--secondary`); finito «Problema · Tutte le fasi». «Fine ricamo» è la «Fatta» del
+ricamo. I frammenti esatti in [floor-timer](floor-timer.md).
+
+Misurato con `examples/rg-floor-ricamo.html` (31 stop in 10 righe, aperti il tratto 21 – 22 e lo stop 22), in
+Chrome: telefono 375 × 812 **1387 px** (1,71 schermate), tablet verticale 820 × 1180 **1655** (1,40), tablet
+orizzontale 1180 × 820 **1377** (1,68; due colonne: contatore e regolazioni a sinistra, i fili a destra). Con
+tutte le righe chiuse: 1056, 1295, 1018. Nessuno sforamento in larghezza; bersagli: al telefono nessuno sotto
+44, sul tablet nessuno sotto 56.
 
 ### Dentro l'app-shell della piattaforma
 
@@ -162,4 +187,5 @@ chiudono al caricamento i riquadri che il DS vuole chiusi a quella larghezza.
 
 Le pagine intere: `examples/rg-floor-pressatura.html` (la pressatura compatta, con tutto: si guarda a 375, 820
 e 1180), `examples/rg-floor.html` (Pressatura, 1.59.0), `examples/rg-floor-chi-sei.html`,
-`examples/rg-floor-tre-azioni.html` (tre azioni e una card in modifica).
+`examples/rg-floor-tre-azioni.html` (tre azioni e una card in modifica), `examples/rg-floor-ricamo.html` (il
+ricamo, 1.62.0: `?stato=inizio`, `?stato=pausa`, `?stato=fine`, `?stato=cambia`).

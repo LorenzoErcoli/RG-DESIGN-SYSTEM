@@ -7,6 +7,37 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.66.0 — 2026-12-02 (proposta, ramo `tablet-vale-per`)
+
+**Minor.** Due componenti nuovi della famiglia `rg-floor*` (tablet di reparto). Nessun token nuovo, nessuna
+classe tolta o rinominata, nessun cambio d'aspetto per chi non usa le classi nuove.
+
+### Nuovo
+
+- `rg-floor-scope` — **«Questi valori valgono per»**, in fondo a `rg-floor__work`. Era una `rg-floor-setting`
+  uguale alle altre; Lorenzo, 02/12: «lo metterei in fondo e lo renderei un po' più diverso, soprattutto se
+  attivo». Non attivo: una **riga** (filetto nero da 2, niente riquadro). `--active`: **blocco pieno nero**,
+  valore a 36 (28 al telefono) con l'icona `conferma` in un tondo bianco; il bottone di solo contorno bianco,
+  fuoco bianco. Elementi `__label`, `__value`, `__note`, `__action` (il contenitore del bottone; nota e azione
+  possono mancare). Nero e non ambra (`--rg-color-scope`): il perché in
+  [floor-scope](components/floor-scope.md).
+- `rg-floor-choice` — una scelta fra **2 o 3 opzioni** a bottoni grandi dentro `rg-floor-card__fields`, al posto
+  della tendina («Automatica | Manuale»). `<fieldset>` di radio nativi, niente script, alta 64, riga intera. La
+  scelta è nera piena con l'anello pieno al posto del tondo vuoto ([floor-choice](components/floor-choice.md)).
+
+### Misurato
+
+In Chrome su `examples/rg-floor-scope.html` a 375, 820, 1024 e 1180 px (e 320 per la larghezza): nessuno
+sforamento. Blocco spento 98 px a 375 e 88 sul tablet, attivo 188 e 196. Bottone: 44 spento e 48 attivo al
+telefono, 56 sul tablet. Opzioni alte 64 ovunque. Fuoco da tastiera visto: bianco sul nero, nero staccato di 2
+sull'opzione. I colori forzati non sono stati provati.
+
+### Compatibilità
+
+**Nessun intervento obbligatorio.** Per adottarli: spostare il blocco «valgono per» in fondo a `rg-floor__work`
+col markup di [floor-scope](components/floor-scope.md#struttura), e nelle card in modifica usare il `<fieldset>`
+dove le opzioni sono 2 o 3 e il vuoto non è un valore.
+
 ## 1.65.0 — 2026-12-02
 
 **Minor.** Una classe nuova, `rg-phase-panel__menu`: lo slot della tendina «Azioni» nell'**angolo in alto a

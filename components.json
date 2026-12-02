@@ -2,7 +2,7 @@
   "$schema": "./components.schema.json",
   "schemaVersion": "1.0",
   "dsName": "RG Design System",
-  "dsVersion": "1.65.0",
+  "dsVersion": "1.66.0",
   "generated": "2026-10-22",
   "note": "Registro macchina-leggibile dei componenti RG. Fonte di verita per il MATCH dell'agente design-system e per i sistemi chiamanti. Aggiornato a ogni componente creato o modificato. Regola: se un componente esiste qui, non ricrearlo; estendine le varianti.",
   "appLocalPolicy": "Il prefisso rg- appartiene al DS e a nessun altro. Un componente app-local non si dichiara come eccezione: si chiama con un prefisso proprio (app-, o il nome del dominio) nel CSS locale del prodotto. La regola e verificabile con un grep, non richiede di consultare questo file, e non ha stati intermedi. Da 1.1.0 appLocalExceptions e vuota di proposito e non va ripopolata: se una classe merita il prefisso rg-, merita di stare nel DS.",
@@ -7316,7 +7316,8 @@
           "rg-topbar",
           "rg-floor-timer",
           "rg-floor-specs",
-          "rg-floor-runs"
+          "rg-floor-runs",
+          "rg-floor-scope"
         ]
       },
       "variants": [
@@ -7326,7 +7327,8 @@
         "con o senza __back",
         "due colonne da 1024 px (tablet orizzontale): __context a sinistra 5/12, __work a destra 7/12",
         "telefono compatto (1.60.0): barra nera 48 che scorre via, azioni 65, secondaria con icona = icona sopra la parola",
-        "ricamo (1.63.0): rg-floor-timer e rg-floor-specs in __context, rg-floor-runs in __work; barra per stato: Inizia ricamo / Pausa · Fine ricamo / Riprendi · Fine ricamo"
+        "ricamo (1.63.0): rg-floor-timer e rg-floor-specs in __context, rg-floor-runs in __work; barra per stato: Inizia ricamo / Pausa · Fine ricamo / Riprendi · Fine ricamo",
+        "per cosa valgono i valori (1.66.0): rg-floor-scope ultimo in __work"
       ],
       "states": [
         "default",
@@ -7552,7 +7554,7 @@
       "doc": "components/floor-setting.md",
       "specimenAnchor": "floor-setting",
       "snippet": "<div class=\"rg-floor-settings\"><div class=\"rg-floor-setting\"><p class=\"rg-floor-setting__label\" id=\"set-scopo\">Scopo</p><p class=\"rg-floor-setting__value\">rimozione garze</p><a class=\"rg-button rg-button--secondary rg-floor-setting__change\" href=\"#\" aria-describedby=\"set-scopo\">Cambia</a></div></div>",
-      "notes": "PROPOSTA 1.59.0. Filetto nero: si cambia qui. Griglia label/value a sinistra, change a destra (alto 56). Solo valori brevi a parole; un numero con unita va in rg-floor-card. Cambia apre una scelta a bottoni grandi, non un select in riga. aria-describedby verso l'etichetta. 1.60.0: due colonne anche al telefono; al telefono e in rg-floor__context (>= 1024) aree «label change» / «value value», Cambia 44 al telefono a 14: 176 -> 77 a 375. 1.60.0: __note («calcolato» / «scritto a mano», tondo grigio 16, 14 al telefono) dentro __value; dentro rg-floor-fold__content la riga perde bordo e fondo e prende un filetto sopra.",
+      "notes": "PROPOSTA 1.59.0. Filetto nero: si cambia qui. Griglia label/value a sinistra, change a destra (alto 56). Solo valori brevi a parole; un numero con unita va in rg-floor-card. Cambia apre una scelta a bottoni grandi, non un select in riga. aria-describedby verso l'etichetta. 1.60.0: due colonne anche al telefono; al telefono e in rg-floor__context (>= 1024) aree «label change» / «value value», Cambia 44 al telefono a 14: 176 -> 77 a 375. 1.60.0: __note («calcolato» / «scritto a mano», tondo grigio 16, 14 al telefono) dentro __value; dentro rg-floor-fold__content la riga perde bordo e fondo e prende un filetto sopra. 1.66.0: l'ambito (Questi valori valgono per) non e piu una setting, e rg-floor-scope.",
       "keywords": [
         "scopo",
         "pressa",
@@ -7615,7 +7617,8 @@
           "rg-side-mark",
           "rg-side-mark--davanti",
           "rg-side-mark--dietro",
-          "rg-side-mark--entrambi"
+          "rg-side-mark--entrambi",
+          "rg-floor-choice"
         ]
       },
       "variants": [
@@ -7626,7 +7629,8 @@
         "--todo (da compilare: filetto d'avviso + __alert, azione principale)",
         "--editing (campi da 64, testo 20, Annulla/Salva)",
         "con il lato del pezzo in testa (rg-floor-card__side + rg-side-mark)",
-        "testa compatta (__head con titolo, lato e __change a destra) — da 1.60.0"
+        "testa compatta (__head con titolo, lato e __change a destra) — da 1.60.0",
+        "--editing con una scelta a bottoni grandi (rg-floor-choice) — da 1.66.0"
       ],
       "states": [
         "default",
@@ -7702,7 +7706,8 @@
         "compact"
       ],
       "variantsSince": {
-        "testa compatta (__head con titolo, lato e __change a destra) — da 1.60.0": "1.60.0"
+        "testa compatta (__head con titolo, lato e __change a destra) — da 1.60.0": "1.60.0",
+        "--editing con una scelta a bottoni grandi (rg-floor-choice) — da 1.66.0": "1.66.0"
       }
     },
     {
@@ -8320,6 +8325,187 @@
         "cambia",
         "cambiato",
         "stop per stop"
+      ]
+    },
+    {
+      "id": "floor-scope",
+      "title": "Floor scope — per cosa valgono questi valori",
+      "role": "Sul tablet di reparto, in fondo a rg-floor__work: dice se i valori della fase valgono solo per la parte o per tutto il prodotto, col gesto per cambiare. Non attivo: riga aperta con filetto nero da 2 px. Attivo: blocco pieno nero, valore a 36 con l'icona conferma in un tondo bianco.",
+      "status": "beta",
+      "since": "1.66.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-floor-scope",
+        "variants": [
+          "rg-floor-scope--active"
+        ],
+        "elements": [
+          "rg-floor-scope__label",
+          "rg-floor-scope__value",
+          "rg-floor-scope__note",
+          "rg-floor-scope__action"
+        ],
+        "related": [
+          "rg-floor__work",
+          "rg-button",
+          "rg-button--secondary",
+          "rg-icon"
+        ]
+      },
+      "variants": [
+        "non attivo (riga, Solo Tomaia)",
+        "--active (blocco pieno nero, Tutto il prodotto)",
+        "senza nota",
+        "senza azione"
+      ],
+      "states": [
+        "default",
+        "active",
+        "hover/focus del bottone (fuoco bianco sul nero)",
+        "bottone disabled",
+        "telefono <= 680 px",
+        "tablet orizzontale (in fondo alla colonna di destra)"
+      ],
+      "tokens": [
+        "--rg-color-black",
+        "--rg-color-white",
+        "--rg-color-neutral-200",
+        "--rg-color-neutral-400",
+        "--rg-color-neutral-600",
+        "--rg-color-border-strong",
+        "--rg-color-text-label",
+        "--rg-color-text-secondary",
+        "--rg-font-identity",
+        "--rg-font-size-xs",
+        "--rg-font-size-sm",
+        "--rg-font-size-md",
+        "--rg-font-size-lg",
+        "--rg-font-size-xl",
+        "--rg-font-size-2xl",
+        "--rg-space-1",
+        "--rg-space-2",
+        "--rg-space-3",
+        "--rg-space-4",
+        "--rg-space-6",
+        "--rg-space-8",
+        "--rg-space-12",
+        "--rg-radius-md",
+        "--rg-border-hairline",
+        "--rg-border-strong",
+        "--rg-border-style",
+        "--rg-letter-label",
+        "--rg-weight-medium",
+        "--rg-weight-bold"
+      ],
+      "doc": "components/floor-scope.md",
+      "specimenAnchor": "floor-scope",
+      "snippet": "<section class=\"rg-floor-scope rg-floor-scope--active\" aria-labelledby=\"vale-per vale-per-valore\"><p class=\"rg-floor-scope__label\" id=\"vale-per\">Questi valori valgono per</p><p class=\"rg-floor-scope__value\" id=\"vale-per-valore\"><svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"icons/rg-icons.svg#rg-icon-conferma\"></use></svg>Tutto il prodotto</p><p class=\"rg-floor-scope__note\">Una fase sola con tutte le parti dentro</p><form class=\"rg-floor-scope__action\" method=\"post\" action=\"#\"><button class=\"rg-button rg-button--secondary\" type=\"submit\" aria-describedby=\"vale-per\">Solo Tomaia</button></form></section>",
+      "notes": "PROPOSTA 1.66.0. Ultimo figlio di rg-floor__work, uno per schermata. __action e il contenitore (form o div) di UN rg-button, non il bottone; puo mancare, come la nota. Icona conferma nel valore solo in --active. Sul nero il bottone diventa di solo contorno bianco qualunque variante porti (niente --danger). Nero e non --rg-color-scope (ambra): sul tablet il colore e solo per cio che e cambiato o manca e l'ambra sta a 10 gradi dal giallo del cambiato. Non e un parametro: per quelli rg-floor-setting.",
+      "keywords": [
+        "ambito",
+        "scope",
+        "vale per",
+        "valgono per",
+        "questi valori valgono per",
+        "tutto il prodotto",
+        "solo questa parte",
+        "solo tomaia",
+        "parte",
+        "prodotto intero",
+        "fase unica",
+        "attivo",
+        "blocco nero",
+        "tablet",
+        "reparto",
+        "applies to",
+        "whole product"
+      ]
+    },
+    {
+      "id": "floor-choice",
+      "title": "Floor choice — una scelta a bottoni grandi",
+      "role": "Sul tablet di reparto, dentro rg-floor-card__fields in modifica, una scelta fra 2-3 opzioni a bottoni grandi (radio nativi) al posto della tendina: Automatica | Manuale.",
+      "status": "beta",
+      "since": "1.66.0",
+      "kind": "component",
+      "classes": {
+        "base": "rg-floor-choice",
+        "variants": [],
+        "elements": [
+          "rg-floor-choice__options",
+          "rg-floor-choice__option"
+        ],
+        "related": [
+          "rg-floor-card__fields",
+          "rg-floor-card--editing",
+          "rg-select",
+          "rg-segmented",
+          "rg-choice"
+        ]
+      },
+      "variants": [
+        "due opzioni",
+        "tre opzioni (al telefono di solito 2 + 1)",
+        "nessuna scelta"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "checked",
+        "focus-visible",
+        "disabled"
+      ],
+      "tokens": [
+        "--rg-color-black",
+        "--rg-color-white",
+        "--rg-color-neutral-50",
+        "--rg-color-surface",
+        "--rg-color-surface-raised",
+        "--rg-color-border-strong",
+        "--rg-color-border-medium",
+        "--rg-color-text-primary",
+        "--rg-color-text-secondary",
+        "--rg-color-text-label",
+        "--rg-color-focus",
+        "--rg-font-identity",
+        "--rg-font-body",
+        "--rg-font-size-md",
+        "--rg-font-size-lg",
+        "--rg-space-1",
+        "--rg-space-2",
+        "--rg-space-3",
+        "--rg-space-4",
+        "--rg-space-6",
+        "--rg-space-16",
+        "--rg-radius-md",
+        "--rg-border-hairline",
+        "--rg-border-strong",
+        "--rg-border-style",
+        "--rg-weight-regular",
+        "--rg-weight-bold"
+      ],
+      "doc": "components/floor-choice.md",
+      "specimenAnchor": "floor-choice",
+      "snippet": "<fieldset class=\"rg-floor-choice\"><legend>Sabbiatura</legend><div class=\"rg-floor-choice__options\"><label class=\"rg-floor-choice__option\"><input type=\"radio\" name=\"sabbiatura\" value=\"automatica\" checked><span>Automatica</span></label><label class=\"rg-floor-choice__option\"><input type=\"radio\" name=\"sabbiatura\" value=\"manuale\"><span>Manuale</span></label></div></fieldset>",
+      "notes": "PROPOSTA 1.66.0. fieldset + legend + radio nativi ridisegnati con i soli bordi (tondo vuoto / anello pieno). grid-column 1 / -1: prima o dopo i campi a colonna. Alta 64 come gli input. Scelta = campitura nera + anello; il peso non cambia (niente salti di riga). flex 1 1 0 con min-width min-content: larghe uguali finche ci stanno, poi a capo. Da 4 opzioni rg-select. Un radio non si deseleziona: se vuoto deve restare possibile, rg-select. Richiede :has().",
+      "keywords": [
+        "scelta",
+        "bottoni grandi",
+        "radio",
+        "fieldset",
+        "opzioni",
+        "automatica",
+        "manuale",
+        "tendina",
+        "select",
+        "segmented",
+        "interruttore",
+        "tablet",
+        "reparto",
+        "in modifica",
+        "choice",
+        "big buttons",
+        "toggle"
       ]
     },
     {

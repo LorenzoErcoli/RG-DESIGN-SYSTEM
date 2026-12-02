@@ -45,7 +45,7 @@ Nessuna variante della schermata. Gli elementi:
 | `rg-floor__heading` | `rg-floor__title` (28 grassetto, è l'`<h1>` della pagina) e `rg-floor__meta` (16, grigio). |
 | `rg-floor__body` | Il corpo: una colonna con 16 px fra i blocchi (12 al telefono). |
 | `rg-floor__context` | (1.60.0) Dentro il corpo: quello che sta **intorno** al lavoro — prima/dopo, scelte, disegno della pressa, misure. Da 1024 px è la colonna di sinistra (5/12); sotto non esiste per l'impaginazione (`display: contents`). |
-| `rg-floor__work` | (1.60.0) Dentro il corpo, dopo `__context`: **il lavoro**, le card delle righe. Da 1024 px è la colonna di destra (7/12). |
+| `rg-floor__work` | (1.60.0) Dentro il corpo, dopo `__context`: **il lavoro**, le card delle righe; in fondo, da 1.66.0, [per cosa valgono i valori](floor-scope.md). Da 1024 px è la colonna di destra (7/12). |
 | `rg-floor__actions` | La barra delle azioni, `position: fixed` in fondo. Dentro solo `rg-button`. |
 | `rg-floor__main` | Sul `rg-button` principale (di norma `rg-button--primary`): prende lo spazio che resta, testo 28 grassetto. |
 
@@ -170,7 +170,7 @@ stesso, pagina 375.
       <!-- rg-floor-neighbors, rg-floor-settings, il disegno (rg-floor-card rg-floor-fold), le misure (rg-floor-locked rg-floor-fold) -->
     </div>
     <div class="rg-floor__work">
-      <!-- una rg-floor-card per riga della scheda -->
+      <!-- una rg-floor-card per riga della scheda; ultimo, rg-floor-scope -->
     </div>
   </main>
 

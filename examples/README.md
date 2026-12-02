@@ -54,6 +54,7 @@ in una finestra sua (nella components library stanno dentro iframe da 820 e da 3
 - [`rg-floor-appshell.html`](rg-floor-appshell.html) — la stessa Pressatura dentro `rg-appshell`, come la serve la piattaforma.
 - [`rg-floor-pressatura.html`](rg-floor-pressatura.html) — (1.60.0) la pressatura **compatta** con tutto quello che ha la pagina vera (disegno della pressa, quattro righe, misure); da guardare a 375 × 812, 820 × 1180 e 1180 × 820 (due colonne). Lo script in fondo è quello di `rg-floor-fold`.
 - [`rg-floor-ricamo.html`](rg-floor-ricamo.html) — (1.63.0; icone `inizia` e `pausa` nella barra da 1.64.0) il **ricamo** sul tablet: contatore (`rg-floor-timer`), regolazioni di tutta la fase (`rg-floor-specs`), fili a intervalli di stop (`rg-floor-runs`, 31 stop in 10 righe). Stati con `?stato=inizio`, `?stato=pausa`, `?stato=fine`, e `?stato=cambia` per lo stop 22 in modifica: lo script in fondo serve solo alla pagina d'esempio e prende il markup dai `<template>`.
+- [`rg-floor-scope.html`](rg-floor-scope.html) — (1.66.0) per cosa valgono i valori (`rg-floor-scope`), in fondo a una pressatura: attivo; `?stato=parte` non attivo; `?stato=cambia` la prima riga in modifica con le scelte a bottoni grandi (`rg-floor-choice`). Da guardare a 375 × 812, 820 × 1180, 1024 × 768 e 1180 × 820; lo script in fondo serve solo alla pagina d'esempio.
 
 `rg-floor-prodotto.svg` è il segnaposto della foto del prodotto, non un'icona del set.
 

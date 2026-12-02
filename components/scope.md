@@ -54,6 +54,9 @@ questo no — perché in fotocopia il verde (75% di grigio) e l'ambra (69%) sono
 Nessuno stato: non è interattivo, non ha hover né focus. Chi deve essere cliccabile è la riga, non
 il timbro.
 
+Sul **tablet di reparto** la stessa dichiarazione è [`rg-floor-scope`](floor-scope.md) (1.66.0), nera piena e non
+ambra: lì il colore è solo per ciò che è cambiato o manca, e l'ambra sta troppo vicina al giallo del cambiato.
+
 ## Il colore: `--rg-color-scope`
 
 Tre stesure. La prima era **nera**. Giudizio dal campo: *«rendila più evidente, magari in rosso? o

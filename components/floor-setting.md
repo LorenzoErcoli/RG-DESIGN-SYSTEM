@@ -21,6 +21,7 @@ Nessuna.
 
 ## Uso e limiti
 
+- **Non per l'ambito** («Questi valori valgono per»): da 1.66.0 è [`rg-floor-scope`](floor-scope.md), in fondo.
 - **Solo valori brevi, a parole.** Un numero con l'unità sta in una [riga della scheda](floor-card.md).
 - **«Cambia» apre la scelta** (una pagina o un pannello con le opzioni grandi), non un `<select>` in riga: al
   dito una tendina nativa con dieci voci è peggio di dieci bottoni.

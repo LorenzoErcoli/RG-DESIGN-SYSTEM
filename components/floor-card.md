@@ -50,7 +50,8 @@ Stati del **singolo valore** (`rg-floor-card__value`):
 - **Cambiato e vuoto non si sommano**: un valore che il reparto ha **svuotato** è cambiato, e si scrive «era
   <del>180</del>» con il trattino al posto del numero (le due classi insieme).
 - **In modifica** i campi numerici sono `rg-input rg-input--numeric` (mono, a destra) con `inputmode="decimal"`;
-  l'unità va nel [campo con unità](forms.md) (`rg-field-with-unit`); le scelte sono `rg-select`. «Salva» è
+  l'unità va nel [campo con unità](forms.md) (`rg-field-with-unit`); le scelte sono `rg-select` o, da 1.66.0, se
+  le opzioni sono 2 o 3, [`rg-floor-choice`](floor-choice.md) (bottoni grandi, riga intera). «Salva» è
   l'ultimo, a destra, come «Fatta» nella barra.
 - **Una card in modifica per volta**: il filetto da 2 px dice quale. La barra delle azioni in fondo resta;
   cosa fa «Fatta» con una card aperta lo decide l'app.

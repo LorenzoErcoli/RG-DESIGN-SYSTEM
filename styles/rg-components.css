@@ -3670,7 +3670,9 @@ a.rg-icon-button { text-decoration: none; }
    3) FONDO NEUTRO, COLORE SOLO PER CIO CHE E CAMBIATO O MANCA. Il giallo del cambiato (rg-changed, col
       token --rg-color-changed) e il filetto d'avviso di «da compilare». Nient'altro e colorato.
    4) TRE LINEE, TRE SIGNIFICATI. Filetto NERO = si cambia qui (rg-floor-setting, rg-floor-card); filetto
-      GRIGIO = si legge (rg-floor-neighbors); TRATTEGGIO = scritto altrove, chiuso (rg-floor-locked).
+      GRIGIO = si legge (rg-floor-neighbors); TRATTEGGIO = scritto altrove, chiuso (rg-floor-locked). Le
+      tre linee sono CONTORNI; una riga sola da 2 px, larga quanto la colonna (rg-floor-scope, 1.66.0), non e
+      la quarta: non chiude un riquadro, dice per cosa vale tutto quello che le sta sopra.
    Nome: «floor» come shop floor, il reparto produttivo. rg-dept-* resta il segno del reparto (fascia,
    tessera), che e un'altra cosa. */
 
@@ -3880,6 +3882,33 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
   .rg-floor-card__value > .rg-changed__was { margin-top: 0; font-size: var(--rg-font-size-sm); }
   .rg-floor-card__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rg-floor-card__actions > .rg-button { font-size: var(--rg-font-size-md); }
+}
+
+/* ── UNA SCELTA A BOTTONI GRANDI: rg-floor-choice (proposta 1.66.0) ─────────────────────────────────
+   Dentro rg-floor-card__fields, in modifica, al posto della tendina quando le opzioni sono 2 o 3
+   («Automatica | Manuale»): due tocchi (apri, scegli) diventano uno e le opzioni si vedono tutte. E un
+   fieldset di radio NATIVI, senza script: le frecce scelgono, un solo Tab per il gruppo, il valore parte
+   col form. Occupa tutta la riga della griglia (messa in mezzo a campi a colonna lascia un buco: sta prima
+   o dopo). Alta come gli input (64); tutta l'area si tocca.
+   LA SCELTA ATTIVA si dice due volte: campitura nera e ANELLO pieno al posto del tondo vuoto. Il peso NO:
+   tutte le opzioni sono in grassetto, se no scegliendo cambierebbero di larghezza e di riga. Il tondo e il radio stesso, ridisegnato con i soli bordi: con i colori forzati, dove la campitura
+   sparisce, resta. NON E rg-segmented (34 px, scelta di vista, aria-pressed) ne rg-choice (16 px).
+   flex 1 1 0 con min-width min-content: le opzioni sono larghe uguali finche le parole ci stanno intere, e
+   vanno a capo quando non ci stanno; nessuna parola si spezza. */
+.rg-floor-choice { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 0; border: 0; }
+.rg-floor-choice > legend { margin: 0 0 var(--rg-space-2); padding: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-body); font-size: var(--rg-font-size-md); font-weight: var(--rg-weight-regular); }
+.rg-floor-choice__options { display: flex; flex-wrap: wrap; gap: var(--rg-space-2); }
+.rg-floor-choice__option { display: flex; flex: 1 1 0; align-items: center; justify-content: center; gap: var(--rg-space-3); min-width: min-content; min-height: var(--rg-space-16); padding: var(--rg-space-1) var(--rg-space-4); color: var(--rg-color-text-primary); background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-strong); border-radius: var(--rg-radius-md); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-heading); cursor: pointer; }
+.rg-floor-choice__option:hover { background: var(--rg-color-neutral-50); }
+.rg-floor-choice__option > input { flex: none; appearance: none; width: var(--rg-space-6); height: var(--rg-space-6); margin: 0; background: transparent; border: var(--rg-border-strong) var(--rg-border-style) currentColor; border-radius: 50%; cursor: inherit; }
+.rg-floor-choice__option > input:checked { border-width: var(--rg-space-2); }
+.rg-floor-choice__option:has(> input:checked) { color: var(--rg-color-white); background: var(--rg-color-black); }
+/* Il fuoco e dell'OPZIONE intera, non del tondo: nero, staccato di 2 px, cosi si vede anche sul nero. */
+.rg-floor-choice__option > input:focus-visible { outline: none; }
+.rg-floor-choice__option:has(> input:focus-visible) { outline: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-focus); outline-offset: var(--rg-border-strong); }
+.rg-floor-choice__option:has(> input:disabled) { color: var(--rg-color-text-secondary); background: var(--rg-color-surface); border-color: var(--rg-color-border-medium); cursor: not-allowed; }
+@media (max-width: 680px) {
+  .rg-floor-choice__option { gap: var(--rg-space-2); padding-inline: var(--rg-space-3); font-size: var(--rg-font-size-md); }
 }
 
 /* ── IL LATO DEL PEZZO: rg-side-mark (proposta 1.59.0) ─────────────────────────────────────────────
@@ -4158,6 +4187,57 @@ details[open] > .rg-floor-runs__row::after { content: "\2212"; content: "\2212" 
   .rg-floor-runs__unit { font-size: var(--rg-font-size-xs); }
   .rg-floor-runs__change { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); padding-inline: var(--rg-space-4); font-size: var(--rg-font-size-sm); }
   .rg-floor-runs__detail > .rg-floor-card--editing { padding: var(--rg-space-2); }
+}
+
+/* ── PER COSA VALGONO QUESTI VALORI: rg-floor-scope (proposta 1.66.0) ───────────────────────────────
+   In fondo a rg-floor__work, dopo le card e dopo «Aggiungi pressata»: «Questi valori valgono per» solo la
+   parte o tutto il prodotto. Era una rg-floor-setting uguale alle altre, in alto: «lo metterei in fondo e lo
+   renderei un po' piu diverso, soprattutto se attivo» (Lorenzo, 02/12). Non e un parametro della fase: e
+   una dichiarazione su TUTTO quello che sta sopra, e le due figure lo dicono.
+   - NON ATTIVO = RIGA, non riquadro: niente fondo ne contorno, un filetto nero da 2 px largo quanto la
+     colonna e il doppio dell'aria sopra. Setting e card sono riquadri: questo chiude l'elenco.
+   - --active = BLOCCO PIENO NERO, valore a 36 (28 al telefono) con l'icona «conferma» in un TONDO BIANCO.
+     Non si confonde con rg-side-mark--davanti (nero ma piccolo, maiuscolo, largo quanto la parola) ne con
+     «Fatta» (un bottone in una barra bianca, testo centrato, icona senza tondo): qui il testo sta a
+     sinistra, con l'etichetta sopra e la nota sotto, e il blocco e largo quanto la colonna.
+   PERCHE NERO E NON AMBRA. In ufficio «tutto il prodotto» e rg-scope-band (--rg-color-scope). Sul tablet
+   vale la regola 3 della famiglia (colore solo per cio che e cambiato o manca) e l'ambra sta a 10° di tinta
+   dal giallo del cambiato: due gialli con due significati nella stessa schermata. Stessa dichiarazione,
+   stessa parola, figura piena invece di tinta.
+   __action e la <form> (o un <div> con un link) che contiene UN rg-button; puo mancare, e puo mancare la
+   nota. Sul nero il bottone diventa di solo contorno bianco, qualunque variante porti: il soggetto e il
+   valore, il gesto per tornare indietro gli sta sotto. */
+.rg-floor-scope { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(50%); grid-template-areas: "label action" "value action" "note action"; align-items: center; column-gap: var(--rg-space-4); min-width: 0; margin: var(--rg-space-4) 0 0; padding: var(--rg-space-4) 0 0; border-top: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-border-strong); }
+.rg-floor-scope__label { grid-area: label; margin: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
+.rg-floor-scope__value { grid-area: value; display: flex; align-items: center; gap: var(--rg-space-3); min-width: 0; margin: 0; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-heading); overflow-wrap: anywhere; }
+.rg-floor-scope__value > .rg-icon { --rg-icon-size: var(--rg-space-6); }
+.rg-floor-scope__note { grid-area: note; margin: var(--rg-space-1) 0 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); }
+.rg-floor-scope__action { grid-area: action; display: grid; min-width: 0; margin: 0; }
+.rg-floor-scope__action > .rg-button { min-height: calc(var(--rg-space-12) + var(--rg-space-2)); padding-inline: var(--rg-space-6); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-heading); }
+/* ATTIVO: il bordo da 2 px, nero sul nero, e per i colori forzati, dove la campitura sparisce. */
+.rg-floor-scope--active { grid-template-areas: "label label" "value value" "note action"; padding: var(--rg-space-6); color: var(--rg-color-white); background: var(--rg-color-black); border: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-black); border-radius: var(--rg-radius-md); }
+.rg-floor-scope--active .rg-floor-scope__label, .rg-floor-scope--active .rg-floor-scope__note { color: var(--rg-color-neutral-200); }
+.rg-floor-scope--active .rg-floor-scope__value { gap: var(--rg-space-4); margin-top: var(--rg-space-2); font-size: var(--rg-font-size-2xl); line-height: var(--rg-line-height-tight); }
+.rg-floor-scope--active .rg-floor-scope__value > .rg-icon { --rg-icon-size: var(--rg-space-12); padding: var(--rg-space-2); color: var(--rg-color-black); background: var(--rg-color-white); border-radius: 50%; }
+.rg-floor-scope--active .rg-floor-scope__note { margin-top: var(--rg-space-3); }
+.rg-floor-scope--active .rg-floor-scope__action { margin-top: var(--rg-space-3); }
+.rg-floor-scope--active .rg-floor-scope__action > .rg-button { color: var(--rg-color-white); background: transparent; border-color: var(--rg-color-white); }
+.rg-floor-scope--active .rg-floor-scope__action > .rg-button:hover:not(:disabled) { color: var(--rg-color-black); background: var(--rg-color-white); }
+.rg-floor-scope--active .rg-floor-scope__action > .rg-button:is(:disabled, [aria-disabled="true"]) { color: var(--rg-color-neutral-400); background: transparent; border-color: var(--rg-color-neutral-600); opacity: 1; }
+.rg-floor-scope--active :focus-visible { outline-color: var(--rg-color-white); }
+/* AL TELEFONO: spento, il bottone (44) accanto al valore, l'etichetta su una riga sua; attivo, il bottone (48)
+   sotto, largo quanto il blocco: accanto a un valore a 28 non ci sta. */
+@media (max-width: 680px) {
+  .rg-floor-scope { grid-template-areas: "label label" "value action" "note note"; column-gap: var(--rg-space-3); margin-top: var(--rg-space-3); padding-top: var(--rg-space-3); }
+  .rg-floor-scope__label { font-size: var(--rg-font-size-xs); }
+  .rg-floor-scope__value { font-size: var(--rg-font-size-lg); }
+  .rg-floor-scope__note { font-size: var(--rg-font-size-sm); }
+  .rg-floor-scope__action > .rg-button { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); padding-inline: var(--rg-space-3); font-size: var(--rg-font-size-sm); }
+  .rg-floor-scope--active { grid-template-columns: minmax(0, 1fr); grid-template-areas: "label" "value" "note" "action"; padding: var(--rg-space-4); }
+  .rg-floor-scope--active .rg-floor-scope__value { gap: var(--rg-space-3); font-size: var(--rg-font-size-xl); }
+  .rg-floor-scope--active .rg-floor-scope__value > .rg-icon { --rg-icon-size: calc(var(--rg-space-8) + var(--rg-space-2)); }
+  .rg-floor-scope--active .rg-floor-scope__note { margin-top: var(--rg-space-2); }
+  .rg-floor-scope--active .rg-floor-scope__action > .rg-button { min-height: var(--rg-space-12); font-size: var(--rg-font-size-md); }
 }
 
 /* ── IL FOGLIO DEI CAMBI DI UNA FASE, PER L'UFFICIO: rg-change-sheet ───────────────────────────────

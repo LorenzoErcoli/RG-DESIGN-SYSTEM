@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RG — tablet di reparto: per cosa valgono i valori</title>
+  <!-- Base RG importata nello stesso ordine richiesto alle applicazioni. Qui NON c'e CSS locale.
+       PER COSA VALGONO I VALORI (rg-floor-scope) e LA SCELTA A BOTTONI GRANDI (rg-floor-choice), proposta
+       1.66.0: la sabbiatura dentro rg-appshell, come la serve la piattaforma. Si guarda a 375 x 812,
+       820 x 1180, 1024 x 768 e 1180 x 820 (due colonne).
+       Senza parametri: attivo, «Tutto il prodotto». ?stato=parte: non attivo, «Solo Tomaia».
+       ?stato=cambia: la prima riga in modifica, con le scelte. Lo script in fondo NON e del DS: per la sola
+       pagina d'esempio, prende il markup di quello stato dai <template> (che sono il markup esatto). -->
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles/rg-core.css">
+  <link rel="stylesheet" href="../styles/rg-typography.css">
+  <link rel="stylesheet" href="../styles/rg-components.css">
+  <link rel="stylesheet" href="../styles/rg-layout.css">
+  <link rel="stylesheet" href="../styles/rg-utilities.css">
+</head>
+<body>
+<div class="rg-appshell">
+
+  <header class="rg-topbar rg-topbar--app rg-topbar--sticky">
+    <a class="rg-topbar__brand" href="#">RG</a>
+    <details class="rg-topbar__menu-toggle"><summary>Menu</summary></details>
+    <div class="rg-topbar__menu">
+      <nav class="rg-topbar__nav" aria-label="Navigazione principale"><a href="#">Codice</a></nav>
+      <div class="rg-topbar__actions"><span class="rg-small">Pressatura e soffiatura</span><button class="rg-button rg-button--secondary rg-button--small" type="button">Esci</button></div>
+    </div>
+  </header>
+
+  <main class="rg-appshell__main">
+<div class="rg-floor">
+
+  <header class="rg-floor__bar">
+    <a class="rg-floor__back" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-indietro"></use></svg><span class="rg-u-visually-hidden">Tutte le fasi</span></a>
+    <p class="rg-floor__phase">Pressatura<span class="rg-floor__step">fase 2 di 10</span></p>
+    <a class="rg-floor__who" href="rg-floor-chi-sei.html"><span class="rg-u-visually-hidden">Chi lavora: </span><span class="rg-floor__who-name">Marco</span></a>
+  </header>
+
+  <div class="rg-floor__product">
+    <img class="rg-thumb" src="rg-floor-prodotto.svg" alt="">
+    <div class="rg-floor__heading">
+      <h1 class="rg-floor__title">MAGIC SHOPPER LARGE · OCELOT</h1>
+      <p class="rg-floor__meta">Tomaia</p>
+    </div>
+  </div>
+
+  <div class="rg-floor__body">
+
+    <div class="rg-floor__context">
+      <div class="rg-floor-neighbors">
+        <div class="rg-floor-neighbors__item"><p class="rg-floor-neighbors__label">Prima</p><p class="rg-floor-neighbors__name">Ricamo · fatta</p></div>
+        <div class="rg-floor-neighbors__item"><p class="rg-floor-neighbors__label">Dopo</p><p class="rg-floor-neighbors__name">Pulizia fili</p></div>
+      </div>
+      <div class="rg-floor-settings">
+        <div class="rg-floor-setting"><p class="rg-floor-setting__label" id="scelta-1">Scopo</p><p class="rg-floor-setting__value">rimozione garze</p><a class="rg-button rg-button--secondary rg-floor-setting__change" href="#" aria-describedby="scelta-1">Cambia</a></div>
+        <div class="rg-floor-setting"><p class="rg-floor-setting__label" id="scelta-2">Pressa</p><p class="rg-floor-setting__value">a cassetto</p><a class="rg-button rg-button--secondary rg-floor-setting__change" href="#" aria-describedby="scelta-2">Cambia</a></div>
+      </div>
+    </div>
+
+    <div class="rg-floor__work">
+
+      <section class="rg-floor-card" id="riga-1" aria-labelledby="c1 c1-lato">
+        <div class="rg-floor-card__head">
+          <h2 class="rg-floor-card__title" id="c1">1. Pressatura</h2>
+          <p class="rg-floor-card__side rg-side-mark rg-side-mark--davanti" id="c1-lato">Davanti</p>
+          <a class="rg-button rg-button--secondary rg-floor-card__change" href="?stato=cambia#riga-1" aria-describedby="c1">Cambia</a>
+        </div>
+        <dl class="rg-floor-card__values">
+          <div class="rg-floor-card__value"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number">155<span class="rg-floor-card__unit">°C</span></dd></div><div class="rg-floor-card__value"><dt class="rg-floor-card__label">pressione</dt><dd class="rg-floor-card__number">0,6<span class="rg-floor-card__unit">bar</span></dd></div><div class="rg-floor-card__value rg-changed"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number">200<span class="rg-floor-card__unit">s</span></dd><dd class="rg-changed__was">era <del>180</del></dd></div>
+        </dl>
+      </section>
+
+      <section class="rg-floor-card" id="riga-2" aria-labelledby="c2 c2-lato">
+        <div class="rg-floor-card__head">
+          <h2 class="rg-floor-card__title" id="c2">2. Pressatura</h2>
+          <p class="rg-floor-card__side rg-side-mark rg-side-mark--dietro" id="c2-lato">Dietro</p>
+          <a class="rg-button rg-button--secondary rg-floor-card__change" href="?stato=cambia#riga-1" aria-describedby="c2">Cambia</a>
+        </div>
+        <dl class="rg-floor-card__values">
+          <div class="rg-floor-card__value"><dt class="rg-floor-card__label">temperatura</dt><dd class="rg-floor-card__number">155<span class="rg-floor-card__unit">°C</span></dd></div><div class="rg-floor-card__value"><dt class="rg-floor-card__label">pressione</dt><dd class="rg-floor-card__number">0,6<span class="rg-floor-card__unit">bar</span></dd></div><div class="rg-floor-card__value"><dt class="rg-floor-card__label">tempo</dt><dd class="rg-floor-card__number">180<span class="rg-floor-card__unit">s</span></dd></div>
+        </dl>
+      </section>
+
+      <form method="post" action="#"><button class="rg-button rg-button--secondary rg-button--large" type="button"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-aggiungi"></use></svg>Aggiungi pressata</button></form>
+
+      <section class="rg-floor-scope rg-floor-scope--active" aria-labelledby="vale-per vale-per-valore">
+        <p class="rg-floor-scope__label" id="vale-per">Questi valori valgono per</p>
+        <p class="rg-floor-scope__value" id="vale-per-valore"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-conferma"></use></svg>Tutto il prodotto</p>
+        <p class="rg-floor-scope__note">Una fase sola con tutte le parti dentro</p>
+        <form class="rg-floor-scope__action" method="post" action="#">
+          <button class="rg-button rg-button--secondary" type="button" aria-describedby="vale-per">Solo Tomaia</button>
+        </form>
+      </section>
+
+    </div>
+
+  </div>
+
+  <div class="rg-floor__actions">
+    <a class="rg-button rg-button--outline" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Problema</a>
+    <button class="rg-button rg-button--primary rg-floor__main" type="button"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-conferma"></use></svg>Fatta</button>
+  </div>
+
+</div>
+  </main>
+
+</div>
+
+<!-- NON ATTIVO (?stato=parte). -->
+<template id="stato-parte">
+      <section class="rg-floor-scope" aria-labelledby="vale-per vale-per-valore">
+        <p class="rg-floor-scope__label" id="vale-per">Questi valori valgono per</p>
+        <p class="rg-floor-scope__value" id="vale-per-valore">Solo Tomaia</p>
+        <p class="rg-floor-scope__note">Le altre parti hanno i loro valori</p>
+        <form class="rg-floor-scope__action" method="post" action="#">
+          <button class="rg-button rg-button--secondary" type="button" aria-describedby="vale-per">Tutto il prodotto</button>
+        </form>
+      </section>
+</template>
+
+<!-- LA PRIMA RIGA IN MODIFICA, CON LE SCELTE (?stato=cambia). -->
+<template id="stato-cambia">
+      <section class="rg-floor-card rg-floor-card--editing" id="riga-1" aria-labelledby="c1 c1-lato">
+        <div class="rg-floor-card__head">
+          <h2 class="rg-floor-card__title" id="c1">1. Pressatura</h2>
+          <p class="rg-floor-card__side rg-side-mark rg-side-mark--davanti" id="c1-lato">Davanti</p>
+        </div>
+        <form class="rg-floor-card__form" method="post" action="#">
+          <div class="rg-floor-card__fields">
+            <fieldset class="rg-floor-choice">
+              <legend>Sabbiatura</legend>
+              <div class="rg-floor-choice__options">
+            <label class="rg-floor-choice__option"><input type="radio" name="sabbiatura" value="automatica" checked><span>Automatica</span></label>
+            <label class="rg-floor-choice__option"><input type="radio" name="sabbiatura" value="manuale"><span>Manuale</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="rg-floor-choice">
+              <legend>Lato</legend>
+              <div class="rg-floor-choice__options">
+            <label class="rg-floor-choice__option"><input type="radio" name="lato" value="davanti" checked><span>Davanti</span></label>
+            <label class="rg-floor-choice__option"><input type="radio" name="lato" value="dietro"><span>Dietro</span></label>
+            <label class="rg-floor-choice__option"><input type="radio" name="lato" value="davanti e dietro"><span>Davanti e dietro</span></label>
+              </div>
+            </fieldset>
+            <div class="rg-field"><label class="rg-field__label" for="m1">temperatura</label><div class="rg-field-with-unit"><input class="rg-input rg-input--numeric" id="m1" name="temperatura" inputmode="decimal" value="155"><span>°C</span></div></div>
+            <div class="rg-field"><label class="rg-field__label" for="m2">pressione</label><div class="rg-field-with-unit"><input class="rg-input rg-input--numeric" id="m2" name="pressione" inputmode="decimal" value="0,6"><span>bar</span></div></div>
+            <div class="rg-field"><label class="rg-field__label" for="m3">tempo</label><div class="rg-field-with-unit"><input class="rg-input rg-input--numeric" id="m3" name="tempo" inputmode="decimal" value="200"><span>s</span></div></div>
+          </div>
+          <div class="rg-floor-card__actions">
+            <a class="rg-button rg-button--secondary" href="?">Annulla</a>
+            <button class="rg-button rg-button--primary" type="button">Salva</button>
+          </div>
+        </form>
+      </section>
+</template>
+<script>
+/* SOLO PER LA PAGINA D'ESEMPIO (non e del DS): ?stato=parte|cambia mette al suo posto il blocco di quello
+   stato, preso dai <template> qui sopra. Nella piattaforma lo scrive il Jinja. */
+(function () {
+  var stato = new URLSearchParams(location.search).get("stato");
+  var t = stato && document.getElementById("stato-" + stato);
+  if (!t) { return; }
+  document.querySelector(stato === "parte" ? ".rg-floor-scope" : "#riga-1").replaceWith(t.content.firstElementChild.cloneNode(true));
+})();
+</script>
+</body>
+</html>

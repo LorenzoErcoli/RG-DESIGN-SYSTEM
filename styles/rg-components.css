@@ -3898,6 +3898,141 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
 .rg-floor-fold--closed { --rg-floor-fold-start: closed; }
 .rg-floor-fold.rg-floor-card--todo, .rg-floor-fold:has(.rg-changed) { --rg-floor-fold-start: open; }
 
+/* ── IL CONTATORE DEL RICAMO: rg-floor-timer (proposta 1.61.0) ─────────────────────────────────────
+   Solo nel ricamo, in testa al corpo («inizio, pausa, fine ricamo», Lorenzo 01/12). Lo STATO in maiuscolo
+   piccolo («Da iniziare», «Ricamo in corso», «In pausa», «Finito»); il TEMPO LAVORATO grande (mono 36,
+   28 al telefono), con l'unita piccola come nella card; a destra una o due righe piccole («iniziato alle
+   9:40», «1 pausa di 8 min»), gli orari in mono. Gli stati si separano per FIGURA, non per tinta (regola 3
+   della famiglia: colore solo per cio che e cambiato o manca):
+   - --idle (da iniziare): filetto grigio, il tempo grigio e sottile (di norma «—»);
+   - --running (in corso): filetto NERO con la barra nera da 4 a sinistra, PALLINO pieno davanti allo stato;
+   - --paused (in pausa): filetto nero SENZA barra, DUE STANGHETTE davanti allo stato, il tempo grigio (fermo);
+   - senza variante (finito): filetto grigio, il tempo nero, nessun segno: lo dice la parola.
+   Pallino e stanghette sono bordi (non fondi): con i colori forzati restano. Il DS non conta: il numero lo
+   scrive l'app; se lo aggiorna da sola, niente aria-live (parlerebbe ogni minuto). */
+.rg-floor-timer { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "state detail" "time detail"; align-items: center; column-gap: var(--rg-space-4); min-width: 0; margin: 0; padding: var(--rg-space-3) var(--rg-space-4) var(--rg-space-3) var(--rg-space-6); background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-medium); border-radius: var(--rg-radius-md); }
+.rg-floor-timer__state { grid-area: state; display: flex; align-items: center; gap: var(--rg-space-2); margin: 0; color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
+.rg-floor-timer__time { grid-area: time; margin: 0; color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-2xl); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-tight); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rg-floor-timer__unit { margin-inline-start: var(--rg-space-1); color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-regular); }
+.rg-floor-timer__detail { grid-area: detail; display: grid; justify-items: end; margin: 0; padding: 0; color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); text-align: end; list-style: none; }
+.rg-floor-timer__detail time { font-family: var(--rg-font-mono); font-variant-numeric: tabular-nums; }
+.rg-floor-timer--idle .rg-floor-timer__time, .rg-floor-timer--paused .rg-floor-timer__time { color: var(--rg-color-text-secondary); }
+.rg-floor-timer--idle .rg-floor-timer__time { font-weight: var(--rg-weight-regular); }
+.rg-floor-timer--running, .rg-floor-timer--paused { border-color: var(--rg-color-border-strong); }
+.rg-floor-timer--running, .rg-floor-timer--paused { --rg-floor-timer-sign: var(--rg-space-3); }
+.rg-floor-timer--running .rg-floor-timer__state, .rg-floor-timer--paused .rg-floor-timer__state { color: var(--rg-color-text-primary); }
+.rg-floor-timer--running { border-inline-start-width: var(--rg-space-1); padding-inline-start: calc(var(--rg-space-6) - var(--rg-space-1) + var(--rg-border-hairline)); }
+.rg-floor-timer--running .rg-floor-timer__state::before { content: ""; flex: none; box-sizing: border-box; width: var(--rg-floor-timer-sign); height: var(--rg-floor-timer-sign); border: calc(var(--rg-floor-timer-sign) / 2) var(--rg-border-style) currentColor; border-radius: 50%; }
+.rg-floor-timer--paused .rg-floor-timer__state::before { content: ""; flex: none; box-sizing: border-box; width: var(--rg-floor-timer-sign); height: var(--rg-floor-timer-sign); border-inline: var(--rg-space-1) var(--rg-border-style) currentColor; }
+@media (max-width: 680px) {
+  .rg-floor-timer { column-gap: var(--rg-space-3); padding: var(--rg-space-2) var(--rg-space-3); }
+  .rg-floor-timer--running { padding-inline-start: calc(var(--rg-space-3) - var(--rg-space-1) + var(--rg-border-hairline)); }
+  .rg-floor-timer__state { font-size: var(--rg-font-size-xs); }
+  .rg-floor-timer__time { font-size: var(--rg-font-size-xl); }
+  .rg-floor-timer__unit { font-size: var(--rg-font-size-md); }
+  .rg-floor-timer__detail { font-size: var(--rg-font-size-sm); }
+}
+
+/* ── LE REGOLAZIONI DI TUTTA LA FASE: rg-floor-specs (proposta 1.61.0) ─────────────────────────────
+   Nel ricamo, i valori che valgono per TUTTI gli stop: ago, timing, movimento, tensioni. Un riquadro col
+   filetto NERO (si cambia qui): i valori corti in fila, che vanno a capo (etichetta in tondo, valore in
+   mono grassetto, su un fondo rientrante senza bordo), «Cambia» a destra (56, 44 al telefono) e sotto il
+   collegamento alla scheda macchina (PDF). NON E rg-chip: quello e un CONTROLLO (si sceglie o si toglie,
+   ha il puntatore e l'hover, e la pillola); questi si leggono, e un valore che sembra un bottone invita a
+   toccarlo. Si cambiano tutti insieme con «Cambia» (la pagina mette una rg-floor-card--editing al posto
+   del riquadro). Un valore cambiato dal reparto porta rg-changed e «era …» sotto, dentro il suo riquadro.
+   Al telefono i valori prendono tutta la riga, e il PDF e «Cambia» stanno sotto, affiancati. */
+.rg-floor-specs { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "list change" "doc change"; align-items: center; gap: var(--rg-space-1) var(--rg-space-3); min-width: 0; margin: 0; padding: var(--rg-space-3) var(--rg-space-3) 0 var(--rg-space-4); background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-strong); border-radius: var(--rg-radius-md); }
+.rg-floor-specs__list { grid-area: list; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--rg-space-2); min-width: 0; margin: 0; }
+.rg-floor-specs__item { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--rg-space-2); min-width: 0; min-height: calc(var(--rg-space-8) + var(--rg-space-2)); padding: var(--rg-space-2) var(--rg-space-3); background: var(--rg-color-surface); border-radius: var(--rg-radius-md); }
+.rg-floor-specs__item > dt, .rg-floor-specs__item > dd { margin: 0; }
+.rg-floor-specs__label { color: var(--rg-color-text-label); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); }
+.rg-floor-specs__value { color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-md); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-technical); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rg-floor-specs__item > .rg-changed__was { flex-basis: 100%; }
+.rg-floor-specs__change { grid-area: change; align-self: start; min-height: calc(var(--rg-space-12) + var(--rg-space-2)); padding-inline: var(--rg-space-6); font-size: var(--rg-font-size-md); }
+.rg-floor-specs__doc { grid-area: doc; justify-self: start; display: inline-flex; align-items: center; gap: var(--rg-space-2); min-height: calc(var(--rg-space-12) + var(--rg-space-2)); color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-md); text-decoration: underline; text-underline-offset: var(--rg-space-1); }
+.rg-floor-specs__doc:hover { color: var(--rg-color-text-primary); }
+.rg-floor-specs__doc > .rg-icon { --rg-icon-size: calc(var(--rg-space-4) + var(--rg-space-1)); }
+@media (max-width: 680px) {
+  .rg-floor-specs { grid-template-areas: "list list" "doc change"; row-gap: var(--rg-space-2); padding: var(--rg-space-2) var(--rg-space-2) var(--rg-space-2) var(--rg-space-3); }
+  .rg-floor-specs__list { gap: var(--rg-space-1); }
+  .rg-floor-specs__item { column-gap: var(--rg-space-1); min-height: calc(var(--rg-space-8) + var(--rg-space-1)); padding: var(--rg-space-1) var(--rg-space-2); }
+  .rg-floor-specs__label { font-size: var(--rg-font-size-sm); }
+  .rg-floor-specs__change { align-self: center; min-height: calc(var(--rg-space-12) - var(--rg-space-1)); padding-inline: var(--rg-space-3); font-size: var(--rg-font-size-sm); }
+  .rg-floor-specs__doc { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); font-size: var(--rg-font-size-sm); }
+}
+
+/* ── I FILI A INTERVALLI DI STOP: rg-floor-runs (proposta 1.61.0) ──────────────────────────────────
+   Il ricamo: una riga per ogni tratto di stop con lo stesso filo sopra («1 – 8 · 689/30 CF MARRONE»), 31
+   stop in ~10 righe. Righe grandi (56 sul tablet, 48 al telefono): colonna «Stop» in mono grassetto,
+   colonna «Filo sopra» col codice in mono e il NOME del colore piccolo accanto (sotto, al telefono). Niente
+   quadratino colorato: la tinta del filo non l'abbiamo, solo il nome (regole §10: mai un colore inventato).
+   OGNI RIGA SI APRE (<details>, senza script) e mostra i suoi stop come sotto-righe («21 · ago 75 · vel.
+   850») su fondo rientrante; OGNI STOP SI APRE a sua volta e mostra la griglia dei valori (Filo sopra,
+   Filo sotto, Tipologia ago, Velocita, Punto morto inf., Punti: tre colonne, due al telefono), con
+   rg-changed sui valori cambiati, e «Cambia» in fondo a destra. Una riga fatta di un solo stop si apre
+   DIRETTAMENTE sui valori (un tocco, non due). Il segno + / − e quello di rg-floor-fold.
+   Una riga che contiene uno stop cambiato dal reparto porta nel summary __mark: lo stesso segno del
+   cambiato in piccolo (fondo chiaro, filetto, la parola «cambiato»), non un pallino giallo pieno (il solo
+   giallo pieno resta quello di rg-change-notice). Filetto NERO del riquadro: si cambia qui.
+   Aperto o chiuso lo scrive la pagina (open); il DS non chiude niente da solo. */
+.rg-floor-runs { --rg-floor-runs-stop: calc(var(--rg-space-16) + var(--rg-space-8)); min-width: 0; margin: 0; background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-strong); border-radius: var(--rg-radius-md); }
+.rg-floor-runs__head { display: grid; grid-template-columns: var(--rg-floor-runs-stop) minmax(0, 1fr); column-gap: var(--rg-space-3); margin: 0; padding: var(--rg-space-2) var(--rg-space-12) var(--rg-space-2) var(--rg-space-4); color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+.rg-floor-runs__list, .rg-floor-runs__stoplist { margin: 0; padding: 0; list-style: none; }
+.rg-floor-runs__list > li + li, .rg-floor-runs__stoplist > li + li { border-top: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+/* LA RIGA (il <summary>, sia del tratto sia dello stop): tre colonne, stop | filo | + / −. */
+.rg-floor-runs__row { display: grid; grid-template-columns: var(--rg-floor-runs-stop) minmax(0, 1fr) var(--rg-space-8); align-items: center; column-gap: var(--rg-space-3); min-height: calc(var(--rg-space-12) + var(--rg-space-2)); padding: var(--rg-space-2) var(--rg-space-3) var(--rg-space-2) var(--rg-space-4); list-style: none; cursor: pointer; }
+.rg-floor-runs__row::-webkit-details-marker { display: none; }
+.rg-floor-runs__row::after { content: "+"; content: "+" / ""; color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-xl); line-height: var(--rg-line-height-tight); text-align: center; }
+details[open] > .rg-floor-runs__row::after { content: "\2212"; content: "\2212" / ""; }
+.rg-floor-runs__row:hover { background: var(--rg-color-neutral-50); }
+.rg-floor-runs__row:focus-visible { outline: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-focus); outline-offset: calc(-1 * var(--rg-border-strong)); }
+.rg-floor-runs__stops { color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-heading); font-variant-numeric: tabular-nums; }
+.rg-floor-runs__thread { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "code color mark"; align-items: baseline; column-gap: var(--rg-space-3); min-width: 0; }
+.rg-floor-runs__code { grid-area: code; color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-lg); line-height: var(--rg-line-height-heading); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rg-floor-runs__color { grid-area: color; min-width: 0; color: var(--rg-color-text-secondary); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); letter-spacing: var(--rg-letter-label); text-transform: uppercase; overflow-wrap: anywhere; }
+.rg-floor-runs__mark { grid-area: mark; align-self: center; display: inline-flex; align-items: center; min-height: var(--rg-space-6); padding: 0 var(--rg-space-2); color: var(--rg-color-text-label); background: var(--rg-color-changed-fill); outline: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-changed-edge); outline-offset: calc(-1 * var(--rg-border-strong)); border-radius: var(--rg-radius-sm); font-size: var(--rg-font-size-xs); line-height: var(--rg-line-height-technical); white-space: nowrap; }
+/* Aperto, il tratto si stacca dai suoi stop col filetto; gli stop stanno sul fondo rientrante, il numero
+   rientra sotto quello del tratto, il riassunto («ago 75 · vel. 850») in mono a 16. */
+.rg-floor-runs__group[open] > .rg-floor-runs__row { border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+.rg-floor-runs__stoplist { background: var(--rg-color-surface); }
+.rg-floor-runs__stoplist .rg-floor-runs__row { padding-inline-start: var(--rg-space-8); grid-template-columns: calc(var(--rg-floor-runs-stop) - var(--rg-space-4)) minmax(0, 1fr) var(--rg-space-8); }
+.rg-floor-runs__stoplist .rg-floor-runs__row:hover { background: var(--rg-color-neutral-200); }
+.rg-floor-runs__stoplist .rg-floor-runs__stops { font-size: var(--rg-font-size-md); }
+.rg-floor-runs__stop[open] > .rg-floor-runs__row { border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+.rg-floor-runs__brief { min-width: 0; color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-md); line-height: var(--rg-line-height-technical); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rg-floor-runs__brief > .rg-floor-runs__mark { margin-inline-start: var(--rg-space-2); vertical-align: middle; }
+/* DENTRO LO STOP: la griglia dei valori (piccoli-medi: mono 20, etichetta 14 SOPRA) e «Cambia». */
+.rg-floor-runs__detail { display: grid; gap: var(--rg-space-3); min-width: 0; padding: var(--rg-space-3) var(--rg-space-3) var(--rg-space-3) var(--rg-space-4); background: var(--rg-color-surface); }
+.rg-floor-runs__stoplist .rg-floor-runs__detail { padding-inline-start: var(--rg-space-8); }
+.rg-floor-runs__values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rg-space-2); margin: 0; }
+.rg-floor-runs__value { display: grid; align-content: start; gap: var(--rg-space-1); min-width: 0; padding: var(--rg-space-2) var(--rg-space-3); background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); border-radius: var(--rg-radius-md); }
+.rg-floor-runs__value > dt, .rg-floor-runs__value > dd { margin: 0; }
+.rg-floor-runs__label { color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); line-height: var(--rg-line-height-technical); }
+.rg-floor-runs__number { color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-lg); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-heading); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rg-floor-runs__unit { margin-inline-start: var(--rg-space-1); color: var(--rg-color-text-secondary); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-regular); }
+.rg-floor-runs__change { justify-self: end; min-height: calc(var(--rg-space-12) + var(--rg-space-2)); padding-inline: var(--rg-space-6); font-size: var(--rg-font-size-md); }
+/* In modifica: la pagina mette una rg-floor-card--editing al posto della griglia, dentro __detail. */
+.rg-floor-runs__detail > .rg-floor-card--editing { padding: var(--rg-space-3); }
+@media (max-width: 680px) {
+  .rg-floor-runs { --rg-floor-runs-stop: calc(var(--rg-space-16) + var(--rg-space-2)); }
+  .rg-floor-runs__head { column-gap: var(--rg-space-2); padding: var(--rg-space-1) var(--rg-space-12) var(--rg-space-1) var(--rg-space-3); font-size: var(--rg-font-size-xs); }
+  .rg-floor-runs__row { column-gap: var(--rg-space-2); min-height: var(--rg-space-12); padding: var(--rg-space-1) var(--rg-space-2) var(--rg-space-1) var(--rg-space-3); }
+  .rg-floor-runs__stops, .rg-floor-runs__code { font-size: var(--rg-font-size-md); }
+  .rg-floor-runs__thread { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "code mark" "color mark"; column-gap: var(--rg-space-2); }
+  .rg-floor-runs__color { font-size: var(--rg-font-size-xs); }
+  .rg-floor-runs__stoplist .rg-floor-runs__row { padding-inline-start: var(--rg-space-6); grid-template-columns: calc(var(--rg-floor-runs-stop) - var(--rg-space-3)) minmax(0, 1fr) var(--rg-space-8); }
+  .rg-floor-runs__stoplist .rg-floor-runs__stops, .rg-floor-runs__brief { font-size: var(--rg-font-size-sm); }
+  .rg-floor-runs__detail, .rg-floor-runs__stoplist .rg-floor-runs__detail { gap: var(--rg-space-2); padding: var(--rg-space-2); }
+  .rg-floor-runs__values { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rg-space-1); }
+  .rg-floor-runs__value { gap: 0; padding: var(--rg-space-1) var(--rg-space-2); }
+  .rg-floor-runs__label { font-size: var(--rg-font-size-xs); }
+  .rg-floor-runs__number { font-size: var(--rg-font-size-md); }
+  .rg-floor-runs__unit { font-size: var(--rg-font-size-xs); }
+  .rg-floor-runs__change { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); padding-inline: var(--rg-space-4); font-size: var(--rg-font-size-sm); }
+  .rg-floor-runs__detail > .rg-floor-card--editing { padding: var(--rg-space-2); }
+}
+
 /* ── IL FOGLIO DEI CAMBI DI UNA FASE, PER L'UFFICIO: rg-change-sheet ───────────────────────────────
    Al computer, alla larghezza della piattaforma. La fase INTERA, non una scheda per valore: testata
    (titolo + «fatta da Marco · oggi 10:14»), legenda, una riga per riga della scheda (nome a sinistra,

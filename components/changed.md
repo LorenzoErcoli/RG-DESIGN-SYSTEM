@@ -4,8 +4,10 @@
 
 Un segno solo per dire **«questo valore l'ha cambiato il reparto»**: chi lavora l'ha scritto o corretto sul
 [tablet](floor.md), è già sulla scheda, e l'ufficio non l'ha ancora guardato. Lo portano la [card del
-tablet](floor-card.md), la [riga corta](floor-setting.md) e il [foglio dei cambi](change-sheet.md)
-dell'ufficio: **stessa classe, stesso giallo**, per costruzione.
+tablet](floor-card.md), la [riga corta](floor-setting.md), nel ricamo (1.61.0) le [regolazioni](floor-specs.md)
+e i valori di uno stop ([floor-runs](floor-runs.md)), e il [foglio dei cambi](change-sheet.md)
+dell'ufficio: **stessa classe, stesso giallo**, per costruzione. Una riga di stop chiusa che **contiene** un
+cambio lo dice con `rg-floor-runs__mark` («cambiato»): lo stesso segno in piccolo, con la parola.
 
 Tre segni insieme: **fondo giallo chiaro**, **filetto da 2 px** più scuro, e sotto la riga **«era
 <del>180</del>»** (o «era vuoto»).

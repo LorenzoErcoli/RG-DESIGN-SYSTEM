@@ -61,10 +61,11 @@ Il nome è l'**azione**, non la figura.
 | `informazione` | cerchio con i | note informative | ⓘ |
 | `altro` | tre punti | trigger del menu «Altre azioni» | ⋯ |
 
-**Chieste e non ancora nel set (proposta 1.59.0).** Il [tablet di reparto](floor.md) chiede una **pausa**
-(«Pausa» nel ricamo) e un **lucchetto** (dati scritti altrove, [rg-floor-locked](floor-locked.md)). Finché non
-entrano, «Pausa» va col solo testo e il blocco chiuso lo dicono tratteggio e grigio: nessun carattere al posto
-dell'icona.
+**Chieste e non ancora nel set (proposta 1.59.0, 1.61.0).** Il [tablet di reparto](floor.md) chiede una
+**pausa** («Pausa» nel ricamo), un **inizia** (il triangolo di «Inizia ricamo» e di «Riprendi», 1.61.0) e un
+**lucchetto** (dati scritti altrove, [rg-floor-locked](floor-locked.md)). Finché non entrano, «Pausa», «Inizia
+ricamo» e «Riprendi» vanno col solo testo e il blocco chiuso lo dicono tratteggio e grigio: nessun carattere al
+posto dell'icona. «Fine ricamo» usa `conferma` (è la «Fatta» del ricamo), non un quadrato di «stop».
 
 **Frecce vicine, da non scambiare.** `sposta-su`/`sposta-giu` sono le frecce di `indietro`/`avanti`
 ruotate: asta intera e punta aperta, **nessuna base**. `scarica` e `carica` hanno la base (il file che

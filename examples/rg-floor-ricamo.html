@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RG — tablet di reparto: il ricamo</title>
+  <!-- Base RG importata nello stesso ordine richiesto alle applicazioni. Qui NON c'e CSS locale.
+       La schermata del RICAMO sul tablet di reparto (proposta 1.61.0), dalla bozza approvata da Lorenzo il
+       01/12 (schermata 3): il contatore (rg-floor-timer), le regolazioni di tutta la fase (rg-floor-specs) e
+       i fili a intervalli di stop (rg-floor-runs: 31 stop in 10 righe; aperti il tratto 21 – 22 e lo stop
+       22, con la velocita cambiata dal reparto). Dentro rg-appshell, come la serve la piattaforma.
+       Si guarda a 375 x 812, 820 x 1180 e 1180 x 820 (due colonne: contatore e regolazioni a sinistra, i
+       fili a destra).
+       Gli STATI del ricamo: ?stato=inizio (da iniziare: «Inizia ricamo»), ?stato=pausa («Riprendi» in mezzo),
+       ?stato=fine (finito). Lo script in fondo NON e del DS: per la sola pagina d'esempio, prende il
+       contatore e la barra delle azioni di quello stato dai <template> qui sotto (che sono il markup esatto). -->
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles/rg-core.css">
+  <link rel="stylesheet" href="../styles/rg-typography.css">
+  <link rel="stylesheet" href="../styles/rg-components.css">
+  <link rel="stylesheet" href="../styles/rg-layout.css">
+  <link rel="stylesheet" href="../styles/rg-utilities.css">
+</head>
+<body>
+<div class="rg-appshell">
+
+  <header class="rg-topbar rg-topbar--app rg-topbar--sticky">
+    <a class="rg-topbar__brand" href="#">RG</a>
+    <details class="rg-topbar__menu-toggle"><summary>Menu</summary></details>
+    <div class="rg-topbar__menu">
+      <nav class="rg-topbar__nav" aria-label="Navigazione principale"><a href="#">Codice</a></nav>
+      <div class="rg-topbar__actions"><span class="rg-small">Ricamo</span><button class="rg-button rg-button--secondary rg-button--small" type="button">Esci</button></div>
+    </div>
+  </header>
+
+  <main class="rg-appshell__main">
+<div class="rg-floor">
+
+  <header class="rg-floor__bar">
+    <a class="rg-floor__back" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-indietro"></use></svg><span class="rg-u-visually-hidden">Tutte le fasi</span></a>
+    <p class="rg-floor__phase">Ricamo<span class="rg-floor__step">fase 1 di 10</span></p>
+    <a class="rg-floor__who" href="rg-floor-chi-sei.html"><span class="rg-u-visually-hidden">Chi lavora: </span><span class="rg-floor__who-name">Giulia</span></a>
+  </header>
+
+  <div class="rg-floor__product">
+    <img class="rg-thumb" src="rg-floor-prodotto.svg" alt="">
+    <div class="rg-floor__heading">
+      <h1 class="rg-floor__title">MAGIC SHOPPER LARGE · OCELOT</h1>
+      <p class="rg-floor__meta">DAVANTI - DIETRO · 31 stop</p>
+    </div>
+  </div>
+
+  <div class="rg-floor__body">
+
+    <div class="rg-floor__context">
+
+      <section class="rg-floor-timer rg-floor-timer--running" aria-label="Tempo del ricamo" data-stato="corso">
+        <p class="rg-floor-timer__state">Ricamo in corso</p>
+        <p class="rg-floor-timer__time">42<span class="rg-floor-timer__unit">min</span></p>
+        <ul class="rg-floor-timer__detail">
+          <li>iniziato alle <time>9:40</time></li>
+          <li>1 pausa di 8 min</li>
+        </ul>
+      </section>
+
+      <section class="rg-floor-specs" aria-labelledby="regolazioni">
+        <h2 class="rg-u-visually-hidden" id="regolazioni">Regolazioni di tutta la fase</h2>
+        <dl class="rg-floor-specs__list">
+          <div class="rg-floor-specs__item"><dt class="rg-floor-specs__label">Ago</dt><dd class="rg-floor-specs__value">75-90</dd></div>
+          <div class="rg-floor-specs__item rg-changed"><dt class="rg-floor-specs__label">Timing</dt><dd class="rg-floor-specs__value">-15</dd><dd class="rg-changed__was">era <del>-10</del></dd></div>
+          <div class="rg-floor-specs__item"><dt class="rg-floor-specs__label">Movimento</dt><dd class="rg-floor-specs__value">M</dd></div>
+          <div class="rg-floor-specs__item"><dt class="rg-floor-specs__label">Tensioni</dt><dd class="rg-floor-specs__value">110 / 40</dd></div>
+        </dl>
+        <a class="rg-button rg-button--secondary rg-floor-specs__change" href="?cambia=regolazioni#regolazioni" aria-describedby="regolazioni">Cambia</a>
+        <a class="rg-floor-specs__doc" href="#" target="_blank" rel="noopener"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-documento"></use></svg>Scheda macchina (PDF)</a>
+      </section>
+
+    </div>
+
+    <div class="rg-floor__work">
+
+      <section class="rg-floor-runs" aria-labelledby="fili-titolo">
+        <h2 class="rg-u-visually-hidden" id="fili-titolo">Fili e stop · 31 stop</h2>
+        <p class="rg-floor-runs__head" aria-hidden="true"><span>Stop</span><span>Filo sopra</span></p>
+        <ol class="rg-floor-runs__list">
+          <li>
+            <details class="rg-floor-runs__group">
+              <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops"><span class="rg-u-visually-hidden">Stop </span>1 – 8</span><span class="rg-floor-runs__thread"><span class="rg-floor-runs__code"><span class="rg-u-visually-hidden">filo sopra </span>689/30 CF</span><span class="rg-floor-runs__color">MARRONE</span></span></summary>
+              <ol class="rg-floor-runs__stoplist">
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-1">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-1-n"><span class="rg-u-visually-hidden">Stop </span>1</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">9119</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-1#stop-1" aria-describedby="stop-1-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-2">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-2-n"><span class="rg-u-visually-hidden">Stop </span>2</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">17.038</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-2#stop-2" aria-describedby="stop-2-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-3">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-3-n"><span class="rg-u-visually-hidden">Stop </span>3</span><span class="rg-floor-runs__brief">ago 90 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">90</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">3957</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-3#stop-3" aria-describedby="stop-3-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-4">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-4-n"><span class="rg-u-visually-hidden">Stop </span>4</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">11.876</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-4#stop-4" aria-describedby="stop-4-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-5">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-5-n"><span class="rg-u-visually-hidden">Stop </span>5</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">19.795</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-5#stop-5" aria-describedby="stop-5-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-6">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-6-n"><span class="rg-u-visually-hidden">Stop </span>6</span><span class="rg-floor-runs__brief">ago 90 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">90</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">6714</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-6#stop-6" aria-describedby="stop-6-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-7">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-7-n"><span class="rg-u-visually-hidden">Stop </span>7</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">14.633</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-7#stop-7" aria-describedby="stop-7-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-8">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-8-n"><span class="rg-u-visually-hidden">Stop </span>8</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">1552</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-8#stop-8" aria-describedby="stop-8-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <details class="rg-floor-runs__group">
+              <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops"><span class="rg-u-visually-hidden">Stop </span>9 – 20</span><span class="rg-floor-runs__thread"><span class="rg-floor-runs__code"><span class="rg-u-visually-hidden">filo sopra </span>807/30 CF</span><span class="rg-floor-runs__color">BEIGE</span></span></summary>
+              <ol class="rg-floor-runs__stoplist">
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-9">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-9-n"><span class="rg-u-visually-hidden">Stop </span>9</span><span class="rg-floor-runs__brief">ago 90 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">90</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">9471</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-9#stop-9" aria-describedby="stop-9-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-10">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-10-n"><span class="rg-u-visually-hidden">Stop </span>10</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">17.390</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-10#stop-10" aria-describedby="stop-10-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-11">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-11-n"><span class="rg-u-visually-hidden">Stop </span>11</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">4309</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-11#stop-11" aria-describedby="stop-11-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-12">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-12-n"><span class="rg-u-visually-hidden">Stop </span>12</span><span class="rg-floor-runs__brief">ago 90 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">90</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">12.228</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-12#stop-12" aria-describedby="stop-12-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-13">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-13-n"><span class="rg-u-visually-hidden">Stop </span>13</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">20.147</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-13#stop-13" aria-describedby="stop-13-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-14">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-14-n"><span class="rg-u-visually-hidden">Stop </span>14</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">7066</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-14#stop-14" aria-describedby="stop-14-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-15">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-15-n"><span class="rg-u-visually-hidden">Stop </span>15</span><span class="rg-floor-runs__brief">ago 90 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">90</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">14.985</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-15#stop-15" aria-describedby="stop-15-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-16">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-16-n"><span class="rg-u-visually-hidden">Stop </span>16</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">1904</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-16#stop-16" aria-describedby="stop-16-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-17">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-17-n"><span class="rg-u-visually-hidden">Stop </span>17</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">9823</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-17#stop-17" aria-describedby="stop-17-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-18">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-18-n"><span class="rg-u-visually-hidden">Stop </span>18</span><span class="rg-floor-runs__brief">ago 90 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">90</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">17.742</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-18#stop-18" aria-describedby="stop-18-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-19">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-19-n"><span class="rg-u-visually-hidden">Stop </span>19</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">4661</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-19#stop-19" aria-describedby="stop-19-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-20">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-20-n"><span class="rg-u-visually-hidden">Stop </span>20</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">12.580</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-20#stop-20" aria-describedby="stop-20-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <details class="rg-floor-runs__group" open>
+              <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops"><span class="rg-u-visually-hidden">Stop </span>21 – 22</span><span class="rg-floor-runs__thread"><span class="rg-floor-runs__code"><span class="rg-u-visually-hidden">filo sopra </span>689/30 CF</span><span class="rg-floor-runs__color">MARRONE</span><span class="rg-floor-runs__mark">cambiato</span></span></summary>
+              <ol class="rg-floor-runs__stoplist">
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-21">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-21-n"><span class="rg-u-visually-hidden">Stop </span>21</span><span class="rg-floor-runs__brief">ago 90 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">90</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">20.499</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-21#stop-21" aria-describedby="stop-21-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-22" open>
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-22-n"><span class="rg-u-visually-hidden">Stop </span>22</span><span class="rg-floor-runs__brief">ago 70 · vel. 750<span class="rg-floor-runs__mark">cambiato</span></span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">70</dd></div>
+                        <div class="rg-floor-runs__value rg-changed"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">750<span class="rg-floor-runs__unit">p/min</span></dd><dd class="rg-changed__was">era <del>850</del></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">7418</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-22#stop-22" aria-describedby="stop-22-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <details class="rg-floor-runs__group" id="stop-23">
+              <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-23-n"><span class="rg-u-visually-hidden">Stop </span>23</span><span class="rg-floor-runs__thread"><span class="rg-floor-runs__code"><span class="rg-u-visually-hidden">filo sopra </span>650/30 CF</span><span class="rg-floor-runs__color">NERO</span></span></summary>
+              <div class="rg-floor-runs__detail">
+                <dl class="rg-floor-runs__values">
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">650/30 CF</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">15.337</dd></div>
+                </dl>
+                <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-23#stop-23" aria-describedby="stop-23-n">Cambia</a>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="rg-floor-runs__group">
+              <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops"><span class="rg-u-visually-hidden">Stop </span>24 – 25</span><span class="rg-floor-runs__thread"><span class="rg-floor-runs__code"><span class="rg-u-visually-hidden">filo sopra </span>807/30 CF</span><span class="rg-floor-runs__color">BEIGE</span></span></summary>
+              <ol class="rg-floor-runs__stoplist">
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-24">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-24-n"><span class="rg-u-visually-hidden">Stop </span>24</span><span class="rg-floor-runs__brief">ago 90 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">90</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">2256</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-24#stop-24" aria-describedby="stop-24-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-25">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-25-n"><span class="rg-u-visually-hidden">Stop </span>25</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">10.175</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-25#stop-25" aria-describedby="stop-25-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <details class="rg-floor-runs__group" id="stop-26">
+              <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-26-n"><span class="rg-u-visually-hidden">Stop </span>26</span><span class="rg-floor-runs__thread"><span class="rg-floor-runs__code"><span class="rg-u-visually-hidden">filo sopra </span>601/30 CF</span><span class="rg-floor-runs__color">ORO</span></span></summary>
+              <div class="rg-floor-runs__detail">
+                <dl class="rg-floor-runs__values">
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">601/30 CF</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">18.094</dd></div>
+                </dl>
+                <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-26#stop-26" aria-describedby="stop-26-n">Cambia</a>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="rg-floor-runs__group">
+              <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops"><span class="rg-u-visually-hidden">Stop </span>27 – 28</span><span class="rg-floor-runs__thread"><span class="rg-floor-runs__code"><span class="rg-u-visually-hidden">filo sopra </span>689/30 CF</span><span class="rg-floor-runs__color">MARRONE</span></span></summary>
+              <ol class="rg-floor-runs__stoplist">
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-27">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-27-n"><span class="rg-u-visually-hidden">Stop </span>27</span><span class="rg-floor-runs__brief">ago 90 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">90</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">5013</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-27#stop-27" aria-describedby="stop-27-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+                <li>
+                  <details class="rg-floor-runs__stop" id="stop-28">
+                    <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-28-n"><span class="rg-u-visually-hidden">Stop </span>28</span><span class="rg-floor-runs__brief">ago 75 · vel. 850</span></summary>
+                    <div class="rg-floor-runs__detail">
+                      <dl class="rg-floor-runs__values">
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">689/30 CF</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                        <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">12.932</dd></div>
+                      </dl>
+                      <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-28#stop-28" aria-describedby="stop-28-n">Cambia</a>
+                    </div>
+                  </details>
+                </li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <details class="rg-floor-runs__group" id="stop-29">
+              <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-29-n"><span class="rg-u-visually-hidden">Stop </span>29</span><span class="rg-floor-runs__thread"><span class="rg-floor-runs__code"><span class="rg-u-visually-hidden">filo sopra </span>650/30 CF</span><span class="rg-floor-runs__color">NERO</span></span></summary>
+              <div class="rg-floor-runs__detail">
+                <dl class="rg-floor-runs__values">
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">650/30 CF</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">20.851</dd></div>
+                </dl>
+                <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-29#stop-29" aria-describedby="stop-29-n">Cambia</a>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="rg-floor-runs__group" id="stop-30">
+              <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-30-n"><span class="rg-u-visually-hidden">Stop </span>30</span><span class="rg-floor-runs__thread"><span class="rg-floor-runs__code"><span class="rg-u-visually-hidden">filo sopra </span>807/30 CF</span><span class="rg-floor-runs__color">BEIGE</span></span></summary>
+              <div class="rg-floor-runs__detail">
+                <dl class="rg-floor-runs__values">
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">807/30 CF</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">90</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">2,1</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">7770</dd></div>
+                </dl>
+                <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-30#stop-30" aria-describedby="stop-30-n">Cambia</a>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="rg-floor-runs__group" id="stop-31">
+              <summary class="rg-floor-runs__row"><span class="rg-floor-runs__stops" id="stop-31-n"><span class="rg-u-visually-hidden">Stop </span>31</span><span class="rg-floor-runs__thread"><span class="rg-floor-runs__code"><span class="rg-u-visually-hidden">filo sopra </span>650/30 CF</span><span class="rg-floor-runs__color">NERO</span></span></summary>
+              <div class="rg-floor-runs__detail">
+                <dl class="rg-floor-runs__values">
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sopra</dt><dd class="rg-floor-runs__number">650/30 CF</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Filo sotto</dt><dd class="rg-floor-runs__number"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">vuoto</span></dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Tipologia ago</dt><dd class="rg-floor-runs__number">75</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Velocità</dt><dd class="rg-floor-runs__number">850<span class="rg-floor-runs__unit">p/min</span></dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punto morto inf.</dt><dd class="rg-floor-runs__number">1,9</dd></div>
+                  <div class="rg-floor-runs__value"><dt class="rg-floor-runs__label">Punti</dt><dd class="rg-floor-runs__number">15.689</dd></div>
+                </dl>
+                <a class="rg-button rg-button--secondary rg-floor-runs__change" href="?cambia=stop-31#stop-31" aria-describedby="stop-31-n">Cambia</a>
+              </div>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+    </div>
+
+  </div>
+
+  <div class="rg-floor__actions" data-stato="corso">
+    <a class="rg-button rg-button--outline" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Problema</a>
+    <button class="rg-button rg-button--secondary" type="submit" form="pausa">Pausa</button>
+    <button class="rg-button rg-button--primary rg-floor__main" type="submit" form="fine"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-conferma"></use></svg>Fine ricamo</button>
+  </div>
+
+</div>
+  </main>
+
+</div>
+
+<!-- GLI ALTRI STATI: il markup esatto del contatore e della barra delle azioni. -->
+<template id="stato-inizio">
+  <section class="rg-floor-timer rg-floor-timer--idle" aria-label="Tempo del ricamo">
+    <p class="rg-floor-timer__state">Da iniziare</p>
+    <p class="rg-floor-timer__time"><span aria-hidden="true">—</span><span class="rg-u-visually-hidden">non iniziato</span></p>
+  </section>
+  <div class="rg-floor__actions">
+    <a class="rg-button rg-button--outline" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Problema</a>
+    <button class="rg-button rg-button--primary rg-floor__main" type="submit" form="inizia">Inizia ricamo</button>
+  </div>
+</template>
+<template id="stato-pausa">
+  <section class="rg-floor-timer rg-floor-timer--paused" aria-label="Tempo del ricamo">
+    <p class="rg-floor-timer__state">In pausa</p>
+    <p class="rg-floor-timer__time">42<span class="rg-floor-timer__unit">min</span></p>
+    <ul class="rg-floor-timer__detail">
+      <li>in pausa dalle <time>10:22</time></li>
+      <li>1 pausa di 8 min</li>
+    </ul>
+  </section>
+  <div class="rg-floor__actions">
+    <a class="rg-button rg-button--outline" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Problema</a>
+    <button class="rg-button rg-button--secondary" type="submit" form="riprendi">Riprendi</button>
+    <button class="rg-button rg-button--primary rg-floor__main" type="submit" form="fine"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-conferma"></use></svg>Fine ricamo</button>
+  </div>
+</template>
+<template id="stato-fine">
+  <section class="rg-floor-timer" aria-label="Tempo del ricamo">
+    <p class="rg-floor-timer__state">Finito</p>
+    <p class="rg-floor-timer__time">1<span class="rg-floor-timer__unit">h</span> 12<span class="rg-floor-timer__unit">min</span></p>
+    <ul class="rg-floor-timer__detail">
+      <li><time>9:40</time> – <time>11:00</time></li>
+      <li>2 pause, 8 min in tutto</li>
+    </ul>
+  </section>
+  <div class="rg-floor__actions">
+    <a class="rg-button rg-button--outline" href="#"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg>Problema</a>
+    <a class="rg-button rg-button--primary rg-floor__main" href="#">Tutte le fasi</a>
+  </div>
+</template>
+<!-- LO STOP 22 IN MODIFICA (?cambia=stop-22): dentro __detail, una rg-floor-card--editing al posto della griglia. -->
+<template id="stato-cambia">
+  <div class="rg-floor-runs__detail">
+    <section class="rg-floor-card rg-floor-card--editing" aria-labelledby="stop-22-n">
+      <form class="rg-floor-card__form" method="post" action="#">
+        <div class="rg-floor-card__fields">
+          <div class="rg-field"><label class="rg-field__label" for="s22-sopra">filo sopra</label><input class="rg-input" id="s22-sopra" name="filo_sopra" value="689/30 CF"></div>
+          <div class="rg-field"><label class="rg-field__label" for="s22-sotto">filo sotto</label><input class="rg-input" id="s22-sotto" name="filo_sotto"></div>
+          <div class="rg-field"><label class="rg-field__label" for="s22-ago">tipologia ago</label><select class="rg-select" id="s22-ago" name="ago"><option selected>70</option><option>75</option><option>90</option></select></div>
+          <div class="rg-field"><label class="rg-field__label" for="s22-vel">velocità</label><div class="rg-field-with-unit"><input class="rg-input rg-input--numeric" id="s22-vel" name="velocita" inputmode="decimal" value="750"><span>p/min</span></div></div>
+          <div class="rg-field"><label class="rg-field__label" for="s22-pmi">punto morto inf.</label><input class="rg-input rg-input--numeric" id="s22-pmi" name="pmi" inputmode="decimal" value="2,1"></div>
+          <div class="rg-field"><label class="rg-field__label" for="s22-punti">punti</label><input class="rg-input rg-input--numeric" id="s22-punti" name="punti" inputmode="numeric" value="7418"></div>
+        </div>
+        <div class="rg-floor-card__actions">
+          <a class="rg-button rg-button--secondary" href="#stop-22">Annulla</a>
+          <button class="rg-button rg-button--primary" type="submit">Salva</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</template>
+<script>
+/* SOLO PER LA PAGINA D'ESEMPIO (non e del DS): ?stato=inizio|pausa|fine mette il contatore e la barra di
+   quello stato, presi dai <template> qui sopra; ?stato=cambia apre lo stop 22 in modifica. Nella
+   piattaforma li scrive il Jinja. */
+(function () {
+  var stato = new URLSearchParams(location.search).get("stato");
+  var t = stato && document.getElementById("stato-" + stato);
+  if (!t) { return; }
+  var nuovo = t.content;
+  if (stato === "cambia") {
+    document.querySelector("#stop-22 > .rg-floor-runs__detail").replaceWith(nuovo.querySelector(".rg-floor-runs__detail").cloneNode(true));
+    return;
+  }
+  document.querySelector(".rg-floor-timer").replaceWith(nuovo.querySelector(".rg-floor-timer").cloneNode(true));
+  document.querySelector(".rg-floor__actions").replaceWith(nuovo.querySelector(".rg-floor__actions").cloneNode(true));
+})();
+</script>
+</body>
+</html>

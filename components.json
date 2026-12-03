@@ -8400,7 +8400,7 @@
       "doc": "components/floor-scope.md",
       "specimenAnchor": "floor-scope",
       "snippet": "<section class=\"rg-floor-scope rg-floor-scope--active\" aria-labelledby=\"vale-per vale-per-valore\"><p class=\"rg-floor-scope__label\" id=\"vale-per\">Questi valori valgono per</p><p class=\"rg-floor-scope__value\" id=\"vale-per-valore\"><svg class=\"rg-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"icons/rg-icons.svg#rg-icon-conferma\"></use></svg>Tutto il prodotto</p><p class=\"rg-floor-scope__note\">Una fase sola con tutte le parti dentro</p><form class=\"rg-floor-scope__action\" method=\"post\" action=\"#\"><button class=\"rg-button rg-button--secondary\" type=\"submit\" aria-describedby=\"vale-per\">Solo Tomaia</button></form></section>",
-      "notes": "PROPOSTA 1.66.0. Ultimo figlio di rg-floor__work, uno per schermata. __action e il contenitore (form o div) di UN rg-button, non il bottone; puo mancare, come la nota. Icona conferma nel valore solo in --active. Sul nero il bottone diventa di solo contorno bianco qualunque variante porti (niente --danger). Nero e non --rg-color-scope (ambra): sul tablet il colore e solo per cio che e cambiato o manca e l'ambra sta a 10 gradi dal giallo del cambiato. Non e un parametro: per quelli rg-floor-setting.",
+      "notes": "1.66.0. Ultimo figlio di rg-floor__work, uno per schermata. __action e il contenitore (form o div) di UN rg-button, non il bottone; puo mancare, come la nota. Icona conferma nel valore solo in --active. Sul nero il bottone diventa di solo contorno bianco qualunque variante porti (niente --danger). Nero e non --rg-color-scope (ambra): sul tablet il colore e solo per cio che e cambiato o manca e l'ambra sta a 10 gradi dal giallo del cambiato. Non e un parametro: per quelli rg-floor-setting.",
       "keywords": [
         "ambito",
         "scope",
@@ -8487,7 +8487,7 @@
       "doc": "components/floor-choice.md",
       "specimenAnchor": "floor-choice",
       "snippet": "<fieldset class=\"rg-floor-choice\"><legend>Sabbiatura</legend><div class=\"rg-floor-choice__options\"><label class=\"rg-floor-choice__option\"><input type=\"radio\" name=\"sabbiatura\" value=\"automatica\" checked><span>Automatica</span></label><label class=\"rg-floor-choice__option\"><input type=\"radio\" name=\"sabbiatura\" value=\"manuale\"><span>Manuale</span></label></div></fieldset>",
-      "notes": "PROPOSTA 1.66.0. fieldset + legend + radio nativi ridisegnati con i soli bordi (tondo vuoto / anello pieno). grid-column 1 / -1: prima o dopo i campi a colonna. Alta 64 come gli input. Scelta = campitura nera + anello; il peso non cambia (niente salti di riga). flex 1 1 0 con min-width min-content: larghe uguali finche ci stanno, poi a capo. Da 4 opzioni rg-select. Un radio non si deseleziona: se vuoto deve restare possibile, rg-select. Richiede :has().",
+      "notes": "1.66.0. fieldset + legend + radio nativi ridisegnati con i soli bordi (tondo vuoto / anello pieno). grid-column 1 / -1: prima o dopo i campi a colonna. Alta 64 come gli input. Scelta = campitura nera + anello; il peso non cambia (niente salti di riga). flex 1 1 0 con min-width min-content: larghe uguali finche ci stanno, poi a capo. Da 4 opzioni rg-select. Un radio non si deseleziona: se vuoto deve restare possibile, rg-select. Richiede :has().",
       "keywords": [
         "scelta",
         "bottoni grandi",

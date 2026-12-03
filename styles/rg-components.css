@@ -1367,7 +1367,7 @@ a.rg-chip { text-decoration: none; }
    intero in title e nel DOM. Superficie rientrante dentro la testa bianca: un oggetto, non una card.
    Respiro di 12 px intorno ai controlli (design-rules §5). */
 .rg-document { display: grid; gap: var(--rg-space-2); min-width: 0; }
-.rg-document__bar { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--rg-space-3); padding: var(--rg-space-3) var(--rg-space-3) var(--rg-space-3) var(--rg-space-4); background: var(--rg-color-surface); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); border-radius: var(--rg-radius-md); }
+.rg-document__bar { min-width: 0; display: flex; flex-wrap: nowrap; align-items: center; gap: var(--rg-space-3); padding: var(--rg-space-3) var(--rg-space-3) var(--rg-space-3) var(--rg-space-4); background: var(--rg-color-surface); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); border-radius: var(--rg-radius-md); }
 .rg-document__file { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: var(--rg-space-2); }
 .rg-document__icon { flex: none; color: var(--rg-color-text-secondary); }
 .rg-document__kind { flex: none; color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xs); font-weight: var(--rg-weight-medium); letter-spacing: var(--rg-letter-label); text-transform: uppercase; white-space: nowrap; }
@@ -3884,7 +3884,7 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
   .rg-floor-card__actions > .rg-button { font-size: var(--rg-font-size-md); }
 }
 
-/* ── UNA SCELTA A BOTTONI GRANDI: rg-floor-choice (proposta 1.66.0) ─────────────────────────────────
+/* ── UNA SCELTA A BOTTONI GRANDI: rg-floor-choice (1.66.0) ─────────────────────────────────
    Dentro rg-floor-card__fields, in modifica, al posto della tendina quando le opzioni sono 2 o 3
    («Automatica | Manuale»): due tocchi (apri, scegli) diventano uno e le opzioni si vedono tutte. E un
    fieldset di radio NATIVI, senza script: le frecce scelgono, un solo Tab per il gruppo, il valore parte
@@ -4189,7 +4189,7 @@ details[open] > .rg-floor-runs__row::after { content: "\2212"; content: "\2212" 
   .rg-floor-runs__detail > .rg-floor-card--editing { padding: var(--rg-space-2); }
 }
 
-/* ── PER COSA VALGONO QUESTI VALORI: rg-floor-scope (proposta 1.66.0) ───────────────────────────────
+/* ── PER COSA VALGONO QUESTI VALORI: rg-floor-scope (1.66.0) ───────────────────────────────
    In fondo a rg-floor__work, dopo le card e dopo «Aggiungi pressata»: «Questi valori valgono per» solo la
    parte o tutto il prodotto. Era una rg-floor-setting uguale alle altre, in alto: «lo metterei in fondo e lo
    renderei un po' piu diverso, soprattutto se attivo» (Lorenzo, 02/12). Non e un parametro della fase: e

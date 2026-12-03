@@ -1,4 +1,4 @@
-# Floor choice (una scelta a bottoni grandi) — proposta 1.66.0
+# Floor choice (una scelta a bottoni grandi) (1.66.0)
 
 ## Scopo
 

@@ -1,4 +1,4 @@
-# Floor scope (per cosa valgono questi valori) — proposta 1.66.0
+# Floor scope (per cosa valgono questi valori) (1.66.0)
 
 ## Scopo
 

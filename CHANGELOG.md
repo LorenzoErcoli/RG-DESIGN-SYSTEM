@@ -7,10 +7,10 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
-## 1.66.0 — 2026-12-02 (proposta, ramo `tablet-vale-per`)
+## 1.66.0 — 2026-12-03
 
 **Minor.** Due componenti nuovi della famiglia `rg-floor*` (tablet di reparto). Nessun token nuovo, nessuna
-classe tolta o rinominata, nessun cambio d'aspetto per chi non usa le classi nuove.
+classe tolta o rinominata, nessun cambio d'aspetto per chi non usa le classi nuove. Con una correzione.
 
 ### Nuovo
 
@@ -24,6 +24,12 @@ classe tolta o rinominata, nessun cambio d'aspetto per chi non usa le classi nuo
 - `rg-floor-choice` — una scelta fra **2 o 3 opzioni** a bottoni grandi dentro `rg-floor-card__fields`, al posto
   della tendina («Automatica | Manuale»). `<fieldset>` di radio nativi, niente script, alta 64, riga intera. La
   scelta è nera piena con l'anello pieno al posto del tondo vuoto ([floor-choice](components/floor-choice.md)).
+
+### Corretto
+
+- `rg-document__bar` non si restringeva sotto la larghezza del suo testo: e' un elemento di griglia e gli mancava
+  `min-width: 0`. Con «Nessuna scheda su questa fase.» (una riga sola) la pagina della fase a 375 px era larga 417.
+  Adesso il nome si accorcia coi puntini, come gia' previsto, e la pagina resta a 375.
 
 ### Misurato
 

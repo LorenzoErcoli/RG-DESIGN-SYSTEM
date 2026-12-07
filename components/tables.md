@@ -594,6 +594,18 @@ prima riga. Fuori dal blocco compatto: in alto e basta.
 Il `rowspan` è **facoltativo**: senza, la sottoriga attraversa tutta la tabella (`colspan` pari al
 numero delle colonne) e lo stop si legge lo stesso dal testo dell'etichetta.
 
+## Il tipo accanto al nome: l'accoppiato (proposta 1.67.0)
+
+Un materiale **accoppiato** si segna nella sua cella con `rg-badge rg-badge--laminated` («ACC»),
+**prima** del nome e separato da uno spazio. È lo stesso segno della tendina di `rg-lookup` e del
+foglio: viola a schermo, nero su bianco col filetto dentro `rg-worksheet-block` / `rg-part-sheet` e in
+stampa, dove diventa inline e **non alza la riga** (in `rg-table--hand` la colonna stretta tiene segno e
+nome su due righe di testo). Regole e misure in [badges](badges.md#laccoppiato-rg-badge--laminated-proposta-1670).
+
+```html
+<td><span class="rg-badge rg-badge--laminated" title="Accoppiato">ACC</span> TOPAZIO RAMIE + TELINA</td>
+```
+
 ## Il contenitore che scorre, in stampa (`rg-table-wrap`, 1.49.0)
 
 A schermo `rg-table-wrap` ha `overflow-x: auto`: una tabella larga scorre invece di rompere la

@@ -810,7 +810,8 @@
           "rg-lookup__figure",
           "rg-lookup__group",
           "rg-lookup__group-title",
-          "rg-lookup__group-list"
+          "rg-lookup__group-list",
+          "rg-lookup__mark"
         ],
         "variants": [
           "rg-lookup--code",
@@ -822,21 +823,25 @@
         "related": [
           "rg-autocomplete",
           "rg-input",
-          "rg-field"
+          "rg-field",
+          "rg-badge"
         ]
       },
       "variants": [
         "testo",
         "code",
         "gruppi con titolo (1.48.0)",
-        "riga a nome con cifra (1.48.0)"
+        "riga a nome con cifra (1.48.0)",
+        "segno di tipo nella riga (1.67.0)",
+        "aperto al fuoco con data-min=\"0\" (1.67.0)"
       ],
       "variantsSince": {
         "rg-lookup__group": "1.48.0",
         "rg-lookup__group-title": "1.48.0",
         "rg-lookup__group-list": "1.48.0",
         "rg-lookup__name": "1.48.0",
-        "rg-lookup__figure": "1.48.0"
+        "rg-lookup__figure": "1.48.0",
+        "rg-lookup__mark": "1.67.0"
       },
       "states": [
         "closed",
@@ -848,7 +853,8 @@
         "active-option",
         "grouped",
         "disabled",
-        "read-only"
+        "read-only",
+        "open-on-focus"
       ],
       "tokens": [
         "--rg-z-dropdown",
@@ -869,12 +875,13 @@
         "--rg-color-text-primary",
         "--rg-space-1",
         "--rg-space-2",
-        "--rg-space-3"
+        "--rg-space-3",
+        "--rg-color-laminated"
       ],
       "doc": "components/lookup.md",
       "specimenAnchor": "lookup",
       "snippet": "<div class=\"rg-field\"><label class=\"rg-field__label\" for=\"filo-sopra\">Filo sopra</label><div class=\"rg-lookup rg-lookup--code\" data-min=\"2\"><input class=\"rg-input rg-lookup__input\" id=\"filo-sopra\" type=\"text\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"filo-sopra-lista\" aria-autocomplete=\"list\" autocomplete=\"off\" placeholder=\"Codice filato\"><div class=\"rg-lookup__panel\" hidden><p class=\"rg-lookup__status\" role=\"status\" hidden></p><ul class=\"rg-lookup__list\" id=\"filo-sopra-lista\" role=\"listbox\" aria-label=\"Filati somiglianti\"></ul></div></div><span class=\"rg-field__help\">Se il codice non e in archivio, scrivilo lo stesso: vale quello.</span></div>",
-      "notes": "PROPOSTA 1.45.0. Fratello di rg-autocomplete, NON una sua variante: li le voci stanno nel markup e il filtro e una sottostringa in pagina (venti materiali), qui la pagina parte VUOTA e la lista arriva dal server a ogni battuta (181 codici di filato oggi, ~35.000 articoli di magazzino domani). Namespace separato anche per una ragione pratica: i due campi convivono nell'editor delle schede e un controller delegato su .rg-autocomplete__input prenderebbe anche questo. NON E UNA LISTA CHIUSA: il valore e cio che resta nell'input anche se non e fra i suggerimenti, nessuno stato lo tratta da errore, il campo non si tinge mai (niente is-error, niente aria-invalid). Quattro stati con frasi FISSATE DAL DS in components/lookup.md: --hint sotto soglia (data-min, 2 di suo), --busy in ricerca (aria-busy sulla lista), --empty zero righe, --offline archivio muto (giallo d'avviso, non rosso: il guasto e dell'archivio, non del valore). La riga porta tre pezzi: __code (il valore, mono), __spec (il dato che si controlla, per i filati 'Tit. 30'), __aside (spalla secondaria a destra, FACOLTATIVA). Il pannello e position: fixed perche rg-modal ha overflow: hidden e la colonna della griglia a quattro e larga ~150 px: le misure --rg-lookup-top/left/width le scrive il controller, che deve anche ricollocarlo allo scroll IN CATTURA e al resize. Il DS non serve JS: contratto e controller di riferimento in components/lookup.md e nella vetrina. Il server risponde {codice, titolo, spalla}; l'ordine delle righe e suo, il componente non riordina. ESTENSIONE 1.48.0, additiva: (1) GRUPPI CON TITOLO quando le proposte vengono da posti diversi (di questo prodotto / basi / dal magazzino): li.rg-lookup__group role=group aria-labelledby -> span.rg-lookup__group-title role=presentation (maiuscolo da CSS, sticky in cima mentre il pannello scorre) + ul.rg-lookup__group-list role=none con le option; listbox > group > option, i titoli NON sono opzioni e le frecce li saltano (il controller cerca .rg-lookup__option in tutta la lista, non lista.children). (2) RIGA A NOME: rg-lookup__name (corpo, non mono, va a capo) al posto di __code quando la voce e un nome; rg-lookup__figure a destra per una cifra da confrontare (prezzo '3,20 €/m', mono tabulare, testo primario). Il server puo rispondere {gruppi:[{titolo, righe:[{nome, spec, cifra, valore?}]}]} oppure la lista piatta di prima; i gruppi vuoti non si disegnano; valore = valore || codice || nome. La frase --empty senza --code diventa 'Nessuna voce somigliante...'; con --code resta identica. Tavola in vetrina: #lookup-groups. ESTENSIONE 1.53.0, additiva, nessuna classe e nessun token nuovo, solo il contratto JS: il `change` che il componente manda quando si SCEGLIE UNA RIGA e un CustomEvent e porta quella riga in detail.riga, com'e arrivata dal server (l'oggetto di partenza, non quello passato per la mappa `riga`). Serve perche LO STESSO NOME PUO STARE IN DUE GRUPPI - la base e l'articolo di magazzino omonimo (regia 2026-10-29: si sceglieva la base TERMOGARZA PESANTE BIANCA e si apriva la conferma dell'articolo di magazzino): le due righe scrivono nel campo LO STESSO TESTO, e una mappa da valore a riga fa vincere l'ultima arrivata. A TESTO BATTUTO non c'e riga: il change e quello del browser e non ha detail, quindi si legge sempre `e.detail && e.detail.riga` e l'assenza vuol dire che vale il testo nel campo. Per chi legge solo e.target.value non cambia niente: CustomEvent e un Event, il tipo resta change e risale come prima. Nel controller di riferimento sono due righe: opzione() tiene la riga su li._dato, scegli() manda il CustomEvent. La copia del controller nel prodotto va RIPORTATA IN PARI, altrimenti le due divergono.",
+      "notes": "PROPOSTA 1.45.0. Fratello di rg-autocomplete, NON una sua variante: li le voci stanno nel markup e il filtro e una sottostringa in pagina (venti materiali), qui la pagina parte VUOTA e la lista arriva dal server a ogni battuta (181 codici di filato oggi, ~35.000 articoli di magazzino domani). Namespace separato anche per una ragione pratica: i due campi convivono nell'editor delle schede e un controller delegato su .rg-autocomplete__input prenderebbe anche questo. NON E UNA LISTA CHIUSA: il valore e cio che resta nell'input anche se non e fra i suggerimenti, nessuno stato lo tratta da errore, il campo non si tinge mai (niente is-error, niente aria-invalid). Quattro stati con frasi FISSATE DAL DS in components/lookup.md: --hint sotto soglia (data-min, 2 di suo), --busy in ricerca (aria-busy sulla lista), --empty zero righe, --offline archivio muto (giallo d'avviso, non rosso: il guasto e dell'archivio, non del valore). La riga porta tre pezzi: __code (il valore, mono), __spec (il dato che si controlla, per i filati 'Tit. 30'), __aside (spalla secondaria a destra, FACOLTATIVA). Il pannello e position: fixed perche rg-modal ha overflow: hidden e la colonna della griglia a quattro e larga ~150 px: le misure --rg-lookup-top/left/width le scrive il controller, che deve anche ricollocarlo allo scroll IN CATTURA e al resize. Il DS non serve JS: contratto e controller di riferimento in components/lookup.md e nella vetrina. Il server risponde {codice, titolo, spalla}; l'ordine delle righe e suo, il componente non riordina. ESTENSIONE 1.48.0, additiva: (1) GRUPPI CON TITOLO quando le proposte vengono da posti diversi (di questo prodotto / basi / dal magazzino): li.rg-lookup__group role=group aria-labelledby -> span.rg-lookup__group-title role=presentation (maiuscolo da CSS, sticky in cima mentre il pannello scorre) + ul.rg-lookup__group-list role=none con le option; listbox > group > option, i titoli NON sono opzioni e le frecce li saltano (il controller cerca .rg-lookup__option in tutta la lista, non lista.children). (2) RIGA A NOME: rg-lookup__name (corpo, non mono, va a capo) al posto di __code quando la voce e un nome; rg-lookup__figure a destra per una cifra da confrontare (prezzo '3,20 €/m', mono tabulare, testo primario). Il server puo rispondere {gruppi:[{titolo, righe:[{nome, spec, cifra, valore?}]}]} oppure la lista piatta di prima; i gruppi vuoti non si disegnano; valore = valore || codice || nome. La frase --empty senza --code diventa 'Nessuna voce somigliante...'; con --code resta identica. Tavola in vetrina: #lookup-groups. ESTENSIONE 1.53.0, additiva, nessuna classe e nessun token nuovo, solo il contratto JS: il `change` che il componente manda quando si SCEGLIE UNA RIGA e un CustomEvent e porta quella riga in detail.riga, com'e arrivata dal server (l'oggetto di partenza, non quello passato per la mappa `riga`). Serve perche LO STESSO NOME PUO STARE IN DUE GRUPPI - la base e l'articolo di magazzino omonimo (regia 2026-10-29: si sceglieva la base TERMOGARZA PESANTE BIANCA e si apriva la conferma dell'articolo di magazzino): le due righe scrivono nel campo LO STESSO TESTO, e una mappa da valore a riga fa vincere l'ultima arrivata. A TESTO BATTUTO non c'e riga: il change e quello del browser e non ha detail, quindi si legge sempre `e.detail && e.detail.riga` e l'assenza vuol dire che vale il testo nel campo. Per chi legge solo e.target.value non cambia niente: CustomEvent e un Event, il tipo resta change e risale come prima. Nel controller di riferimento sono due righe: opzione() tiene la riga su li._dato, scegli() manda il CustomEvent. La copia del controller nel prodotto va RIPORTATA IN PARI, altrimenti le due divergono. ESTENSIONE 1.67.0 (proposta, numero da confermare), additiva. (1) IL SEGNO DI TIPO: la riga del server puo portare \"segno\": \"accoppiato\"; il controller di riferimento lo disegna come PRIMO pezzo della riga, <span class=\"rg-lookup__mark rg-badge rg-badge--laminated\" title=\"Accoppiato\">ACC</span>, da una tabella sua (SEGNI: il server dice CHE COSA e la riga, il DS come si scrive, cosi tendina, tabella e foglio dicono la stessa sigla). Un segno sconosciuto non si disegna. Il segno NON entra nel valore: nel campo resta valore || codice || nome; detail.riga lo porta. Chi passa una sua `riga` (mappa) deve aggiungere segno: r.segno || ''. Se il nome comincia gia con la sigla, la riga puo mandare nome senza sigla e valore intero. (2) APERTO AL FUOCO: con data-min=\"0\", al fuoco a campo vuoto (e quando si cancella tutto) parte una richiesta MUTA con q vuoto: niente «Cerco…», il pannello si apre solo se tornano righe e solo se il campo ha ancora il fuoco; con zero righe o archivio muto resta chiuso, niente frase --empty/--offline. Con soglia > 0 non cambia nulla. Sola lettura: niente richiesta. Tavola in vetrina: #accoppiato.",
       "keywords": [
         "lookup",
         "autocomplete remoto",
@@ -936,7 +943,22 @@
         "listbox group",
         "grouped combobox",
         "section header",
-        "price column"
+        "price column",
+        "segno",
+        "segno di tipo",
+        "accoppiato",
+        "accoppiati",
+        "ACC",
+        "badge nella riga",
+        "apri al fuoco",
+        "aperto al fuoco",
+        "focus",
+        "open on focus",
+        "data-min 0",
+        "soglia zero",
+        "proposte a campo vuoto",
+        "suggerimenti senza battere",
+        "show suggestions on focus"
       ]
     },
     {
@@ -1437,7 +1459,8 @@
           "rg-badge--thread",
           "rg-badge--operation",
           "rg-badge--season-sage",
-          "rg-badge--season-blue"
+          "rg-badge--season-blue",
+          "rg-badge--laminated"
         ]
       },
       "variants": [
@@ -1454,12 +1477,13 @@
       "tokens": [
         "--rg-color-*",
         "--rg-radius-pill",
-        "--rg-border-hairline"
+        "--rg-border-hairline",
+        "--rg-color-laminated"
       ],
       "doc": "components/badges.md",
       "specimenAnchor": "badges",
       "snippet": "<span class=\"rg-badge rg-badge--validated\">Validato</span>\n<span class=\"rg-badge rg-badge--draft\">Bozza</span>\n<span class=\"rg-badge rg-badge--count rg-badge--estimated\">3 anomalie</span>",
-      "notes": "Ciclo di vita: --draft, --review (in revisione), --validated, --archived. Pipeline di ingestione: --pending, --parsed. Non esiste --in-review: usare --review. Le varianti si distinguono anche in scala di grigi (pallino vuoto, bordo tratteggiato). Mai riempimenti pastello. 1.30.0: il segnalino «N proposte» (proposte di modifica da decidere) accanto a una parte in tabella o a una fase nel percorso e rg-badge rg-badge--review rg-badge--count con la parola («2 proposte»): nessuna classe nuova.",
+      "notes": "Ciclo di vita: --draft, --review (in revisione), --validated, --archived. Pipeline di ingestione: --pending, --parsed. Non esiste --in-review: usare --review. Le varianti si distinguono anche in scala di grigi (pallino vuoto, bordo tratteggiato). Mai riempimenti pastello. 1.30.0: il segnalino «N proposte» (proposte di modifica da decidere) accanto a una parte in tabella o a una fase nel percorso e rg-badge rg-badge--review rg-badge--count con la parola («2 proposte»): nessuna classe nuova. PROPOSTA 1.67.0 (numero da confermare): rg-badge--laminated, l'ACCOPPIATO (materiale nato da un'accoppiatura in calandra, sigla ACC). Variante di categoria come --material/--thread/--operation (radius compatto, pallino) ma con un colore SUO, --rg-color-laminated (viola #6d28d9, token nuovo), anche su parola e filetto, fondo al 12% come le stagionali: 7,10:1 sul bianco, 5,82:1 sul fondo. Viola perche e l'unica tinta libera: non ambra (ambito), non i verdi (gemella, conforme, salvia), non il giallo (cambiato), non i colori delle parti, non il powder blue dei fili. La parola e SEMPRE «ACC» (title=\"Accoppiato\"). Lo stesso segno in tre posti con la stessa classe: nella tendina di rg-lookup (rg-lookup__mark, dal campo segno: \"accoppiato\" della riga), prima del nome in una cella di rg-table, sul foglio. Dentro rg-worksheet-block / rg-part-sheet e in @media print diventa inline, nero su bianco, filetto nero, senza pallino, interlinea 0: non alza la riga (misurato su A4 col foglio del ricamo, Materiale 12ch, nome a 11 lettere: 43 px con e senza segno, 35 al gradino 2 di rg-print-fit; limite dichiarato: un nome che da solo va gia a capo col segno fa una riga di testo in piu). Niente print-color-adjust: su carta il colore non conta, il bordo esce da qualunque stampante.",
       "keywords": [
         "badge",
         "stato",
@@ -1485,8 +1509,25 @@
         "anomalie",
         "n proposte",
         "proposte da decidere",
-        "segnalino proposte"
-      ]
+        "segnalino proposte",
+        "accoppiato",
+        "accoppiati",
+        "accoppiatura",
+        "calandra",
+        "ACC",
+        "laminated",
+        "laminato",
+        "bonded",
+        "tipo di materiale",
+        "materiale accoppiato",
+        "segno di tipo",
+        "viola",
+        "violet",
+        "purple"
+      ],
+      "variantsSince": {
+        "rg-badge--laminated": "1.67.0"
+      }
     },
     {
       "id": "navigation",

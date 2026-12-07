@@ -46,6 +46,10 @@ Due estensioni della **lista**, indipendenti dalla variante del campo (1.48.0):
 | --- | --- | --- |
 | **gruppi con titolo** | `rg-lookup__group`, `rg-lookup__group-title`, `rg-lookup__group-list` | le proposte vengono da posti diversi e chi sceglie deve sapere da dove ([sotto](#gruppi-con-titolo)) |
 | **riga a nome** | `rg-lookup__name` al posto di `rg-lookup__code`, più `rg-lookup__figure` a destra | la voce è un nome («CANVAS GREGGIO»), non un codice, e porta una cifra da confrontare (un prezzo) |
+| **segno di tipo** (proposta 1.67.0) | `rg-lookup__mark`, con la forma di `rg-badge rg-badge--laminated` | la riga è di un **tipo** che chi sceglie deve vedere subito: oggi l'**accoppiato** («ACC») ([sotto](#il-segno-di-tipo-proposta-1670)) |
+
+È un'estensione del **comportamento** (proposta 1.67.0): con `data-min="0"` il pannello **si apre al
+fuoco**, a campo vuoto, se l'archivio ha qualcosa da proporre ([sotto](#aperto-al-fuoco-data-min0-proposta-1670)).
 
 Per i materiali dell'editor ricamo si usa `rg-lookup` **senza** `--code` (si batte un nome), con i
 gruppi e con la riga a nome.
@@ -63,6 +67,7 @@ cima al pannello e porta un modificatore per volta.
 | l'archivio ha risposto zero righe | `rg-lookup__status--empty` | con `--code`: «Nessun codice somigliante. Quello che hai scritto resta valido.» — senza: «Nessuna voce somigliante. Quello che hai scritto resta valido.» (1.48.0: chi batte «canvas» non ha scritto un codice) |
 | l'archivio non ha risposto | `rg-lookup__status--offline` | «Archivio non raggiungibile. Quello che hai scritto resta valido.» |
 | ci sono righe | la riga di stato è `hidden` | — |
+| `data-min="0"` e campo **vuoto** (al fuoco o dopo aver cancellato tutto) | nessuna | **nessuna frase**: si apre solo se tornano righe, altrimenti resta chiuso (1.67.0) |
 
 Tre cose da non perdere:
 
@@ -124,6 +129,37 @@ CANVAS GREGGIO        h150 · h160                      3,20 €/m
   accanto al valore.
 - Le altezze si scrivono **con la loro sigla** («h150 · h160»), mai numeri nudi — stessa ragione
   di «Tit. 30».
+
+### Il segno di tipo (proposta 1.67.0)
+
+```
+[ACC] TOPAZIO RAMIE + TELINA      h140                        8,40 €/m
+└ __mark  └ __name                └ __spec                    └ __figure
+```
+
+Un **accoppiato** è un materiale che nasce da un'accoppiatura in calandra. Scegliendo il materiale
+di uno stop, «gli accoppiati devono comparire subito e avere un colore diverso» (Lorenzo, 07/12). Il
+segno è il **primo pezzo della riga**, prima di codice o nome: è lì che l'occhio scorre la colonna.
+
+| Parte | Cos'è | Forma |
+| --- | --- | --- |
+| `rg-lookup__mark` | il **tipo** della voce, quando chi sceglie deve vederlo subito | quella di [`rg-badge rg-badge--laminated`](badges.md#laccoppiato-rg-badge--laminated-proposta-1670): la parola **ACC**, viola, filetto e fondo chiaro; non si stringe |
+
+- **È lo stesso segno della tabella e del foglio.** Il controller disegna
+  `<span class="rg-lookup__mark rg-badge rg-badge--laminated" title="Accoppiato">ACC</span>`:
+  `__mark` dà il posto nella riga, il badge dà la forma. Tre posti, una classe, una parola.
+- **Il server dice che cosa è la riga, il DS come si scrive.** La riga porta
+  `"segno": "accoppiato"`; la parola («ACC») e la classe le sceglie il controller di riferimento, da
+  una tabella sua (`SEGNI`). Così la tendina, la tabella e il foglio non possono scrivere due parole
+  diverse. Un segno che il DS non conosce **non si disegna** (nessun errore).
+- **Il segno non entra nel valore.** Nel campo finisce `valore || codice || nome`, come prima: chi
+  sceglie un accoppiato scrive il suo nome, non «ACC». E il `change` porta la riga intera in
+  `detail.riga`, segno compreso.
+- **Se il nome comincia già con la sigla** («ACC TOPAZIO RAMIE + TELINA»), la riga direbbe «ACC ACC».
+  Il nome da mostrare può non essere il valore: la riga può portare `"nome": "TOPAZIO RAMIE + TELINA"`
+  e `"valore": "ACC TOPAZIO RAMIE + TELINA"`. La scelta è del prodotto.
+- **Il colore non è l'unico segnale**: c'è sempre la parola, e in scala di grigi resta un riquadro
+  con «ACC» dentro.
 
 ## Gruppi con titolo
 
@@ -195,6 +231,27 @@ intercettato**: il testo battuto è già il valore.
 **La soglia si dichiara, non si indovina**: `data-min` sulla radice (2 se assente). Sotto la
 soglia non parte nessuna richiesta — con 35.000 articoli, una ricerca su un carattere è una
 risposta inutile pagata da tutti.
+
+### Aperto al fuoco: `data-min="0"` (proposta 1.67.0)
+
+Con la soglia a **zero** il campo chiede all'archivio anche **a testo vuoto**, e lo fa da sé **al
+fuoco**: chi entra nel materiale di uno stop vede subito le proposte (gli accoppiati del prodotto, i
+materiali già usati) senza battere niente. Serve quando a testo vuoto il server ha **poche righe che
+valgono**, non l'archivio intero: è il server a decidere cosa mandare per `q` vuoto.
+
+| Quando | Cosa succede |
+| --- | --- |
+| fuoco, campo **vuoto** | parte la richiesta con `q` vuoto, **in silenzio**: niente «Cerco…», il pannello non si apre ancora |
+| tornano righe | il pannello si apre con le righe, senza riga di stato |
+| tornano **zero** righe | il pannello **resta chiuso**. Niente «Nessuna voce somigliante»: non si è scritto niente, e non c'è nessun valore da dichiarare valido |
+| l'archivio non risponde | il pannello resta chiuso; la frase `--offline` arriva alla prima battuta, come sempre |
+| il fuoco è uscito prima della risposta | la risposta si disegna ma il pannello **non si apre** su un campo che non ha il fuoco |
+| si cancella tutto il testo | come al fuoco: richiesta muta, pannello aperto solo se ci sono righe |
+| fuoco su un campo **già scritto** | niente: si chiede alla prima battuta, come prima |
+| **↓** a pannello chiuso e campo vuoto | come al fuoco |
+
+**Con una soglia maggiore di zero non cambia nulla**: niente al fuoco, e sotto soglia la frase
+«Batti almeno N caratteri». Un campo in sola lettura non chiede neanche al fuoco.
 
 **Il pannello è `position: fixed`, e non per gusto.** Il campo vive in due posti che lo
 taglierebbero: una griglia di quattro colonne (Filo sopra · Colore sopra · Filo sotto · Colore
@@ -319,8 +376,8 @@ ammesso: chi ascolta non avrebbe nessun altro modo di sapere quale riga era.
 Indipendente da librerie, nessuna dipendenza. `cerca(q)` restituisce una Promise con le righe
 del server — **una lista di righe**, oppure **`{gruppi: [{titolo, righe}]}`** (1.48.0); `riga` è
 facoltativo e serve solo se il server parla un'altra lingua. Una riga, dopo `riga`, è
-`{valore, codice, nome, spec, spalla, cifra}`: tutti facoltativi tranne `valore`, i vuoti non si
-disegnano.
+`{valore, codice, nome, spec, spalla, cifra, segno}`: tutti facoltativi tranne `valore`, i vuoti non si
+disegnano (1.67.0: `segno`).
 
 Cosa cambia dalla 1.45.0 (le parti segnate `1.48.0` nel codice): `righe()` cerca le opzioni in
 tutta la lista invece di prendere i figli, `disegna()` accetta i gruppi e restituisce quante
@@ -330,6 +387,12 @@ risultato» dipende da `--code`. Con le risposte dei filati di oggi il comportam
 Cosa cambia dalla 1.48.0 (le parti segnate `1.53.0`): due righe sole — `opzione()` tiene la riga
 di partenza su `li._dato`, e `scegli()` manda un `CustomEvent` al posto di un `Event`, con quella
 riga in `detail.riga`.
+
+Cosa cambia dalla 1.53.0 (le parti segnate `1.67.0`, numero da confermare): la tabella `SEGNI` e il
+campo `segno` della riga, che `opzione()` disegna per primo come `rg-lookup__mark`; in `chiedi()` la
+richiesta **muta** a testo vuoto con soglia zero; un ascoltatore di `focus`. Con soglia maggiore di
+zero, e con righe senza `segno`, il comportamento è identico. **Chi passa una sua `riga`** (la mappa
+dal server) deve aggiungerci `segno: r.segno || ''`, altrimenti il segno non arriva a `opzione()`.
 
 ```js
 function rgLookup(root, { cerca, riga }) {
@@ -345,8 +408,12 @@ function rgLookup(root, { cerca, riga }) {
     + ' somigliante. Quello che hai scritto resta valido.';
   const mappa = riga || (r => ({
     valore: r.valore || r.codice || r.nome, codice: r.codice || '', nome: r.nome || '',
-    spec: r.spec || (r.titolo ? 'Tit. ' + r.titolo : ''), spalla: r.spalla || '', cifra: r.cifra || ''
+    spec: r.spec || (r.titolo ? 'Tit. ' + r.titolo : ''), spalla: r.spalla || '', cifra: r.cifra || '',
+    segno: r.segno || ''                          // 1.67.0
   }));
+  // 1.67.0: il segno di tipo. Il server dice CHE COSA e la riga, il DS come si scrive: la stessa
+  // classe e la stessa parola del badge in tabella e sul foglio. Un segno sconosciuto non si disegna.
+  const SEGNI = { accoppiato: { classe: 'rg-badge--laminated', testo: 'ACC', titolo: 'Accoppiato' } };
   let timer = null, corsa = 0, attiva = -1;
   // 1.48.0: solo le opzioni, ovunque siano — i titoli dei gruppi le frecce li saltano.
   const righe = () => Array.from(lista.querySelectorAll('.rg-lookup__option'));
@@ -395,6 +462,14 @@ function rgLookup(root, { cerca, riga }) {
     li.setAttribute('aria-selected', 'false');
     li.dataset.valore = v.valore;
     li._dato = d;                                 // 1.53.0: la riga com'è arrivata, va con `change`
+    const segno = SEGNI[v.segno];                 // 1.67.0: primo pezzo, mai nel valore
+    if (segno) {
+      const m = document.createElement('span');
+      m.className = 'rg-lookup__mark rg-badge ' + segno.classe;
+      m.title = segno.titolo;
+      m.textContent = segno.testo;
+      li.appendChild(m);
+    }
     [['code', v.codice], ['name', v.nome], ['spec', v.spec],
      ['aside', v.spalla], ['figure', v.cifra]].forEach(([parte, testo]) => {
       if (!testo) return;
@@ -444,20 +519,31 @@ function rgLookup(root, { cerca, riga }) {
     if (q.length < soglia) {
       disegna([]); dimmi('Batti almeno ' + soglia + ' caratteri', 'hint'); apri(true); return;
     }
+    // 1.67.0: soglia zero e niente scritto = richiesta MUTA. Niente «Cerco…» e niente frasi:
+    // il pannello si apre solo se tornano righe, e solo se il campo ha ancora il fuoco.
+    const muta = soglia === 0 && !q;
     const mia = ++corsa;
-    dimmi('Cerco…', 'busy');
-    lista.setAttribute('aria-busy', 'true');
-    apri(true);
+    if (muta) {
+      dimmi('', '');
+      if (!righe().length) apri(false);
+    } else {
+      dimmi('Cerco…', 'busy');
+      lista.setAttribute('aria-busy', 'true');
+      apri(true);
+    }
     Promise.resolve(cerca(q)).then(dati => {
       if (mia !== corsa) return;                  // risposta vecchia: si butta
       lista.removeAttribute('aria-busy');
-      if (disegna(dati || [])) dimmi('', '');     // 1.48.0: conta le opzioni, non i gruppi
+      const n = disegna(dati || []);              // 1.48.0: conta le opzioni, non i gruppi
+      if (muta) { apri(n > 0 && document.activeElement === input); return; }
+      if (n) dimmi('', '');
       else dimmi(VUOTO, 'empty');
       colloca();
     }).catch(() => {
       if (mia !== corsa) return;
       lista.removeAttribute('aria-busy');
       disegna([]);
+      if (muta) { apri(false); return; }          // 1.67.0: nessuno ha scritto niente
       dimmi('Archivio non raggiungibile. Quello che hai scritto resta valido.', 'offline');
       colloca();
     });
@@ -473,6 +559,10 @@ function rgLookup(root, { cerca, riga }) {
   }
 
   input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(chiedi, attesa); });
+  // 1.67.0: con data-min="0" il fuoco a campo vuoto chiede da se (in silenzio).
+  input.addEventListener('focus', () => {
+    if (soglia === 0 && !input.value.trim() && !input.readOnly) chiedi();
+  });
   input.addEventListener('keydown', e => {
     if (e.key === 'Escape') { apri(false); return; }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -536,6 +626,25 @@ La forma più semplice che il controller di riferimento capisce così com'è, se
 - **Il titolo arriva in minuscolo normale**; il maiuscolo lo mette il CSS.
 - Un gruppo senza righe si può mandare: non si vede.
 
+### Il segno (proposta 1.67.0)
+
+```json
+{"gruppi": [
+  {"titolo": "Di questo prodotto", "righe": [
+    {"nome": "TOPAZIO RAMIE + TELINA", "valore": "ACC TOPAZIO RAMIE + TELINA", "segno": "accoppiato"},
+    {"nome": "CANVAS GREGGIO"}
+  ]}
+]}
+```
+
+- **`segno`** è il **tipo** della riga, in una parola del vocabolario del DS. Oggi una sola:
+  `"accoppiato"` → `rg-lookup__mark rg-badge rg-badge--laminated`, parola «ACC». Un valore che il DS
+  non conosce non disegna niente.
+- Il segno **non è nel valore**: il campo riceve `valore || codice || nome`.
+- **A testo vuoto** (`q` vuoto, solo con `data-min="0"`) il server manda **poche righe che valgono**
+  — gli accoppiati del prodotto, i materiali già usati — non l'inizio dell'archivio. Zero righe è una
+  risposta buona: il pannello resta chiuso.
+
 ## Accessibilità
 
 - Combobox ARIA 1.2: `role="combobox"` + `aria-expanded` + `aria-controls` sull'input,
@@ -551,6 +660,10 @@ La forma più semplice che il controller di riferimento capisce così com'è, se
 - La riga attiva da tastiera si distingue **anche in scala di grigi**: oltre al fondo, un filetto
   nero a sinistra (l'hover ha solo il fondo).
 - Bersaglio: 40 px per riga, 44 su `pointer: coarse`.
+- **Il segno è testo** («ACC») dentro l'opzione, quindi entra nel nome che lo screen reader legge;
+  il `title` («Accoppiato») scioglie la sigla al passaggio del puntatore.
+- **Aperto al fuoco** (1.67.0) il pannello si apre solo con righe da leggere: `aria-expanded` passa a
+  `true` insieme a `hidden`, come sempre, e non si annuncia nessuna frase vuota.
 - Nessuna animazione, quindi niente da disattivare con `prefers-reduced-motion`.
 
 **Il componente non va sulla carta.** È un controllo di compilazione, e il pannello esiste solo

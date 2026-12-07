@@ -134,6 +134,28 @@
   --rg-color-changed: #f2c200;
   --rg-color-changed-fill: color-mix(in srgb, var(--rg-color-changed) 25%, var(--rg-color-white));
   --rg-color-changed-edge: color-mix(in srgb, var(--rg-color-changed) 65%, var(--rg-color-black));
+  /* ACCOPPIATO (proposta 1.67.0, numero da confermare) — il TIPO di materiale che nasce da
+     un'accoppiatura in calandra (sigla ACC: «ACC TOPAZIO RAMIE + TELINA»). Vale per UN segno solo,
+     rg-badge--laminated, che e lo stesso in tre posti: nella tendina dei materiali (rg-lookup__mark),
+     accanto al nome in una tabella, sul foglio stampato. «Gli accoppiati devono comparire subito e
+     avere un colore diverso» (Lorenzo, 07/12).
+     NON E UNO STATO ne un'appartenenza: e una CATEGORIA di materiale, come --material/--thread/
+     --operation del badge. Ma quelle hanno un pallino di colore stagionale e il testo nero, e si
+     leggono uguali; questa ha un colore SUO perche deve saltare all'occhio fra decine di materiali.
+     PERCHE VIOLA. E l'unica famiglia di tinta libera. Ambra = ambito (--rg-color-scope); i verdi
+     sono tre volte presi (gemella --rg-color-twin, success, salvia); il giallo e il cambiato
+     (--rg-color-changed); nero, blu info, sabbia, salvia, success, warning e danger sono i colori
+     delle parti (rg-part-mark), e il powder blue e il pallino dei fili. #6d28d9: tinta 263°, 63° dal
+     blu info (200°) e dal powder blue (203°), 97° dal rosso. Saturazione 70%: si vede.
+     CONTRASTI (misurati). Il colore pieno fa da testo e da filetto: 7,10:1 sul bianco, 5,82:1 sul
+     fondo del badge (il 12% nel bianco, derivato nel componente come le varianti stagionali): AA
+     anche ai 10 px del badge. Nero sul viola farebbe 2,96:1: il viola non si usa mai PIENO sotto un
+     testo, e il badge non diventa una campitura (l'ambito resta l'unica).
+     Mai azione, navigazione, focus, testo corrente, stato. Mai da solo: sempre la parola ACC.
+     CARTA. Segno da schermo: niente print-color-adjust. Sul foglio (rg-worksheet-block,
+     rg-part-sheet) e in @media print il badge diventa nero su bianco con il filetto nero — il bordo
+     esce da qualunque stampante, la fotocopia lo tiene; il colore non conta. Vedi components/badges.md. */
+  --rg-color-laminated: #6d28d9;
   --rg-color-accent-sage: var(--rg-color-perugino-sage); --rg-color-accent-blue: var(--rg-color-perugino-powder-blue);
   --rg-color-accent-sand: var(--rg-color-perugino-sand-ochre);
 

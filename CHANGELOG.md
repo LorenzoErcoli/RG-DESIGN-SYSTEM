@@ -7,6 +7,59 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.67.0 — 2026-12-07 (proposta, numero da confermare, ramo `ds/accoppiato-e-fuoco`)
+
+**Minor.** Un token nuovo additivo (`--rg-color-laminated`), una variante del badge, un pezzo di riga del
+lookup e un comportamento opt-in del lookup. Nessuna classe tolta o rinominata, nessun cambio d'aspetto
+per chi non usa le classi nuove, nessun cambio di comportamento per chi non usa `data-min="0"`.
+
+Dalla chat «Calandra»: un **accoppiato** è un materiale nato da un'accoppiatura in calandra (sigla ACC).
+«Scegliendo il materiale di uno stop, gli accoppiati devono comparire subito e avere un colore diverso,
+nella tendina e sul foglio stampato; sul foglio in bianco e nero» (Lorenzo, 07/12).
+
+### Nuovo
+
+- **Token `--rg-color-laminated`** (`#6d28d9`, viola). Il colore del TIPO «accoppiato», un ruolo solo.
+  Viola perché è l'unica tinta libera: non l'ambra dell'ambito, nessuno dei verdi (gemella, conforme,
+  salvia), non il giallo del cambiato, non i colori delle parti, non il powder blue dei fili. Testo e
+  filetto 7,10:1 sul bianco, 5,82:1 sul fondo al 12%. [Regole §4](design-rules.md).
+- **`rg-badge--laminated`** — variante di categoria (come `--material`/`--thread`/`--operation`) con il
+  colore anche su parola e filetto e il fondo al 12%. La parola è sempre **ACC**. Lo stesso segno in tre
+  posti, con la stessa classe: nella tendina, prima del nome in una cella di `rg-table`, sul foglio.
+  **Su carta** (dentro `rg-worksheet-block` / `rg-part-sheet`, e in qualunque `@media print`) diventa
+  inline, nero su bianco, filetto nero, senza pallino, interlinea 0: niente `print-color-adjust`, il bordo
+  esce da ogni stampante ([badges](components/badges.md#laccoppiato-rg-badge--laminated-proposta-1670)).
+- **`rg-lookup__mark`** — il segno di tipo come **primo pezzo** della riga del lookup. La riga del server
+  porta `"segno": "accoppiato"`, e il controller di riferimento disegna
+  `<span class="rg-lookup__mark rg-badge rg-badge--laminated" title="Accoppiato">ACC</span>` da una tabella
+  sua (`SEGNI`). Il segno **non entra nel valore** (`valore || codice || nome`, come prima); `detail.riga`
+  lo porta ([lookup](components/lookup.md#il-segno-di-tipo-proposta-1670)).
+- **`rg-lookup` aperto al fuoco** con `data-min="0"`: al fuoco a campo vuoto (e quando si cancella tutto)
+  parte una richiesta **muta** con `q` vuoto — niente «Cerco…» — e il pannello si apre **solo se tornano
+  righe** e il campo ha ancora il fuoco. Con zero righe o archivio muto resta chiuso: niente «Nessuna voce
+  somigliante». Con soglia maggiore di zero non cambia nulla
+  ([lookup](components/lookup.md#aperto-al-fuoco-data-min0-proposta-1670)).
+
+### Misurato
+
+In Chrome. **Stampa A4** con le colonne del foglio del ricamo (Stop, N. ago, Fili, PMI, VEL, Operazione,
+Materiale 12ch, Tem, Note) e il nome a 11 lettere: «ACC TOPAZIO+TEL» e «ACC CANVAS NERO» 43 px come le
+righe senza segno, 35 al gradino 2 di `rg-print-fit`. Limite dichiarato: «ACC ORGANZA+TER», un nome che
+da solo va già a capo a metà parola, 59 px (49 al gradino 2). **Lookup**: al fuoco con `data-min="0"` si
+apre con le righe e senza riga di stato; con zero righe resta chiuso (`aria-expanded="false"`); se il
+fuoco esce prima della risposta resta chiuso; con `data-min="2"` al fuoco non succede niente; scelta da
+tastiera: nel campo «ACC TOPAZIO RAMIE + TELINA» (il valore), `detail.riga.segno` = `accoppiato`. I colori
+forzati e gli screen reader non sono stati provati.
+
+### Compatibilità
+
+**Nessun intervento obbligatorio.** Per adottarlo: (1) la copia del controller nel prodotto va **riportata
+in pari** con quello di [lookup.md](components/lookup.md#controller-di-riferimento) — e chi passa una sua
+`riga` ci aggiunge `segno: r.segno || ''`; (2) la rotta dei materiali manda `"segno": "accoppiato"` sulle
+righe degli accoppiati e, se il campo usa `data-min="0"`, poche righe che valgono a `q` vuoto; (3) in
+tabella e sul foglio, prima del nome, `<span class="rg-badge rg-badge--laminated" title="Accoppiato">ACC</span>`
+e uno spazio.
+
 ## 1.66.0 — 2026-12-03
 
 **Minor.** Due componenti nuovi della famiglia `rg-floor*` (tablet di reparto). Nessun token nuovo, nessuna

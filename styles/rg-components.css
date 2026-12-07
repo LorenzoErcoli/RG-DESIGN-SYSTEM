@@ -198,6 +198,11 @@ a.rg-segmented__item { display: inline-flex; align-items: center; font-size: var
    spinta a destra la dà lei e la cifra le sta accanto. */
 .rg-lookup__figure { margin-left: auto; color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rg-lookup__aside + .rg-lookup__figure { margin-left: 0; }
+/* IL SEGNO DI TIPO (proposta 1.67.0, numero da confermare): il primo pezzo della riga, prima di codice o
+   nome. Non e una classe di forma: la forma e quella del badge (rg-badge rg-badge--laminated, lo stesso
+   segno della tabella e del foglio). Qui c'e solo cio che serve alla riga: non si stringe. Il segno NON
+   entra nel valore — il controller scrive nel campo valore || codice || nome, come prima. */
+.rg-lookup__mark { flex: none; }
 /* GRUPPI CON TITOLO (proposta 1.48.0). Quando le proposte vengono da posti diversi («di questo
    prodotto», «basi», «dal magazzino») la lista si divide, e ogni parte dice da dove viene.
    ARIA del listbox raggruppato: listbox > group > option. Il <li> del gruppo è role="group" con
@@ -381,6 +386,34 @@ a.rg-segmented__item { display: inline-flex; align-items: center; font-size: var
    Componibile con una variante semantica, es. .rg-badge--count.rg-badge--estimated. */
 .rg-badge--count { border-radius: var(--rg-radius-sm); font-variant-numeric: tabular-nums; }
 .rg-badge--count::before { display: none; }
+/* ACCOPPIATO — rg-badge--laminated (proposta 1.67.0, numero da confermare). Variante di CATEGORIA come
+   --material/--thread/--operation (stessa forma: radius compatto, pallino), ma con un colore SUO:
+   --rg-color-laminated, viola. «Gli accoppiati devono comparire subito e avere un colore diverso»
+   (Lorenzo, 07/12): le altre categorie hanno il testo nero e si distinguono solo dal pallino, questa
+   porta il colore anche su testo e filetto (7,10:1 sul bianco, 5,82:1 sul fondo al 12%: AA a 10 px).
+   Il fondo al 12% e lo stesso gesto delle varianti stagionali, non una campitura: l'ambito resta
+   l'unico blocco pieno della pagina. La parola e SEMPRE «ACC»: il colore non e mai l'unico segnale.
+   Lo stesso segno in tre posti, con la stessa classe: nella tendina (rg-lookup__mark), accanto al nome
+   in una cella di rg-table, sul foglio. Vedi components/badges.md. */
+.rg-badge--laminated { color: var(--rg-color-laminated); background: color-mix(in srgb, var(--rg-color-laminated) 12%, var(--rg-color-white)); border-color: var(--rg-color-laminated); border-radius: var(--rg-radius-sm); font-weight: var(--rg-weight-medium); }
+/* SUL FOGLIO E IN STAMPA: nero su bianco, filetto nero, dentro la riga di testo. Il colore su carta non
+   conta (niente print-color-adjust: e un segno da schermo); il BORDO esce da qualunque stampante e la
+   fotocopia lo tiene, dove il negativo bianco su nero alla seconda copia si chiude (regole §4).
+   NON ALZA LA RIGA: display inline, interlinea 0, nessun padding verticale. Un elemento inline non
+   cambia l'altezza della riga di testo con il suo bordo, e con interlinea 0 il suo riquadro di riga e
+   alto zero: qualunque sia il font mono di ripiego, non spinge mai la riga di testo. Niente pallino: su
+   carta sarebbe un punto nero senza significato.
+   MISURATO (Chrome, stampa A4, colonne del foglio del ricamo con PMI e VEL: Materiale 12ch, nome tagliato
+   a 11 lettere): «ACC TOPAZIO+TEL» e «ACC CANVAS NERO» 43 px come le righe senza segno, 35 al gradino 2
+   di rg-print-fit. Il segno prende la prima riga di testo, o la divide con la prima parola del nome.
+   LIMITE DICHIARATO: un nome che da solo va gia a capo a meta parola («ORGANZA+TER») col segno fa una
+   riga di testo in piu: 59 px (49 al gradino 2). */
+:is(.rg-worksheet-block, .rg-part-sheet) .rg-badge--laminated { display: inline; min-height: 0; padding: 0 calc(var(--rg-space-1) / 2); color: var(--rg-color-black); background: none; border-color: var(--rg-color-black); line-height: 0; }
+:is(.rg-worksheet-block, .rg-part-sheet) .rg-badge--laminated::before { display: none; }
+@media print {
+  .rg-badge--laminated { display: inline; min-height: 0; padding: 0 calc(var(--rg-space-1) / 2); color: var(--rg-color-black); background: none; border-color: var(--rg-color-black); line-height: 0; }
+  .rg-badge--laminated::before { display: none; }
+}
 
 /* Navigation */
 /* Topbar — barra superiore dell'applicazione. Base scura (header di prodotto) e

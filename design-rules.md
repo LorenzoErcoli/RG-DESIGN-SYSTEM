@@ -163,6 +163,23 @@ ha ragione, il valore è già sulla scheda, e l'ufficio deve solo **vederlo**.
   (12,9:1).
 - **Segno da schermo**: sul foglio stampato il cambio non si segna.
 
+### Il colore dell'accoppiato (proposta 1.67.0)
+
+`--rg-color-laminated` dice **di che tipo è un materiale**: un accoppiato, nato da un'accoppiatura in
+calandra (sigla ACC). Vale per un segno solo, [`rg-badge--laminated`](components/badges.md#laccoppiato-rg-badge--laminated-proposta-1670),
+uguale nella tendina dei materiali, in tabella e sul foglio.
+
+- **È una categoria, non uno stato né un'appartenenza.** Non dice «va bene» o «attenzione», e non dice
+  «vale per tutto il prodotto»: dice «questo materiale è un accoppiato».
+- **Viola (#6d28d9) perché è l'unica tinta libera.** Ambra = ambito, i verdi sono gemella, conforme e
+  salvia, il giallo è il cambiato, nero, blu, sabbia, salvia, verde, bruno e rosso sono le parti, il
+  powder blue è il pallino dei fili. 63° di tinta dal blu più vicino.
+- **Colore su parola e filetto, mai pieno sotto un testo**: 7,10:1 sul bianco, 5,82:1 sul fondo al 12%
+  del badge; nero sul viola farebbe 2,96:1. Il badge non diventa una campitura: l'ambito resta l'unica.
+- **Mai da solo**: c'è sempre la parola «ACC».
+- **Segno da schermo.** Su carta (foglio e `@media print`) il badge è nero su bianco col filetto nero: il
+  bordo esce da qualunque stampante e regge la fotocopia, il colore non serve.
+
 ### Identità delle parti (dalla 1.17.0)
 
 Le parti di un prodotto (DAVANTI, DIETRO, LATO, FONDO, MANICO…) sono oggetti pari-ordinati: la

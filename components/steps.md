@@ -28,6 +28,8 @@ allegati — c'è `rg-disclosure--boxed`, che non è un record e non ha azioni.
 | `rg-step--group-start` / `rg-step--group-end` | Prima e ultima fase del gruppo: chiudono i capi della graffa. Si mettono sempre, anche su gruppi di due. |
 | `rg-step--principal` | La fase principale del gruppo: il DS disegna il dente dalla graffa al suo numero. |
 | `rg-step__role` | Ruolo nel gruppo, in testo, **sotto** il titolo e primo della riga dei segni (`rg-cluster`, dalla 1.57.2): «Principale», «Collegata · prima della 2», «Collegata · dopo la 2». |
+| `rg-step__link` | Al posto di `rg-step__toggle` quando la fase **si apre nella sua pagina** invece che in loco: la riga è un `<a>`, stessa geometria, niente segno `+`/`−`, niente corpo (1.68.0, [sotto](#fasi-che-si-aprono-dalla-riga-e-si-trascinano-1680)). |
+| `rg-steps--sortable` | Sulla `<ol>`: le fasi si riordinano **trascinandole** dalla maniglia `rg-step__handle`, per blocchi; le frecce su/giù restano (1.68.0, [sotto](#fasi-che-si-aprono-dalla-riga-e-si-trascinano-1680)). |
 
 Stati: `aria-expanded="false|true"` sul toggle (collassata/espansa, con segno `+`/`−` e numero
 invertito), `:hover`, `:focus-visible` sul toggle e su ogni azione. La fase senza contenuto mostra
@@ -313,8 +315,10 @@ In un gruppo di tre o quattro fasi, quelle **in mezzo** hanno solo `rg-step--gro
 - Tastiera e nomi accessibili non cambiano. Il nome del toggle guadagna il ruolo, dopo il nome
   (1.57.2): «3 Sabbiatura e soffiatura finale Collegata · dopo la 2 Pressatura e soffiatura 2
   operazioni 7 da compilare».
-- Riordino drag & drop: fuori contratto in 1.3.0. Se serve, si aggiunge come variante con
-  controlli espliciti "sposta su / sposta giù", non come solo trascinamento.
+- Riordino: **maniglia più frecce, mai solo trascinamento** (1.68.0). Le frecce «sposta su / sposta
+  giù» ci sono sempre e sono la via della tastiera e dello screen reader; il trascinamento si aggiunge
+  con `rg-steps--sortable` e la maniglia, ed è un'altra via per la stessa mossa. Un gruppo si sposta
+  intero. Vedi [sotto](#fasi-che-si-aprono-dalla-riga-e-si-trascinano-1680).
 - Sequenza vuota: `rg-empty` con testo esplicito, mai un `<ol>` senza fasi.
 
 ## La fase gemella dentro l'elenco della parte (1.42.0)
@@ -449,3 +453,394 @@ La 1.16.0 aveva escluso l'intestazione di gruppo come riga a sé — in una `<ol
 voce, e una riga-intestazione sarebbe stata **una fase finta** con un numero di posizione in più. Lo
 stacco resta ammesso solo perché non intesta fasi della parte: dice che da quel punto in giù
 l'elenco parla di un altro oggetto. Usarlo per qualunque altro raggruppamento è fuori contratto.
+
+## Fasi che si aprono dalla riga e si trascinano (1.68.0)
+
+*«Nella parte, ogni fase si apre cliccando la riga, e le fasi si riordinano trascinandole, per blocchi,
+anche al tocco; le frecce su/giù restano»* (Lorenzo, 2026-12-09). Due pezzi indipendenti, che la parte
+della piattaforma usa insieme: la **riga che apre la pagina** (`rg-step__link`) e la **lista
+trascinabile** (`rg-steps--sortable`). Tavola in vetrina: `#steps-sortable`.
+
+### La riga che apre la pagina: `rg-step__link`
+
+Un `<a>` al posto di `rg-step__toggle`, quando la fase non si apre in loco ma nella **sua pagina**.
+
+| Cosa | Come |
+| --- | --- |
+| geometria | **la stessa del toggle**: padding 12/8, gap 16, casella del numero 32. Filo della sequenza, graffa e dente sono calcolati su quel padding e cadono dove cadevano |
+| a riposo | nessuna sottolineatura (è una riga, non un link nel testo), testo nel colore corrente |
+| al passaggio | fondo `surface` e **nome sottolineato**, come il toggle |
+| focus | contorno nero da 2 px interno, come il toggle |
+| cosa non ha | il segno `+`/`−`, il numero invertito, `aria-expanded`, `aria-controls`, `rg-step__body` |
+| nome accessibile | il contenuto, come il toggle: «2 Pressatura Principale Reparto Pressatura e soffiatura 5 operazioni» |
+
+Dentro il link vanno gli stessi figli del toggle (`__num`, `__headline`, `__aside`): sono tutti `<span>`,
+quindi contenuto valido di un `<a>`. Controlli mai: restano in `rg-step__actions`, fratello del link.
+
+**«Apri» resta nelle azioni, per scelta del proprietario.** La regola UX R14 (*una riga che apre una
+pagina si comporta da link: non un bottone «Apri» in più e un nome cliccabile insieme*) lo sconsiglierebbe.
+Lorenzo l'ha tenuto (09/12): chi è abituato al bottone lo ritrova al suo posto, e «Apri nella 2» dice
+**dove** porta la collegata, cosa che la riga da sola non dice. Le due cose portano allo **stesso
+indirizzo**; il nome accessibile di «Apri» resta quello completo («Apri fase 3: Sabbiatura e soffiatura
+finale, nella pagina della fase 2»). Con la tastiera la fase ha quindi due fermate che portano allo
+stesso posto: il prezzo dichiarato della scelta.
+
+### La lista trascinabile: `rg-steps--sortable`
+
+**Maniglia più frecce, mai solo trascinamento.** La maniglia è la via del mouse e del dito; le frecce
+«sposta su / sposta giù» restano **sempre**, e sono la via della tastiera e dello screen reader.
+
+| Classe / attributo | Dove | Chi lo scrive | Cosa |
+| --- | --- | --- | --- |
+| `rg-steps--sortable` | `<ol class="rg-steps">` | pagina | la lista si riordina trascinando |
+| `rg-step__handle` | primo figlio del `<form>` di spostamento, **prima delle frecce**, in `rg-step__actions` | pagina | la maniglia: sei puntini (`rg-icon-trascina`), 40×40, 44 al tocco; `<span aria-hidden="true">`, fuori dal Tab |
+| `rg-steps__status` | `<p role="status">` subito **dopo** la `<ol>` | pagina (se manca la crea il controller) | la frase del perché, quando non si può lasciare: a schermo in basso al centro della finestra, nera come il suggerimento; vuota non si vede |
+| `data-blocco="N"` | ogni `li.rg-step` | pagina | indice del blocco, **0, 1, 2… nell'ordine della lista**. Le righe di uno stesso gruppo hanno lo **stesso** N, sono consecutive e si sollevano insieme |
+| `data-da="A"`, `data-a="B"` | ogni `li.rg-step` (uguali su tutte le righe di un blocco) | pagina | i **confini** dove quel blocco si può lasciare. Confine k = prima del blocco k, da 0 a numero dei blocchi; ammesso se A ≤ k ≤ B. I due confini attorno al blocco stesso (k = N e k = N+1) sono «dov'era» e non contano |
+| `data-perche-su`, `data-perche-giu` | ogni `li.rg-step` | pagina | la frase da dire quando si prova a lasciarlo **sopra** A o **sotto** B. Le stesse parole del suggerimento della freccia spenta |
+| `is-sorting` | lista | controller | gesto in corso: mano chiusa, niente selezione di testo, le righe non reagiscono al passaggio |
+| `is-dragging` | **tutte** le righe del blocco preso | controller | fondo bianco sopra le vicine, cornice nera forte attorno al **blocco** (fra due righe dello stesso gruppo resta il filetto), segue il puntatore; il filo della riga presa si spegne, graffa e dente viaggiano col gruppo |
+| `is-drop-before` / `is-drop-after` | prima riga del blocco davanti a cui cadrebbe / ultima riga della lista | controller | la **linea d'inserimento**: nera, 4 px, da bordo a bordo, sul filetto fra le righe |
+| `is-drop-blocked` | lista | controller | **qui non si può lasciare**: cursore di divieto, nessuna linea, e la frase in `rg-steps__status` |
+| `aria-busy="true"` | lista | controller | lasciata: il form è partito, la pagina si ricarica; niente altri gesti |
+| `--rg-steps-drag-y` | lista (stile in linea) | controller | di quanto il blocco preso è spostato dal suo posto |
+
+**I numeri non cambiano durante il gesto**, e le altre righe non si spostano: il blocco preso si stacca
+dal suo posto (che resta vuoto), la linea dice dove cadrebbe. La sequenza nuova la disegna il **server**
+dopo l'invio. È voluto: il numero di fase è un dato (il foglio stampato dice «fase 3 di 5»), e un numero
+che cambia sotto il dito si leggerebbe come già salvato.
+
+### Il contratto col server
+
+La maniglia sta **dentro il `<form>`** che già porta l'azione di spostamento (le frecce sono i suoi
+bottoni `submit` con `name="verso"`). Al rilascio:
+
+| Dove si lascia | Cosa fa il controller |
+| --- | --- |
+| a un confine ammesso, diverso da dov'era | aggiunge al form due campi nascosti, `verso` (`su` \| `giu`) e `passi` (quanti **blocchi** attraversa, ≥ 1), mette `aria-busy` e invia il form (`requestSubmit`, POST normale): la pagina si ricarica |
+| dov'era | niente invio, tutto torna com'era |
+| fuori dai confini | niente invio, tutto torna com'era (la frase è già stata detta) |
+| `Esc`, perdita del puntatore, finestra che perde il fuoco | annulla: niente invio, tutto torna com'era |
+
+Il conto dei passi: lasciato al confine k un blocco di indice b va **su** di `b − k` se k < b, **giù** di
+`k − b − 1` se k > b + 1. Le frecce mandano `verso` **senza** `passi`: il server legge `passi` assente
+come 1. Se un altro ascoltatore ferma l'invio (`preventDefault` sull'evento `submit`), il controller
+rimette la lista com'era e toglie i due campi; lo stesso se la pagina torna dalla cache del browser.
+
+### Perché qui il trascinamento sì, e in `rg-operation-row` no
+
+[operation-row](operation-row.md) (1.20.0) esclude il trascinamento: non ha un
+equivalente da tastiera se non lo si costruisce a parte, su una riga **piena di campi** si confonde con la
+selezione del testo, e al tocco si scontra con lo scorrimento. Qui le tre ragioni cadono:
+
+1. **La tastiera ha già la sua via**: le frecce, che restano. La maniglia è fuori dal Tab e `aria-hidden`;
+   non c'è un secondo modo da tastiera da imparare.
+2. **Le righe non hanno campi**: nome, segni, meta, badge. Niente testo da selezionare, niente valori
+   da perdere a metà gesto.
+3. **Il gesto parte solo dalla maniglia**, che è l'unico elemento con `touch-action: none`: il dito sul
+   resto della riga scorre la pagina come sempre (e un tocco breve sulla riga la apre).
+
+Il divieto di `rg-operation-row` resta valido per quelle righe.
+
+### Tastiera e accessibilità
+
+- **Tab per fase**: riga (link) → sposta su → sposta giù → Apri. La maniglia non c'è (`aria-hidden`,
+  nessun `tabindex`): non è un controllo, è una presa.
+- Le frecce spente dicono **perché** nel suggerimento; la stessa frase va in `data-perche-su` /
+  `data-perche-giu`, così il divieto del trascinamento e la freccia spenta parlano con le stesse parole.
+- `rg-steps__status` è `role="status"`: la frase del perché arriva anche a chi usa lo screen reader col
+  mouse. Resta nell'albero anche vuota, perché una zona viva creata all'ultimo momento spesso non si legge.
+- Target: la maniglia è 40×40, **44** su `pointer: coarse` (R40). Sotto i 680 px le azioni vanno a capo
+  sotto il nome, maniglia per prima; se non stanno su una riga vanno a capo, non allargano la pagina.
+- Nessuna animazione: il blocco segue il puntatore e basta. Niente da ridurre per
+  `prefers-reduced-motion`.
+- Vicino ai bordi della finestra (56 px) la pagina scorre da sola, più svelta quanto più si va verso il
+  bordo; se la lista sta in un contenitore che scorre, scorre quello.
+
+### Struttura
+
+Una riga semplice e un gruppo di due (blocchi 0 e 1 di una lista con 4 blocchi, confini 0–4; il
+controllo qualità in fondo non si può superare, quindi `data-a="3"`).
+
+```html
+<ol class="rg-steps rg-steps--grouped rg-steps--sortable" aria-label="Fasi della parte DAVANTI">
+  <li class="rg-step" data-blocco="0" data-da="0" data-a="3"
+      data-perche-su="È già la prima fase"
+      data-perche-giu="Dopo il controllo qualità non va niente: è l’ultima fase di tutto il prodotto">
+    <div class="rg-step__head">
+      <a class="rg-step__link" href="/products/12/parts/3/fasi/0">
+        <span class="rg-step__num">1</span>
+        <span class="rg-step__headline">
+          <span class="rg-step__title">Ricamo</span>
+          <span class="rg-step__meta"><span class="rg-dept-label"><span class="rg-dept-label__kind">Reparto</span> Ricamo</span><span>48 stop</span></span>
+        </span>
+        <span class="rg-step__aside"><span class="rg-badge rg-badge--count">4 operazioni</span></span>
+      </a>
+      <div class="rg-step__actions">
+        <form method="post" action="/products/12/parts/3/fila/0/sposta">
+          <input type="hidden" name="uid_fase" value="…">
+          <span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-trascina"></use></svg></span>
+          <span class="rg-tooltip">
+            <button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="su" disabled aria-disabled="true" aria-labelledby="su-0"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-sposta-su"></use></svg></button>
+            <span class="rg-tooltip__text" role="tooltip" id="su-0">È già la prima fase: Ricamo</span>
+          </span>
+          <span class="rg-tooltip">
+            <button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="giu" aria-labelledby="giu-0"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-sposta-giu"></use></svg></button>
+            <span class="rg-tooltip__text" role="tooltip" id="giu-0">Sposta giù: Ricamo</span>
+          </span>
+        </form>
+        <a class="rg-button rg-button--ghost" href="/products/12/parts/3/fasi/0" aria-label="Apri fase 1: Ricamo">Apri</a>
+      </div>
+    </div>
+  </li>
+
+  <!-- Gruppo: due righe, STESSO data-blocco e stessi confini. Ciascuna ha la sua maniglia e il suo form:
+       qualunque delle due si prenda, si solleva il gruppo intero. -->
+  <li class="rg-step rg-step--group rg-step--group-start rg-step--principal"
+      data-blocco="1" data-da="0" data-a="3" data-perche-su=""
+      data-perche-giu="Dopo il controllo qualità non va niente: è l’ultima fase di tutto il prodotto">
+    <div class="rg-step__head">
+      <a class="rg-step__link" href="/products/12/parts/3/fasi/1">
+        <span class="rg-step__num">2</span>
+        <span class="rg-step__headline">
+          <span class="rg-step__title">Pressatura</span>
+          <span class="rg-cluster"><span class="rg-step__role">Principale</span></span>
+          <span class="rg-step__meta"><span class="rg-dept-label"><span class="rg-dept-label__kind">Reparto</span> Pressatura e soffiatura</span><span>5 operazioni</span></span>
+        </span>
+      </a>
+      <div class="rg-step__actions">
+        <form method="post" action="/products/12/parts/3/fila/1/sposta">
+          <input type="hidden" name="uid_fase" value="…">
+          <span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-trascina"></use></svg></span>
+          <!-- frecce su/giù come sopra -->
+        </form>
+        <a class="rg-button rg-button--ghost" href="/products/12/parts/3/fasi/1" aria-label="Apri fase 2: Pressatura">Apri</a>
+      </div>
+    </div>
+  </li>
+  <li class="rg-step rg-step--group rg-step--group-end"
+      data-blocco="1" data-da="0" data-a="3" data-perche-su=""
+      data-perche-giu="Dopo il controllo qualità non va niente: è l’ultima fase di tutto il prodotto">
+    <div class="rg-step__head">
+      <a class="rg-step__link" href="/products/12/parts/3/fasi/1?fase=2">
+        <span class="rg-step__num">3</span>
+        <span class="rg-step__headline">
+          <span class="rg-step__title">Sabbiatura e soffiatura finale</span>
+          <span class="rg-cluster"><span class="rg-step__role">Collegata · dopo la 2</span></span>
+          <span class="rg-step__meta"><span class="rg-dept-label"><span class="rg-dept-label__kind">Reparto</span> Pressatura e soffiatura</span><span>2 operazioni</span></span>
+        </span>
+      </a>
+      <div class="rg-step__actions">
+        <form method="post" action="/products/12/parts/3/fila/2/sposta">
+          <input type="hidden" name="uid_fase" value="…">
+          <span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="/ds/icons/rg-icons.svg#rg-icon-trascina"></use></svg></span>
+          <!-- frecce su/giù come sopra -->
+        </form>
+        <a class="rg-button rg-button--ghost" href="/products/12/parts/3/fasi/1?fase=2" aria-label="Apri fase 3: Sabbiatura e soffiatura finale, nella pagina della fase 2">Apri nella 2</a>
+      </div>
+    </div>
+  </li>
+  <!-- … blocchi 2 e 3 … -->
+</ol>
+<p class="rg-steps__status" role="status"></p>
+```
+
+- Il `<form>` dentro `rg-step__actions` **non fa scatola** (`display: contents` dal DS, 1.68.0): niente
+  `style` nel markup.
+- Una riga **senza** `data-blocco` (lo stacco `rg-steps__break`, per esempio) non si trascina e non conta
+  fra i blocchi.
+- Una fase che non può andare da nessuna parte ha `data-da="N" data-a="N+1"` (solo dov'era): la maniglia
+  si prende lo stesso, e ovunque la si porti dice il perché.
+- La lista che si apre in loco (`rg-step__toggle`) può essere anche `--sortable`: il contratto è lo stesso.
+
+### Controller di riferimento
+
+Il DS **non serve JavaScript**: come per [lookup](lookup.md#controller-di-riferimento), il controller di
+riferimento sta qui e nella vetrina (`examples/rg-components-library.html`, lo stesso testo), e il prodotto
+ne tiene **una copia** fra i suoi file statici (nella piattaforma: `static/js/rg-steps-sortable.js`,
+caricato con `defer` dalle pagine che hanno una `rg-steps--sortable`). Delegato sul documento: si carica
+una volta e vale per ogni lista, anche aggiunta dopo. Eventi del **puntatore** (mouse, dito, penna), non il
+drag & drop di HTML, che al tocco non funziona. Nessuna dipendenza. La copia nel prodotto va **riportata
+in pari** quando questo cambia.
+
+```js
+/* Controller di riferimento per .rg-steps--sortable (RG Design System 1.68.0).
+   Nessuna dipendenza. Contratto completo: components/steps.md, «Fasi che si aprono dalla riga e si trascinano».
+   Si carica una volta per pagina; delegato sul documento, vale per ogni lista. */
+(function () {
+  'use strict';
+  var SOGLIA = 4;       // px di movimento prima che la riga si sollevi: un tocco sulla maniglia non fa niente
+  var BORDO = 56;       // px dal bordo dell'area che scorre: dentro, la pagina scorre da sola
+  var PASSO = 18;       // px per fotogramma, al massimo, quando il dito sta sul bordo
+  var CAMPO = 'data-rg-steps-campo';
+  var g = null;         // il gesto in corso
+
+  function blocchi(lista) {           // righe consecutive con lo stesso data-blocco = un blocco
+    var out = [], ultimo = null;
+    Array.prototype.forEach.call(lista.children, function (li) {
+      if (!li.classList.contains('rg-step') || !li.hasAttribute('data-blocco')) return;
+      var n = li.getAttribute('data-blocco');
+      if (n !== ultimo) { out.push([]); ultimo = n; }
+      out[out.length - 1].push(li);
+    });
+    return out;
+  }
+  function numero(el, nome, prima) {
+    var v = parseInt(el.getAttribute(nome), 10);
+    return isNaN(v) ? prima : v;
+  }
+  function scorrevole(el) {           // chi scorre: il primo antenato con overflow, o la pagina
+    for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      var o = getComputedStyle(p).overflowY;
+      if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight) return p;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
+  function pagina(s) { return s === document.scrollingElement || s === document.documentElement; }
+  function zona(lista) {              // la frase del perche: il fratello che segue, o se ne crea uno
+    var z = lista.nextElementSibling;
+    if (z && z.classList.contains('rg-steps__status')) return z;
+    z = document.createElement('p');
+    z.className = 'rg-steps__status';
+    z.setAttribute('role', 'status');
+    lista.insertAdjacentElement('afterend', z);
+    return z;
+  }
+  function di(frase) { if (g.zona.textContent !== frase) g.zona.textContent = frase; }
+
+  function pulisci(lista) {
+    lista.classList.remove('is-sorting', 'is-drop-blocked');
+    lista.removeAttribute('aria-busy');
+    lista.style.removeProperty('--rg-steps-drag-y');
+    lista.querySelectorAll('.is-dragging, .is-drop-before, .is-drop-after').forEach(function (li) {
+      li.classList.remove('is-dragging', 'is-drop-before', 'is-drop-after');
+    });
+    lista.querySelectorAll('[' + CAMPO + ']').forEach(function (c) { c.remove(); });
+    var z = lista.nextElementSibling;
+    if (z && z.classList.contains('rg-steps__status')) z.textContent = '';
+  }
+  function annulla() {
+    if (!g) return;
+    cancelAnimationFrame(g.giro);
+    try { g.maniglia.releasePointerCapture(g.id); } catch (err) { /* gia rilasciato */ }
+    var lista = g.lista; g = null;
+    pulisci(lista);
+  }
+
+  function parti() {
+    g.partito = true;
+    g.zona = zona(g.lista);
+    g.lista.classList.add('is-sorting');
+    g.blocchi[g.b].forEach(function (li) { li.classList.add('is-dragging'); });
+    g.giro = requestAnimationFrame(scorri);
+  }
+  function offset() { return pagina(g.scorre) ? window.scrollY : g.scorre.scrollTop; }
+  function aggiorna() {
+    g.lista.style.setProperty('--rg-steps-drag-y', (g.y - g.y0 + offset() - g.s0) + 'px');
+    var k = 0;                        // confine k = prima del blocco k: dopo l'ultimo blocco il cui mezzo sta sopra il dito
+    g.blocchi.forEach(function (bl, i) {
+      if (i === g.b) return;
+      var su = bl[0].getBoundingClientRect().top;
+      var giu = bl[bl.length - 1].getBoundingClientRect().bottom;
+      if (g.y > (su + giu) / 2) k = i + 1;
+    });
+    if (k === g.b + 1) k = g.b;       // subito dopo se stesso = dov'era
+    g.k = k;
+    var fermo = k === g.b;
+    var ammesso = fermo || (k >= g.da && k <= g.a);
+    g.lista.querySelectorAll('.is-drop-before, .is-drop-after').forEach(function (li) {
+      li.classList.remove('is-drop-before', 'is-drop-after');
+    });
+    g.lista.classList.toggle('is-drop-blocked', !ammesso);
+    if (ammesso && !fermo) {
+      if (k < g.blocchi.length) g.blocchi[k][0].classList.add('is-drop-before');
+      else { var ult = g.blocchi[k - 1]; ult[ult.length - 1].classList.add('is-drop-after'); }
+    }
+    di(ammesso ? '' : (g.riga.getAttribute(k < g.b ? 'data-perche-su' : 'data-perche-giu') || ''));
+  }
+  function scorri() {                 // vicino ai bordi la pagina scorre da sola
+    if (!g || !g.partito) return;
+    var alto = 0, basso = window.innerHeight;
+    if (!pagina(g.scorre)) {
+      var r = g.scorre.getBoundingClientRect();
+      alto = Math.max(alto, r.top); basso = Math.min(basso, r.bottom);
+    }
+    var v = 0;
+    if (g.y < alto + BORDO) v = -Math.ceil(PASSO * Math.min(1, (alto + BORDO - g.y) / BORDO));
+    else if (g.y > basso - BORDO) v = Math.ceil(PASSO * Math.min(1, (g.y - basso + BORDO) / BORDO));
+    if (v) {
+      if (pagina(g.scorre)) window.scrollBy(0, v); else g.scorre.scrollTop += v;
+    }
+    g.giro = requestAnimationFrame(scorri);
+  }
+  function campo(form, nome, valore) {
+    var c = document.createElement('input');
+    c.type = 'hidden'; c.name = nome; c.value = valore; c.setAttribute(CAMPO, '');
+    form.appendChild(c);
+  }
+
+  document.addEventListener('pointerdown', function (e) {
+    var maniglia = e.target.closest ? e.target.closest('.rg-step__handle') : null;
+    if (!maniglia || g) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    var riga = maniglia.closest('.rg-step');
+    var lista = riga && riga.parentElement;
+    if (!lista || !lista.classList.contains('rg-steps--sortable') || lista.getAttribute('aria-busy') === 'true') return;
+    var tutti = blocchi(lista), b = -1;
+    tutti.forEach(function (bl, i) { if (bl.indexOf(riga) !== -1) b = i; });
+    if (b < 0) return;
+    e.preventDefault();
+    try { maniglia.setPointerCapture(e.pointerId); } catch (err) { /* puntatore gia andato */ }
+    var scorre = scorrevole(lista);
+    g = {
+      lista: lista, riga: riga, maniglia: maniglia, form: maniglia.closest('form'), id: e.pointerId,
+      blocchi: tutti, b: b, k: b, da: numero(riga, 'data-da', 0), a: numero(riga, 'data-a', tutti.length),
+      y0: e.clientY, y: e.clientY, scorre: scorre, s0: 0, partito: false, giro: 0, zona: null
+    };
+    g.s0 = offset();
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!g || e.pointerId !== g.id) return;
+    g.y = e.clientY;
+    if (!g.partito) {
+      if (Math.abs(g.y - g.y0) < SOGLIA) return;
+      parti();
+    }
+    e.preventDefault();
+    aggiorna();
+  });
+  document.addEventListener('pointerup', function (e) {
+    if (!g || e.pointerId !== g.id) return;
+    if (!g.partito) { g = null; return; }           // un tocco, non un gesto
+    var k = g.k, b = g.b;
+    if (k === b || k < g.da || k > g.a || !g.form) { annulla(); return; }   // dov'era o fuori dai confini
+    cancelAnimationFrame(g.giro);
+    var lista = g.lista, form = g.form;
+    lista.classList.remove('is-sorting');
+    lista.setAttribute('aria-busy', 'true');
+    campo(form, 'verso', k < b ? 'su' : 'giu');
+    campo(form, 'passi', String(k < b ? b - k : k - b - 1));
+    g = null;
+    if (form.requestSubmit) form.requestSubmit(); else form.submit();
+  });
+  document.addEventListener('pointercancel', function (e) { if (g && e.pointerId === g.id) annulla(); });
+  document.addEventListener('lostpointercapture', function (e) { if (g && g.partito && e.pointerId === g.id) annulla(); });
+  document.addEventListener('keydown', function (e) {
+    if (g && e.key === 'Escape') { e.preventDefault(); annulla(); }
+  });
+  document.addEventListener('scroll', function () { if (g && g.partito) aggiorna(); }, true);
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target.closest && e.target.closest('.rg-steps--sortable .rg-step__handle')) e.preventDefault();
+  });
+  window.addEventListener('blur', annulla);
+  // Se un altro ascoltatore ferma l'invio (una conferma, un lucchetto), la lista torna com'era.
+  window.addEventListener('submit', function (e) {
+    var lista = e.target.closest && e.target.closest('.rg-steps--sortable[aria-busy="true"]');
+    if (lista && e.defaultPrevented) pulisci(lista);
+  });
+  // Tornando indietro col browser la pagina puo riapparire dalla cache, ferma a meta.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) document.querySelectorAll('.rg-steps--sortable').forEach(pulisci);
+  });
+})();
+```

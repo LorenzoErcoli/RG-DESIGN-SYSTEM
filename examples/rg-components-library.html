@@ -109,6 +109,9 @@
     }
     /* Tavola 52 — il pannello di rg-lookup e sospeso (position: fixed) e lo colloca il controller:
        per mostrarlo FERMO in una tavola lo si riporta in flusso. Solo impaginazione della specimen. */
+    /* Tavola 88 — la frase del perche di rg-steps--sortable e sospesa in basso nella finestra
+       (position: fixed): per mostrarla FERMA nella tavola la si riporta in flusso. Solo impaginazione. */
+    .specimen-steps-fermo .rg-steps__status { position: static; display: inline-block; margin-top: var(--rg-space-4); transform: none; }
     .specimen-lookup-fermo .rg-lookup__panel { position: static; width: auto; min-width: 0; max-width: none; max-height: none; box-shadow: none; }
     /* Tavola della barra d'azioni --sticky (1.47.0): una finestrella che scorre, cosi la barra si vede
        incollata al piede del SUO contenitore di scorrimento. Solo impaginazione della specimen. */
@@ -120,7 +123,7 @@
   <div class="specimen-shell">
     <nav class="specimen-nav" aria-label="Indice componenti"><ol>
       <li><a href="#typography">Typography</a></li><li><a href="#colors">Colors</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#inputs">Inputs</a></li><li><a href="#tables">Tables</a></li><li><a href="#cards">Cards</a></li><li><a href="#badges">Badges</a></li><li><a href="#navigation">Navigation</a></li><li><a href="#alerts">Alerts</a></li><li><a href="#data">Technical Data</a></li><li><a href="#forms">Control Groups</a></li><li><a href="#layout">Layout Blocks</a></li><li><a href="#modal">Modal</a></li><li><a href="#chips">Chips</a></li><li><a href="#folders">Folders</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#appshell">App-shell</a></li><li><a href="#lightbox">Lightbox</a></li><li><a href="#lists">Lists</a></li><li><a href="#steps">Steps</a></li><li><a href="#tool-panel">Tool panel</a></li><li><a href="#section-card">Section card</a></li><li><a href="#materials-row">Materiali</a></li><li><a href="#file-card">File card</a></li><li><a href="#worksheet-block">Blocco stampabile</a></li><li><a href="#dept-band">Banda di reparto</a></li><li><a href="#dept-mark">Segno del reparto</a></li><li><a href="#fill-field">Campo a penna</a></li><li><a href="#operation-row">Sequenza compilabile</a></li><li><a href="#phase-switch">Fasi e pannello</a></li><li><a href="#page-header">Testata di pagina</a></li><li><a href="#form-row">Riga di campi</a></li><li><a href="#icons">Icone</a></li><li><a href="#action-group">Azioni</a></li><li><a href="#part-mark">Identità delle parti</a></li><li><a href="#document">Documento</a></li><li><a href="#operation-sequence">Sequenza di operazioni</a></li><li><a href="#worksheet-compact">Fascicolo compatto</a></li><li><a href="#worksheet-compact-v2">Fascicolo, seconda versione</a></li><li><a href="#bed-layout">Gruppi e pezzi sul piano</a></li>
-    <li><a href="#proposal">Proposte di modifica</a></li><li><a href="#scope">Ambito della fase</a></li><li><a href="#worksheet-foot">Piede del gruppo</a></li><li><a href="#worksheet-head">Testata a tre zone</a></li><li><a href="#worksheet-fields">Campi in quattro colonne</a></li><li><a href="#worksheet-note">Nota con l’etichetta dentro</a></li><li><a href="#table-hand">Tabella da scrivere a mano</a></li><li><a href="#topbar-mobile">La barra sul telefono</a></li><li><a href="#twin">Fasi gemelle</a></li><li><a href="#phase-purpose">Titoletto della fase</a></li><li><a href="#screen-a4">Il foglio a schermo</a></li><li><a href="#lookup">Il campo che chiede all&#8217;archivio</a></li><li><a href="#drawer">Il pannello laterale</a></li><li><a href="#chat">La conversazione</a></li><li><a href="#lookup-groups">L&#8217;archivio a gruppi</a></li><li><a href="#worksheet-key">Il campo chiave</a></li><li><a href="#table-sub">La sottoriga di carta</a></li><li><a href="#worksheet-wide">Il campo largo</a></li><li><a href="#thumb">La foto in testa alla riga</a></li><li><a href="#pdf-frame">Il PDF incorporato</a></li><li><a href="#print-fit">I gradini di stampa</a></li><li><a href="#worksheet-sign">Il piede del ricamo</a></li><li><a href="#filter-bar">La barra dei filtri</a></li><li><a href="#list-page">La pagina elenco</a></li><li><a href="#review-split">Lo split di revisione</a></li><li><a href="#hotspots">I riquadri sulla pagina</a></li><li><a href="#worksheet-figure">Il disegno in testata</a></li><li><a href="#floor">Il tablet di reparto</a></li><li><a href="#floor-who">Chi sei?</a></li><li><a href="#floor-neighbors">Prima e dopo</a></li><li><a href="#floor-setting">La riga da cambiare</a></li><li><a href="#floor-card">La riga a valori grandi</a></li><li><a href="#floor-locked">Scritto altrove, chiuso</a></li><li><a href="#changed">Il cambiato dal reparto</a></li><li><a href="#change-sheet">Il foglio dei cambi</a></li><li><a href="#change-notice">L&#8217;avviso sottile</a></li><li><a href="#side-mark">Il lato del pezzo</a></li><li><a href="#floor-compact">Il tablet compatto</a></li><li><a href="#floor-fold">Il riquadro che si richiude</a></li><li><a href="#phase-head">La testa della fase</a></li><li><a href="#floor-timer">Il contatore del ricamo</a></li><li><a href="#floor-specs">Le regolazioni della fase</a></li><li><a href="#floor-runs">I fili a intervalli di stop</a></li><li><a href="#floor-ricamo">Il ricamo sul tablet</a></li><li><a href="#floor-scope">Per cosa valgono i valori</a></li><li><a href="#floor-choice">La scelta a bottoni grandi</a></li><li><a href="#accoppiato">L&#8217;accoppiato, e la tendina al fuoco</a></li></ol></nav>
+    <li><a href="#proposal">Proposte di modifica</a></li><li><a href="#scope">Ambito della fase</a></li><li><a href="#worksheet-foot">Piede del gruppo</a></li><li><a href="#worksheet-head">Testata a tre zone</a></li><li><a href="#worksheet-fields">Campi in quattro colonne</a></li><li><a href="#worksheet-note">Nota con l’etichetta dentro</a></li><li><a href="#table-hand">Tabella da scrivere a mano</a></li><li><a href="#topbar-mobile">La barra sul telefono</a></li><li><a href="#twin">Fasi gemelle</a></li><li><a href="#phase-purpose">Titoletto della fase</a></li><li><a href="#screen-a4">Il foglio a schermo</a></li><li><a href="#lookup">Il campo che chiede all&#8217;archivio</a></li><li><a href="#drawer">Il pannello laterale</a></li><li><a href="#chat">La conversazione</a></li><li><a href="#lookup-groups">L&#8217;archivio a gruppi</a></li><li><a href="#worksheet-key">Il campo chiave</a></li><li><a href="#table-sub">La sottoriga di carta</a></li><li><a href="#worksheet-wide">Il campo largo</a></li><li><a href="#thumb">La foto in testa alla riga</a></li><li><a href="#pdf-frame">Il PDF incorporato</a></li><li><a href="#print-fit">I gradini di stampa</a></li><li><a href="#worksheet-sign">Il piede del ricamo</a></li><li><a href="#filter-bar">La barra dei filtri</a></li><li><a href="#list-page">La pagina elenco</a></li><li><a href="#review-split">Lo split di revisione</a></li><li><a href="#hotspots">I riquadri sulla pagina</a></li><li><a href="#worksheet-figure">Il disegno in testata</a></li><li><a href="#floor">Il tablet di reparto</a></li><li><a href="#floor-who">Chi sei?</a></li><li><a href="#floor-neighbors">Prima e dopo</a></li><li><a href="#floor-setting">La riga da cambiare</a></li><li><a href="#floor-card">La riga a valori grandi</a></li><li><a href="#floor-locked">Scritto altrove, chiuso</a></li><li><a href="#changed">Il cambiato dal reparto</a></li><li><a href="#change-sheet">Il foglio dei cambi</a></li><li><a href="#change-notice">L&#8217;avviso sottile</a></li><li><a href="#side-mark">Il lato del pezzo</a></li><li><a href="#floor-compact">Il tablet compatto</a></li><li><a href="#floor-fold">Il riquadro che si richiude</a></li><li><a href="#phase-head">La testa della fase</a></li><li><a href="#floor-timer">Il contatore del ricamo</a></li><li><a href="#floor-specs">Le regolazioni della fase</a></li><li><a href="#floor-runs">I fili a intervalli di stop</a></li><li><a href="#floor-ricamo">Il ricamo sul tablet</a></li><li><a href="#floor-scope">Per cosa valgono i valori</a></li><li><a href="#floor-choice">La scelta a bottoni grandi</a></li><li><a href="#accoppiato">L&#8217;accoppiato, e la tendina al fuoco</a></li><li><a href="#steps-sortable">Le fasi trascinabili</a></li></ol></nav>
     <main class="specimen-main">
       <header class="specimen-intro"><p class="rg-label">RG / System foundation</p><h1>Componenti per strumenti di ricerca, ricamo e manifattura tessile.</h1><p>Una tavola tecnica di primitive riutilizzabili. Il nero e il bianco costruiscono la gerarchia; i colori Perugino annotano informazioni secondarie senza definire l'identità permanente.</p><div class="specimen-index">12 FAMIGLIE · 70+ ESEMPI · HTML/CSS · FRAMEWORK AGNOSTIC</div></header>
 
@@ -1626,7 +1629,7 @@ status         VALID</pre></div>
       <section class="specimen-section" id="icons">
         <div class="specimen-section__head"><span class="specimen-section__index">33</span><h2>Icone</h2><p>Un solo set, <strong>disegnato per RG</strong> e servito in locale da <code class="rg-mono">icons/rg-icons.svg</code>: griglia 24, area viva 3–21, tratto 1,5 a capi quadri, colore dal contesto. Il nome è l'azione, non la figura. L'icona è sempre <code class="rg-mono">aria-hidden</code>: il nome sta sul controllo. La tavola va aperta da un server http, perché <code class="rg-mono">&lt;use&gt;</code> verso un file esterno non funziona da <code class="rg-mono">file://</code>. Vedi components/icons.md.</p></div>
         <div class="specimen-grid">
-          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">Il set — 40 icone, qui a 24 px</span><div class="specimen-stage"><div class="specimen-icons"><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-aggiungi"></use></svg><figcaption>aggiungi</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-chiudi"></use></svg><figcaption>chiudi</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-conferma"></use></svg><figcaption>conferma</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-modifica"></use></svg><figcaption>modifica</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-elimina"></use></svg><figcaption>elimina</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-salva"></use></svg><figcaption>salva</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-apri"></use></svg><figcaption>apri</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-apri-esterno"></use></svg><figcaption>apri-esterno</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-indietro"></use></svg><figcaption>indietro</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avanti"></use></svg><figcaption>avanti</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-su"></use></svg><figcaption>sposta-su</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-giu"></use></svg><figcaption>sposta-giu</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scarica"></use></svg><figcaption>scarica</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-carica"></use></svg><figcaption>carica</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-stampa"></use></svg><figcaption>stampa</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-documento"></use></svg><figcaption>documento</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-fascicolo"></use></svg><figcaption>fascicolo</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-cartella"></use></svg><figcaption>cartella</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-etichetta"></use></svg><figcaption>etichetta</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-costo"></use></svg><figcaption>costo</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-materiali"></use></svg><figcaption>materiali</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-collega"></use></svg><figcaption>collega</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scollega"></use></svg><figcaption>scollega</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-copia"></use></svg><figcaption>copia</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-nuova-versione"></use></svg><figcaption>nuova-versione</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-ruota"></use></svg><figcaption>ruota</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-ricarica"></use></svg><figcaption>ricarica</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-ripristina"></use></svg><figcaption>ripristina</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-filtro"></use></svg><figcaption>filtro</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-togli-filtri"></use></svg><figcaption>togli-filtri</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-ordina"></use></svg><figcaption>ordina</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-cerca"></use></svg><figcaption>cerca</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg><figcaption>avviso</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-errore"></use></svg><figcaption>errore</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-informazione"></use></svg><figcaption>informazione</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-segnala"></use></svg><figcaption>segnala</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-immagine"></use></svg><figcaption>immagine</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-inizia"></use></svg><figcaption>inizia</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-pausa"></use></svg><figcaption>pausa</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-altro"></use></svg><figcaption>altro</figcaption></figure></div></div></div>
+          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">Il set — 41 icone, qui a 24 px</span><div class="specimen-stage"><div class="specimen-icons"><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-aggiungi"></use></svg><figcaption>aggiungi</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-chiudi"></use></svg><figcaption>chiudi</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-conferma"></use></svg><figcaption>conferma</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-modifica"></use></svg><figcaption>modifica</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-elimina"></use></svg><figcaption>elimina</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-salva"></use></svg><figcaption>salva</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-apri"></use></svg><figcaption>apri</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-apri-esterno"></use></svg><figcaption>apri-esterno</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-indietro"></use></svg><figcaption>indietro</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avanti"></use></svg><figcaption>avanti</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-su"></use></svg><figcaption>sposta-su</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-giu"></use></svg><figcaption>sposta-giu</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg><figcaption>trascina</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scarica"></use></svg><figcaption>scarica</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-carica"></use></svg><figcaption>carica</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-stampa"></use></svg><figcaption>stampa</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-documento"></use></svg><figcaption>documento</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-fascicolo"></use></svg><figcaption>fascicolo</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-cartella"></use></svg><figcaption>cartella</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-etichetta"></use></svg><figcaption>etichetta</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-costo"></use></svg><figcaption>costo</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-materiali"></use></svg><figcaption>materiali</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-collega"></use></svg><figcaption>collega</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scollega"></use></svg><figcaption>scollega</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-copia"></use></svg><figcaption>copia</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-nuova-versione"></use></svg><figcaption>nuova-versione</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-ruota"></use></svg><figcaption>ruota</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-ricarica"></use></svg><figcaption>ricarica</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-ripristina"></use></svg><figcaption>ripristina</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-filtro"></use></svg><figcaption>filtro</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-togli-filtri"></use></svg><figcaption>togli-filtri</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-ordina"></use></svg><figcaption>ordina</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-cerca"></use></svg><figcaption>cerca</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-avviso"></use></svg><figcaption>avviso</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-errore"></use></svg><figcaption>errore</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-informazione"></use></svg><figcaption>informazione</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-segnala"></use></svg><figcaption>segnala</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-immagine"></use></svg><figcaption>immagine</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-inizia"></use></svg><figcaption>inizia</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-pausa"></use></svg><figcaption>pausa</figcaption></figure><figure class="specimen-icon"><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-altro"></use></svg><figcaption>altro</figcaption></figure></div></div></div>
           <div class="specimen-cell specimen-cell--half"><span class="specimen-label">Misure — 16 (default) · 20 (--md) · 24 (--lg)</span><div class="specimen-stage specimen-stack"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-modifica"></use></svg><svg class="rg-icon rg-icon--md" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-modifica"></use></svg><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-modifica"></use></svg><span class="rg-small">·</span><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scarica"></use></svg><svg class="rg-icon rg-icon--md" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scarica"></use></svg><svg class="rg-icon rg-icon--lg" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scarica"></use></svg></div></div>
           <div class="specimen-cell specimen-cell--half"><span class="specimen-label">Dal carattere all'icona</span><div class="specimen-stage specimen-column"><div class="specimen-stack"><span class="rg-small">Prima</span><button class="rg-button rg-button--secondary rg-button--small" type="button">✎ Compila scheda</button><button class="rg-button rg-button--secondary rg-button--small" type="button">↓ Scarica PDF</button><button class="rg-button rg-button--secondary rg-button--small" type="button">🔗 Parti collegate</button></div><div class="specimen-stack"><span class="rg-small">Dopo</span><button class="rg-button rg-button--secondary rg-button--small" type="button"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-modifica"></use></svg>Compila scheda</button><button class="rg-button rg-button--secondary rg-button--small" type="button"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-scarica"></use></svg>Scarica PDF</button><button class="rg-button rg-button--secondary rg-button--small" type="button"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-collega"></use></svg>Parti collegate</button></div></div></div>
         </div>
@@ -4701,6 +4704,140 @@ Ho gi&#224; provato a ricaricare la pagina.</p></div>
         <p class="specimen-note"><strong>Su carta il colore non c’è, per decisione.</strong> Dentro <code class="rg-mono">rg-worksheet-block</code> / <code class="rg-mono">rg-part-sheet</code> e in qualunque stampa il badge è inline, nero su bianco, col filetto nero e senza pallino: il bordo esce da ogni stampante senza <code class="rg-mono">print-color-adjust</code>, e a interlinea 0 non alza la riga di testo: misurato in stampa su A4, 43 px con e senza segno (35 al gradino 2 di <code class="rg-mono">rg-print-fit</code>).</p>
         <p class="specimen-note"><strong>Aperto al fuoco, solo se c’è qualcosa.</strong> Con <code class="rg-mono">data-min="0"</code> al fuoco a campo vuoto parte una richiesta <strong>muta</strong> (niente «Cerco…»): con righe il pannello si apre, con zero righe o archivio muto resta chiuso — non si è scritto niente, e non c’è un valore da dichiarare valido. Con soglia maggiore di zero non cambia nulla.</p>
       </section>
+      <section class="specimen-section" id="steps-sortable">
+        <div class="specimen-section__head"><span class="specimen-section__index">88</span><h2>Le fasi che si aprono dalla riga e si trascinano (1.68.0)</h2><p>«Nella parte, ogni fase si apre cliccando la riga, e le fasi si riordinano trascinandole, per blocchi, anche al tocco; le frecce su/giù restano» (Lorenzo, 09/12). La riga è un <code class="rg-mono">&lt;a class="rg-step__link"&gt;</code> con la geometria del toggle, senza segno <code class="rg-mono">+</code>. Sulla lista <code class="rg-mono">rg-steps--sortable</code>, e in testa alle azioni la maniglia <code class="rg-mono">rg-step__handle</code> (sei puntini, <code class="rg-mono">rg-icon-trascina</code>): <strong>maniglia più frecce, mai solo trascinamento</strong>. Un gruppo di fasi collegate si solleva intero. Vedi components/steps.md.</p></div>
+        <div class="specimen-grid">
+          <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">Vivo — prendi i sei puntini e trascina (col mouse o col dito). Pressatura e Sabbiatura sono un blocco. Il controllo qualità resta in fondo: provarci dà il divieto e la frase. Esc annulla. Qui l’invio si ferma e mostra cosa partirebbe</span><div class="specimen-stage">
+            <ol class="rg-steps rg-steps--grouped rg-steps--sortable" aria-label="Fasi della parte DAVANTI">
+              <li class="rg-step" data-blocco="0" data-da="0" data-a="3" data-perche-su="È già la prima fase" data-perche-giu="Dopo il controllo qualità non va niente: è l’ultima fase di tutto il prodotto">
+                <div class="rg-step__head">
+                  <a class="rg-step__link" href="#steps-sortable">
+                    <span class="rg-step__num">1</span>
+                    <span class="rg-step__headline">
+                      <span class="rg-step__title">Ricamo</span>
+                      <span class="rg-step__meta"><span class="rg-dept-label"><span class="rg-dept-label__kind">Reparto</span> Ricamo</span><span>48 stop</span></span>
+                    </span>
+                    <span class="rg-step__aside"><span class="rg-badge rg-badge--count">4 operazioni</span></span>
+                  </a>
+                  <div class="rg-step__actions">
+                    <form method="post" action="#steps-sortable">
+                      <input type="hidden" name="uid_fase" value="f-ricamo">
+                      <span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span>
+                      <span class="rg-tooltip"><button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="su" disabled aria-disabled="true" aria-labelledby="ss-su-1"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-su"></use></svg></button><span class="rg-tooltip__text" role="tooltip" id="ss-su-1">È già la prima fase: Ricamo</span></span>
+                      <span class="rg-tooltip"><button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="giu" aria-labelledby="ss-giu-1"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-giu"></use></svg></button><span class="rg-tooltip__text" role="tooltip" id="ss-giu-1">Sposta giù: Ricamo</span></span>
+                    </form>
+                    <a class="rg-button rg-button--ghost" href="#steps-sortable" aria-label="Apri fase 1: Ricamo">Apri</a>
+                  </div>
+                </div>
+              </li>
+              <li class="rg-step rg-step--group rg-step--group-start rg-step--principal" data-blocco="1" data-da="0" data-a="3" data-perche-su="" data-perche-giu="Dopo il controllo qualità non va niente: è l’ultima fase di tutto il prodotto">
+                <div class="rg-step__head">
+                  <a class="rg-step__link" href="#steps-sortable">
+                    <span class="rg-step__num">2</span>
+                    <span class="rg-step__headline">
+                      <span class="rg-step__title">Pressatura</span>
+                      <span class="rg-cluster"><span class="rg-step__role">Principale</span></span>
+                      <span class="rg-step__meta"><span class="rg-dept-label"><span class="rg-dept-label__kind">Reparto</span> Pressatura e soffiatura</span><span>5 operazioni</span></span>
+                    </span>
+                  </a>
+                  <div class="rg-step__actions">
+                    <form method="post" action="#steps-sortable">
+                      <input type="hidden" name="uid_fase" value="f-pressatura">
+                      <span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span>
+                      <span class="rg-tooltip"><button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="su" aria-labelledby="ss-su-2"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-su"></use></svg></button><span class="rg-tooltip__text" role="tooltip" id="ss-su-2">Sposta su il gruppo: Pressatura</span></span>
+                      <span class="rg-tooltip"><button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="giu" aria-labelledby="ss-giu-2"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-giu"></use></svg></button><span class="rg-tooltip__text" role="tooltip" id="ss-giu-2">Sposta giù il gruppo: Pressatura</span></span>
+                    </form>
+                    <a class="rg-button rg-button--ghost" href="#steps-sortable" aria-label="Apri fase 2: Pressatura">Apri</a>
+                  </div>
+                </div>
+              </li>
+              <li class="rg-step rg-step--group rg-step--group-end" data-blocco="1" data-da="0" data-a="3" data-perche-su="" data-perche-giu="Dopo il controllo qualità non va niente: è l’ultima fase di tutto il prodotto">
+                <div class="rg-step__head">
+                  <a class="rg-step__link" href="#steps-sortable">
+                    <span class="rg-step__num">3</span>
+                    <span class="rg-step__headline">
+                      <span class="rg-step__title">Sabbiatura e soffiatura finale</span>
+                      <span class="rg-cluster"><span class="rg-step__role">Collegata · dopo la 2</span></span>
+                      <span class="rg-step__meta"><span class="rg-dept-label"><span class="rg-dept-label__kind">Reparto</span> Pressatura e soffiatura</span><span>2 operazioni</span></span>
+                    </span>
+                  </a>
+                  <div class="rg-step__actions">
+                    <form method="post" action="#steps-sortable">
+                      <input type="hidden" name="uid_fase" value="f-sabbiatura">
+                      <span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span>
+                      <span class="rg-tooltip"><button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="su" aria-labelledby="ss-su-3"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-su"></use></svg></button><span class="rg-tooltip__text" role="tooltip" id="ss-su-3">Sposta su il gruppo: Sabbiatura e soffiatura finale</span></span>
+                      <span class="rg-tooltip"><button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="giu" aria-labelledby="ss-giu-3"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-giu"></use></svg></button><span class="rg-tooltip__text" role="tooltip" id="ss-giu-3">Sposta giù il gruppo: Sabbiatura e soffiatura finale</span></span>
+                    </form>
+                    <a class="rg-button rg-button--ghost" href="#steps-sortable" aria-label="Apri fase 3: Sabbiatura e soffiatura finale, nella pagina della fase 2">Apri nella 2</a>
+                  </div>
+                </div>
+              </li>
+              <li class="rg-step" data-blocco="2" data-da="0" data-a="3" data-perche-su="" data-perche-giu="Dopo il controllo qualità non va niente: è l’ultima fase di tutto il prodotto">
+                <div class="rg-step__head">
+                  <a class="rg-step__link" href="#steps-sortable">
+                    <span class="rg-step__num">4</span>
+                    <span class="rg-step__headline">
+                      <span class="rg-step__title">Stampa UV</span>
+                      <span class="rg-step__meta"><span class="rg-dept-label"><span class="rg-dept-label__kind">Reparto</span> Stampa</span><span>3 operazioni</span></span>
+                    </span>
+                  </a>
+                  <div class="rg-step__actions">
+                    <form method="post" action="#steps-sortable">
+                      <input type="hidden" name="uid_fase" value="f-stampa">
+                      <span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span>
+                      <span class="rg-tooltip"><button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="su" aria-labelledby="ss-su-4"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-su"></use></svg></button><span class="rg-tooltip__text" role="tooltip" id="ss-su-4">Sposta su: Stampa UV</span></span>
+                      <span class="rg-tooltip"><button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="giu" disabled aria-disabled="true" aria-labelledby="ss-giu-4"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-giu"></use></svg></button><span class="rg-tooltip__text" role="tooltip" id="ss-giu-4">Dopo il controllo qualità non va niente: Stampa UV</span></span>
+                    </form>
+                    <a class="rg-button rg-button--ghost" href="#steps-sortable" aria-label="Apri fase 4: Stampa UV">Apri</a>
+                  </div>
+                </div>
+              </li>
+              <li class="rg-step rg-step--product" data-blocco="3" data-da="3" data-a="4" data-perche-su="Il controllo qualità resta in fondo: è l’ultima fase di tutto il prodotto" data-perche-giu="">
+                <div class="rg-step__head">
+                  <a class="rg-step__link" href="#steps-sortable">
+                    <span class="rg-step__num">5</span>
+                    <span class="rg-step__headline">
+                      <span class="rg-step__title">Controllo qualità</span>
+                      <span class="rg-cluster"><span class="rg-scope-mark">Tutto il prodotto</span></span>
+                      <span class="rg-step__meta"><span class="rg-dept-label"><span class="rg-dept-label__kind">Reparto</span> Finissaggio e Controllo Qualità</span><span>6 controlli</span></span>
+                    </span>
+                  </a>
+                  <div class="rg-step__actions">
+                    <form method="post" action="#steps-sortable">
+                      <input type="hidden" name="uid_fase" value="f-controllo">
+                      <span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span>
+                      <span class="rg-tooltip"><button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="su" disabled aria-disabled="true" aria-labelledby="ss-su-5"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-su"></use></svg></button><span class="rg-tooltip__text" role="tooltip" id="ss-su-5">Il controllo qualità resta in fondo: Controllo qualità</span></span>
+                      <span class="rg-tooltip"><button class="rg-icon-button rg-icon-button--full" type="submit" name="verso" value="giu" disabled aria-disabled="true" aria-labelledby="ss-giu-5"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-sposta-giu"></use></svg></button><span class="rg-tooltip__text" role="tooltip" id="ss-giu-5">È già l’ultima fase: Controllo qualità</span></span>
+                    </form>
+                    <a class="rg-button rg-button--ghost" href="#steps-sortable" aria-label="Apri fase 5: Controllo qualità, di tutto il prodotto">Apri</a>
+                  </div>
+                </div>
+              </li>
+            </ol>
+            <p class="rg-steps__status" role="status"></p>
+            <p class="rg-u-text-label rg-u-mt-4" id="ss-eco" role="status">Lascia una fase: qui si legge cosa partirebbe verso il server.</p>
+          </div></div>
+          <div class="specimen-cell specimen-cell--wide specimen-steps-fermo"><span class="specimen-label">Fermo · il gruppo 2–3 preso (cornice attorno al blocco, non a ogni riga; il filo della riga presa si spegne, graffa e dente restano) e la linea d’inserimento prima della 5: lasciato qui partirebbe <code class="rg-mono">verso=giu</code>, <code class="rg-mono">passi=1</code></span><div class="specimen-stage">
+            <ol class="rg-steps rg-steps--grouped rg-steps--sortable is-sorting" aria-label="Fasi (esempio fermo)">
+              <li class="rg-step"><div class="rg-step__head"><a class="rg-step__link" href="#steps-sortable"><span class="rg-step__num">1</span><span class="rg-step__headline"><span class="rg-step__title">Ricamo</span></span></a><div class="rg-step__actions"><span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span></div></div></li>
+              <li class="rg-step rg-step--group rg-step--group-start rg-step--principal is-dragging"><div class="rg-step__head"><a class="rg-step__link" href="#steps-sortable"><span class="rg-step__num">2</span><span class="rg-step__headline"><span class="rg-step__title">Pressatura</span><span class="rg-cluster"><span class="rg-step__role">Principale</span></span></span></a><div class="rg-step__actions"><span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span></div></div></li>
+              <li class="rg-step rg-step--group rg-step--group-end is-dragging"><div class="rg-step__head"><a class="rg-step__link" href="#steps-sortable"><span class="rg-step__num">3</span><span class="rg-step__headline"><span class="rg-step__title">Sabbiatura e soffiatura finale</span><span class="rg-cluster"><span class="rg-step__role">Collegata · dopo la 2</span></span></span></a><div class="rg-step__actions"><span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span></div></div></li>
+              <li class="rg-step"><div class="rg-step__head"><a class="rg-step__link" href="#steps-sortable"><span class="rg-step__num">4</span><span class="rg-step__headline"><span class="rg-step__title">Stampa UV</span></span></a><div class="rg-step__actions"><span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span></div></div></li>
+              <li class="rg-step rg-step--product is-drop-before"><div class="rg-step__head"><a class="rg-step__link" href="#steps-sortable"><span class="rg-step__num">5</span><span class="rg-step__headline"><span class="rg-step__title">Controllo qualità</span><span class="rg-cluster"><span class="rg-scope-mark">Tutto il prodotto</span></span></span></a><div class="rg-step__actions"><span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span></div></div></li>
+            </ol>
+          </div></div>
+          <div class="specimen-cell specimen-cell--wide specimen-steps-fermo"><span class="specimen-label">Fermo · qui non si può lasciare: il controllo qualità portato sopra la 4. Cursore di divieto, nessuna linea, e la frase (a schermo sta in basso al centro della finestra; qui è ferma nella tavola)</span><div class="specimen-stage">
+            <ol class="rg-steps rg-steps--sortable is-sorting is-drop-blocked" aria-label="Fasi (esempio fermo, divieto)">
+              <li class="rg-step"><div class="rg-step__head"><a class="rg-step__link" href="#steps-sortable"><span class="rg-step__num">4</span><span class="rg-step__headline"><span class="rg-step__title">Stampa UV</span></span></a><div class="rg-step__actions"><span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span></div></div></li>
+              <li class="rg-step rg-step--product is-dragging"><div class="rg-step__head"><a class="rg-step__link" href="#steps-sortable"><span class="rg-step__num">5</span><span class="rg-step__headline"><span class="rg-step__title">Controllo qualità</span><span class="rg-cluster"><span class="rg-scope-mark">Tutto il prodotto</span></span></span></a><div class="rg-step__actions"><span class="rg-step__handle" aria-hidden="true"><svg class="rg-icon" aria-hidden="true" focusable="false"><use href="../icons/rg-icons.svg#rg-icon-trascina"></use></svg></span></div></div></li>
+            </ol>
+            <p class="rg-steps__status">Il controllo qualità resta in fondo: è l’ultima fase di tutto il prodotto</p>
+          </div></div>
+        </div>
+        <p class="specimen-note"><strong>La riga è un link, la fase non si apre in loco.</strong> <code class="rg-mono">rg-step__link</code> ha il padding del toggle, così filo, graffa e dente cadono dove cadevano; non ha il segno <code class="rg-mono">+</code>, né il numero invertito, né il corpo. «Apri» resta nelle azioni per scelta del proprietario (R14 delle regole UX lo sconsiglierebbe): stesso indirizzo della riga, e il nome accessibile dice dove porta.</p>
+        <p class="specimen-note"><strong>Maniglia più frecce, mai solo trascinamento.</strong> La maniglia è fuori dal Tab e <code class="rg-mono">aria-hidden</code>: la via della tastiera e dello screen reader sono le frecce, che restano sempre. Il divieto di <code class="rg-mono">rg-operation-row</code> (1.20.0) non vale qui: quelle righe sono piene di campi, queste no; e il gesto parte solo dalla maniglia, l’unica con <code class="rg-mono">touch-action: none</code>, quindi il dito sul resto della riga scorre la pagina.</p>
+        <p class="specimen-note"><strong>Il server decide, la pagina si ricarica.</strong> Ogni riga porta <code class="rg-mono">data-blocco</code>, <code class="rg-mono">data-da</code>, <code class="rg-mono">data-a</code> (i confini dove quel blocco si può lasciare) e le due frasi del perché. Al rilascio valido il controller aggiunge al form della maniglia <code class="rg-mono">verso</code> e <code class="rg-mono">passi</code> e lo invia; dov’era o fuori dai confini non invia niente. I numeri non cambiano durante il gesto.</p>
+      </section>
     </main>
   </div>
 
@@ -5138,6 +5275,201 @@ Ho gi&#224; provato a ricaricare la pagina.</p></div>
         : 'Nessuna riga: vale il testo battuto, «' + e.target.value + '».';
     });
   })();
+  </script>
+  <!-- Controller di riferimento per .rg-steps--sortable (1.68.0): lo stesso testo di
+       components/steps.md, «Controller di riferimento». La piattaforma ne tiene la copia. -->
+  <script>
+/* Controller di riferimento per .rg-steps--sortable (RG Design System 1.68.0).
+   Nessuna dipendenza. Contratto completo: components/steps.md, «Fasi che si aprono dalla riga e si trascinano».
+   Si carica una volta per pagina; delegato sul documento, vale per ogni lista. */
+(function () {
+  'use strict';
+  var SOGLIA = 4;       // px di movimento prima che la riga si sollevi: un tocco sulla maniglia non fa niente
+  var BORDO = 56;       // px dal bordo dell'area che scorre: dentro, la pagina scorre da sola
+  var PASSO = 18;       // px per fotogramma, al massimo, quando il dito sta sul bordo
+  var CAMPO = 'data-rg-steps-campo';
+  var g = null;         // il gesto in corso
+
+  function blocchi(lista) {           // righe consecutive con lo stesso data-blocco = un blocco
+    var out = [], ultimo = null;
+    Array.prototype.forEach.call(lista.children, function (li) {
+      if (!li.classList.contains('rg-step') || !li.hasAttribute('data-blocco')) return;
+      var n = li.getAttribute('data-blocco');
+      if (n !== ultimo) { out.push([]); ultimo = n; }
+      out[out.length - 1].push(li);
+    });
+    return out;
+  }
+  function numero(el, nome, prima) {
+    var v = parseInt(el.getAttribute(nome), 10);
+    return isNaN(v) ? prima : v;
+  }
+  function scorrevole(el) {           // chi scorre: il primo antenato con overflow, o la pagina
+    for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      var o = getComputedStyle(p).overflowY;
+      if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight) return p;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
+  function pagina(s) { return s === document.scrollingElement || s === document.documentElement; }
+  function zona(lista) {              // la frase del perche: il fratello che segue, o se ne crea uno
+    var z = lista.nextElementSibling;
+    if (z && z.classList.contains('rg-steps__status')) return z;
+    z = document.createElement('p');
+    z.className = 'rg-steps__status';
+    z.setAttribute('role', 'status');
+    lista.insertAdjacentElement('afterend', z);
+    return z;
+  }
+  function di(frase) { if (g.zona.textContent !== frase) g.zona.textContent = frase; }
+
+  function pulisci(lista) {
+    lista.classList.remove('is-sorting', 'is-drop-blocked');
+    lista.removeAttribute('aria-busy');
+    lista.style.removeProperty('--rg-steps-drag-y');
+    lista.querySelectorAll('.is-dragging, .is-drop-before, .is-drop-after').forEach(function (li) {
+      li.classList.remove('is-dragging', 'is-drop-before', 'is-drop-after');
+    });
+    lista.querySelectorAll('[' + CAMPO + ']').forEach(function (c) { c.remove(); });
+    var z = lista.nextElementSibling;
+    if (z && z.classList.contains('rg-steps__status')) z.textContent = '';
+  }
+  function annulla() {
+    if (!g) return;
+    cancelAnimationFrame(g.giro);
+    try { g.maniglia.releasePointerCapture(g.id); } catch (err) { /* gia rilasciato */ }
+    var lista = g.lista; g = null;
+    pulisci(lista);
+  }
+
+  function parti() {
+    g.partito = true;
+    g.zona = zona(g.lista);
+    g.lista.classList.add('is-sorting');
+    g.blocchi[g.b].forEach(function (li) { li.classList.add('is-dragging'); });
+    g.giro = requestAnimationFrame(scorri);
+  }
+  function offset() { return pagina(g.scorre) ? window.scrollY : g.scorre.scrollTop; }
+  function aggiorna() {
+    g.lista.style.setProperty('--rg-steps-drag-y', (g.y - g.y0 + offset() - g.s0) + 'px');
+    var k = 0;                        // confine k = prima del blocco k: dopo l'ultimo blocco il cui mezzo sta sopra il dito
+    g.blocchi.forEach(function (bl, i) {
+      if (i === g.b) return;
+      var su = bl[0].getBoundingClientRect().top;
+      var giu = bl[bl.length - 1].getBoundingClientRect().bottom;
+      if (g.y > (su + giu) / 2) k = i + 1;
+    });
+    if (k === g.b + 1) k = g.b;       // subito dopo se stesso = dov'era
+    g.k = k;
+    var fermo = k === g.b;
+    var ammesso = fermo || (k >= g.da && k <= g.a);
+    g.lista.querySelectorAll('.is-drop-before, .is-drop-after').forEach(function (li) {
+      li.classList.remove('is-drop-before', 'is-drop-after');
+    });
+    g.lista.classList.toggle('is-drop-blocked', !ammesso);
+    if (ammesso && !fermo) {
+      if (k < g.blocchi.length) g.blocchi[k][0].classList.add('is-drop-before');
+      else { var ult = g.blocchi[k - 1]; ult[ult.length - 1].classList.add('is-drop-after'); }
+    }
+    di(ammesso ? '' : (g.riga.getAttribute(k < g.b ? 'data-perche-su' : 'data-perche-giu') || ''));
+  }
+  function scorri() {                 // vicino ai bordi la pagina scorre da sola
+    if (!g || !g.partito) return;
+    var alto = 0, basso = window.innerHeight;
+    if (!pagina(g.scorre)) {
+      var r = g.scorre.getBoundingClientRect();
+      alto = Math.max(alto, r.top); basso = Math.min(basso, r.bottom);
+    }
+    var v = 0;
+    if (g.y < alto + BORDO) v = -Math.ceil(PASSO * Math.min(1, (alto + BORDO - g.y) / BORDO));
+    else if (g.y > basso - BORDO) v = Math.ceil(PASSO * Math.min(1, (g.y - basso + BORDO) / BORDO));
+    if (v) {
+      if (pagina(g.scorre)) window.scrollBy(0, v); else g.scorre.scrollTop += v;
+    }
+    g.giro = requestAnimationFrame(scorri);
+  }
+  function campo(form, nome, valore) {
+    var c = document.createElement('input');
+    c.type = 'hidden'; c.name = nome; c.value = valore; c.setAttribute(CAMPO, '');
+    form.appendChild(c);
+  }
+
+  document.addEventListener('pointerdown', function (e) {
+    var maniglia = e.target.closest ? e.target.closest('.rg-step__handle') : null;
+    if (!maniglia || g) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    var riga = maniglia.closest('.rg-step');
+    var lista = riga && riga.parentElement;
+    if (!lista || !lista.classList.contains('rg-steps--sortable') || lista.getAttribute('aria-busy') === 'true') return;
+    var tutti = blocchi(lista), b = -1;
+    tutti.forEach(function (bl, i) { if (bl.indexOf(riga) !== -1) b = i; });
+    if (b < 0) return;
+    e.preventDefault();
+    try { maniglia.setPointerCapture(e.pointerId); } catch (err) { /* puntatore gia andato */ }
+    var scorre = scorrevole(lista);
+    g = {
+      lista: lista, riga: riga, maniglia: maniglia, form: maniglia.closest('form'), id: e.pointerId,
+      blocchi: tutti, b: b, k: b, da: numero(riga, 'data-da', 0), a: numero(riga, 'data-a', tutti.length),
+      y0: e.clientY, y: e.clientY, scorre: scorre, s0: 0, partito: false, giro: 0, zona: null
+    };
+    g.s0 = offset();
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!g || e.pointerId !== g.id) return;
+    g.y = e.clientY;
+    if (!g.partito) {
+      if (Math.abs(g.y - g.y0) < SOGLIA) return;
+      parti();
+    }
+    e.preventDefault();
+    aggiorna();
+  });
+  document.addEventListener('pointerup', function (e) {
+    if (!g || e.pointerId !== g.id) return;
+    if (!g.partito) { g = null; return; }           // un tocco, non un gesto
+    var k = g.k, b = g.b;
+    if (k === b || k < g.da || k > g.a || !g.form) { annulla(); return; }   // dov'era o fuori dai confini
+    cancelAnimationFrame(g.giro);
+    var lista = g.lista, form = g.form;
+    lista.classList.remove('is-sorting');
+    lista.setAttribute('aria-busy', 'true');
+    campo(form, 'verso', k < b ? 'su' : 'giu');
+    campo(form, 'passi', String(k < b ? b - k : k - b - 1));
+    g = null;
+    if (form.requestSubmit) form.requestSubmit(); else form.submit();
+  });
+  document.addEventListener('pointercancel', function (e) { if (g && e.pointerId === g.id) annulla(); });
+  document.addEventListener('lostpointercapture', function (e) { if (g && g.partito && e.pointerId === g.id) annulla(); });
+  document.addEventListener('keydown', function (e) {
+    if (g && e.key === 'Escape') { e.preventDefault(); annulla(); }
+  });
+  document.addEventListener('scroll', function () { if (g && g.partito) aggiorna(); }, true);
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target.closest && e.target.closest('.rg-steps--sortable .rg-step__handle')) e.preventDefault();
+  });
+  window.addEventListener('blur', annulla);
+  // Se un altro ascoltatore ferma l'invio (una conferma, un lucchetto), la lista torna com'era.
+  window.addEventListener('submit', function (e) {
+    var lista = e.target.closest && e.target.closest('.rg-steps--sortable[aria-busy="true"]');
+    if (lista && e.defaultPrevented) pulisci(lista);
+  });
+  // Tornando indietro col browser la pagina puo riapparire dalla cache, ferma a meta.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) document.querySelectorAll('.rg-steps--sortable').forEach(pulisci);
+  });
+})();
+  </script>
+  <!-- Solo per la tavola 88: l'invio si ferma e dice cosa partirebbe. Fermandolo, il controller
+       rimette la lista com'era (ascolta l'invio fermato). -->
+  <script>
+  document.addEventListener('submit', function (e) {
+    if (!e.target.closest('#steps-sortable')) return;
+    e.preventDefault();
+    var dati = new FormData(e.target, e.submitter || undefined);
+    var parti = [];
+    dati.forEach(function (v, k) { parti.push(k + '=' + v); });
+    document.getElementById('ss-eco').textContent = 'Partirebbe: ' + parti.join(', ') + (dati.has('passi') ? '' : ' (passi assente = 1)');
+  });
   </script>
 </body>
 </html>

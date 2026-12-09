@@ -2,7 +2,7 @@
   "$schema": "./components.schema.json",
   "schemaVersion": "1.0",
   "dsName": "RG Design System",
-  "dsVersion": "1.66.0",
+  "dsVersion": "1.68.0",
   "generated": "2026-10-22",
   "note": "Registro macchina-leggibile dei componenti RG. Fonte di verita per il MATCH dell'agente design-system e per i sistemi chiamanti. Aggiornato a ogni componente creato o modificato. Regola: se un componente esiste qui, non ricrearlo; estendine le varianti.",
   "appLocalPolicy": "Il prefisso rg- appartiene al DS e a nessun altro. Un componente app-local non si dichiara come eccezione: si chiama con un prefisso proprio (app-, o il nome del dominio) nel CSS locale del prodotto. La regola e verificabile con un grep, non richiede di consultare questo file, e non ha stati intermedi. Da 1.1.0 appLocalExceptions e vuota di proposito e non va ripopolata: se una classe merita il prefisso rg-, merita di stare nel DS.",
@@ -2729,7 +2729,10 @@
           "rg-step__role",
           "rg-steps__break",
           "rg-steps__break-title",
-          "rg-steps__break-note"
+          "rg-steps__break-note",
+          "rg-step__link",
+          "rg-step__handle",
+          "rg-steps__status"
         ],
         "variants": [
           "rg-step--danger",
@@ -2738,7 +2741,8 @@
           "rg-step--group-start",
           "rg-step--group-end",
           "rg-step--principal",
-          "rg-step--product"
+          "rg-step--product",
+          "rg-steps--sortable"
         ],
         "related": [
           "rg-phase-switch",
@@ -2749,14 +2753,20 @@
           "rg-scope-mark",
           "rg-scope-band",
           "rg-twin-mark",
-          "rg-cluster"
+          "rg-cluster",
+          "rg-icon-button",
+          "rg-icon-button--full",
+          "rg-tooltip",
+          "rg-icon"
         ]
       },
       "variants": [
         "standard",
         "danger",
         "grouped (dalla 1.16.0)",
-        "fase di tutto il prodotto dentro la sequenza: rg-step--product + rg-scope-mark (dalla 1.31.0)"
+        "fase di tutto il prodotto dentro la sequenza: rg-step--product + rg-scope-mark (dalla 1.31.0)",
+        "riga che apre la pagina della fase: rg-step__link al posto di rg-step__toggle (dalla 1.68.0)",
+        "lista trascinabile per blocchi, maniglia piu frecce: rg-steps--sortable + rg-step__handle (dalla 1.68.0)"
       ],
       "states": [
         "collapsed",
@@ -2764,7 +2774,11 @@
         "hover",
         "focus",
         "danger",
-        "empty"
+        "empty",
+        "dragging",
+        "drop-target",
+        "drop-blocked",
+        "busy"
       ],
       "tokens": [
         "--rg-font-identity",
@@ -2779,13 +2793,22 @@
         "--rg-color-border",
         "--rg-border-hairline",
         "--rg-space-8",
-        "--rg-radius-sm"
+        "--rg-radius-sm",
+        "--rg-border-strong",
+        "--rg-radius-md",
+        "--rg-color-text-secondary",
+        "--rg-color-white",
+        "--rg-z-base",
+        "--rg-z-toast",
+        "--rg-font-body",
+        "--rg-font-size-sm",
+        "--rg-line-height-technical"
       ],
       "doc": "components/steps.md",
       "rulesRef": "design-rules.md#10-dati-di-ricamo-e-materiali",
       "specimenAnchor": "steps",
       "snippet": "<ol class=\"rg-steps\">\n  <li class=\"rg-step\">\n    <div class=\"rg-step__head\">\n      <button class=\"rg-step__toggle\" type=\"button\" id=\"fase-1-toggle\" aria-controls=\"fase-1\" aria-expanded=\"true\">\n        <span class=\"rg-step__num\">1</span>\n        <span class=\"rg-step__headline\"><span class=\"rg-step__title\">Ricamo piatto</span><span class=\"rg-step__meta\"><span>Ricamo</span><span>densita 4.2 pt/mm</span><span>altezza 2.0 mm</span></span></span>\n        <span class=\"rg-step__aside\"><span class=\"rg-badge rg-badge--count\">4 operazioni</span></span>\n      </button>\n      <div class=\"rg-step__actions\">\n        <button class=\"rg-button rg-button--ghost\" type=\"button\" aria-label=\"Modifica fase 1: Ricamo piatto\">Modifica</button>\n        <button class=\"rg-button rg-button--ghost rg-button--danger\" type=\"button\" aria-label=\"Elimina fase 1: Ricamo piatto\">Elimina</button>\n      </div>\n    </div>\n    <div class=\"rg-step__body\" id=\"fase-1\" role=\"region\" aria-labelledby=\"fase-1-toggle\"><!-- operazioni --></div>\n  </li>\n</ol>",
-      "notes": "Blocco RIGATO: filetto forte nero sopra e sotto la sequenza, filetto neutro fra le fasi (idioma di rg-table), gap zero, nessun bordo perimetrale e nessuno sfondo — un pannello lo trasformerebbe in card. Il separatore sta in testa alla fase seguente perche e la stessa linea che chiude il corpo di una fase aperta. Contenitore di una SEQUENZA, non riga-record: usare rg-list-row/--link quando l'ordine non conta e la voce non contiene altro, rg-disclosure--boxed per una sezione di pagina senza azioni. NON usa <details>/<summary> di proposito: le azioni della fase starebbero dentro il summary (controlli annidati) o dentro il contenuto rivelabile (invisibili a fase chiusa); qui il toggle e un <button> e le azioni sono suoi fratelli. Stato = aria-expanded sul toggle + [hidden] sul corpo, nessuna classe locale. Il segno +/- e il filo verticale che unisce i numeri sono generati dal DS: non aggiungere chevron ne connettori. Numero e segno non sono due indicatori dello stesso fatto (posizione vs apertura) e stanno ai capi opposti del toggle. Non si annida. GRUPPO DI FASI COLLEGATE (1.16.0): una principale con 1-3 collegate contigue si dice SENZA annidare, con modificatori sulla lista piatta. rg-steps--grouped sulla <ol> riserva la colonna della graffa su tutte le righe (numeri in colonna, filo intatto). rg-step--group sulle fasi del gruppo, piu --group-start/--group-end sulla prima e sull'ultima, sempre esplicite perche due gruppi possono essere adiacenti. rg-step--principal sulla principale. rg-step__role sotto il titolo (dalla 1.57.2, prima stava sopra): 'Principale', 'Collegata · prima della N', 'Collegata · dopo la N'. Graffa (filo nero spesso coi capi) e dente (dalla graffa al numero della principale) sono generati dal DS. Niente numerazione 2a/2b (il numero e un dato, il foglio dice 'fase 3 di 4'). Niente li di gruppo con ol interno. Niente badge 'principale' in __aside insieme al ruolo. La collegata porta alla pagina della principale: azione 'Apri nella N'. Il numero della principale non cambia bordo (il bordo forte e il segno di --danger). PROPOSTA 1.21.1: il reparto nella meta e rg-dept-label ('REPARTO PRESSATURA E SOFFIATURA', maiuscolo dal CSS). PROPOSTA 1.57.2, IL NOME PRIMA DI TUTTO (Lorenzo 2026-11-26: «con tante fasi e colori sopra si perde il nome della fase»): ordine dei figli di rg-step__headline = rg-step__title, poi UNA riga rg-cluster (rg-layout.css) coi segni in quest'ordine rg-step__role, rg-scope-mark, rg-twin-mark (solo se ce n'e' almeno uno), poi rg-step__meta. Dentro __headline la riga e' piu' stretta (gap 4/8). Titolo in --rg-weight-bold (prima medium); i timbri non cambiano. Il nome accessibile del toggle comincia dal nome. Il markup vecchio (segni figli diretti sopra il titolo) regge ma e' fuori contratto. Sotto 680 px il toggle va a capo: numero, nome e segno +/- sulla prima riga (il segno ancorato in alto, alto quanto la casella), __aside a tutta riga sotto, allineato al nome; prima i badge stringevano il nome a ~100 px e a 375 la pagina era larga 410. Sopra 680 px cambia solo il peso del nome e l'ordine dei segni.",
+      "notes": "Blocco RIGATO: filetto forte nero sopra e sotto la sequenza, filetto neutro fra le fasi (idioma di rg-table), gap zero, nessun bordo perimetrale e nessuno sfondo — un pannello lo trasformerebbe in card. Il separatore sta in testa alla fase seguente perche e la stessa linea che chiude il corpo di una fase aperta. Contenitore di una SEQUENZA, non riga-record: usare rg-list-row/--link quando l'ordine non conta e la voce non contiene altro, rg-disclosure--boxed per una sezione di pagina senza azioni. NON usa <details>/<summary> di proposito: le azioni della fase starebbero dentro il summary (controlli annidati) o dentro il contenuto rivelabile (invisibili a fase chiusa); qui il toggle e un <button> e le azioni sono suoi fratelli. Stato = aria-expanded sul toggle + [hidden] sul corpo, nessuna classe locale. Il segno +/- e il filo verticale che unisce i numeri sono generati dal DS: non aggiungere chevron ne connettori. Numero e segno non sono due indicatori dello stesso fatto (posizione vs apertura) e stanno ai capi opposti del toggle. Non si annida. GRUPPO DI FASI COLLEGATE (1.16.0): una principale con 1-3 collegate contigue si dice SENZA annidare, con modificatori sulla lista piatta. rg-steps--grouped sulla <ol> riserva la colonna della graffa su tutte le righe (numeri in colonna, filo intatto). rg-step--group sulle fasi del gruppo, piu --group-start/--group-end sulla prima e sull'ultima, sempre esplicite perche due gruppi possono essere adiacenti. rg-step--principal sulla principale. rg-step__role sotto il titolo (dalla 1.57.2, prima stava sopra): 'Principale', 'Collegata · prima della N', 'Collegata · dopo la N'. Graffa (filo nero spesso coi capi) e dente (dalla graffa al numero della principale) sono generati dal DS. Niente numerazione 2a/2b (il numero e un dato, il foglio dice 'fase 3 di 4'). Niente li di gruppo con ol interno. Niente badge 'principale' in __aside insieme al ruolo. La collegata porta alla pagina della principale: azione 'Apri nella N'. Il numero della principale non cambia bordo (il bordo forte e il segno di --danger). PROPOSTA 1.21.1: il reparto nella meta e rg-dept-label ('REPARTO PRESSATURA E SOFFIATURA', maiuscolo dal CSS). PROPOSTA 1.57.2, IL NOME PRIMA DI TUTTO (Lorenzo 2026-11-26: «con tante fasi e colori sopra si perde il nome della fase»): ordine dei figli di rg-step__headline = rg-step__title, poi UNA riga rg-cluster (rg-layout.css) coi segni in quest'ordine rg-step__role, rg-scope-mark, rg-twin-mark (solo se ce n'e' almeno uno), poi rg-step__meta. Dentro __headline la riga e' piu' stretta (gap 4/8). Titolo in --rg-weight-bold (prima medium); i timbri non cambiano. Il nome accessibile del toggle comincia dal nome. Il markup vecchio (segni figli diretti sopra il titolo) regge ma e' fuori contratto. Sotto 680 px il toggle va a capo: numero, nome e segno +/- sulla prima riga (il segno ancorato in alto, alto quanto la casella), __aside a tutta riga sotto, allineato al nome; prima i badge stringevano il nome a ~100 px e a 375 la pagina era larga 410. Sopra 680 px cambia solo il peso del nome e l'ordine dei segni. 1.68.0, additiva. (1) RIGA CHE APRE LA PAGINA: rg-step__link, un <a> al posto di rg-step__toggle quando la fase si apre nella SUA pagina e non in loco (parte della piattaforma, Lorenzo 09/12: 'ogni fase si apre cliccando la riga'). Stessa geometria del toggle (padding 12/8, gap 16): filo, graffa e dente cadono dove cadevano. Niente segno +/-, niente numero invertito, niente aria-expanded/aria-controls, niente rg-step__body; niente sottolineatura a riposo, nome sottolineato al passaggio, focus come il toggle. Il bottone 'Apri' in rg-step__actions RESTA per scelta del proprietario (R14 delle regole UX lo sconsiglierebbe): stesso indirizzo della riga, nome accessibile completo. (2) LISTA TRASCINABILE: rg-steps--sortable sulla <ol>. MANIGLIA PIU FRECCE, MAI SOLO TRASCINAMENTO: la maniglia rg-step__handle (<span aria-hidden=\"true\">, fuori dal Tab, sei puntini rg-icon-trascina, 40x40, 44 su pointer: coarse, touch-action: none SOLO su di se) sta per prima nel <form> di spostamento dentro rg-step__actions, prima delle frecce su/giu, che restano la via di tastiera e screen reader. Il form dentro rg-step__actions e display: contents dal DS (niente style nel markup). Contratto dati scritto dalla pagina: ogni li.rg-step ha data-blocco (0..n-1 nell'ordine; le righe di un gruppo hanno lo stesso N e si sollevano insieme), data-da / data-a (confini ammessi, confine k = prima del blocco k, 0..n; k = N e N+1 sono 'dov'era'), data-perche-su / data-perche-giu (frase quando si prova a lasciarlo sopra da / sotto a). Dopo la <ol> un <p class=\"rg-steps__status\" role=\"status\"> (se manca lo crea il controller): la frase del perche, a schermo in basso al centro, nera; vuota non si vede. Stati scritti dal controller: is-sorting e is-drop-blocked sulla lista, is-dragging su TUTTE le righe del blocco preso (cornice nera forte attorno al blocco, fondo bianco, segue il puntatore con --rg-steps-drag-y; il filo della riga presa si spegne), is-drop-before / is-drop-after sulla riga dove cadrebbe (linea nera da 4 px sul filetto, da bordo a bordo, disegnata da ::after di rg-step__head), aria-busy=\"true\" dopo il rilascio valido. I numeri non cambiano durante il gesto, le altre righe non si spostano. Al rilascio a un confine ammesso diverso da dov'era il controller aggiunge al form i campi nascosti verso (su|giu) e passi (blocchi attraversati: b-k su, k-b-1 giu) e lo invia con requestSubmit (POST normale, la pagina si ricarica); dov'era, fuori dai confini, Esc, pointercancel, blur: niente invio, tutto torna com'era. Le frecce mandano verso senza passi (= 1). Se un altro ascoltatore ferma il submit, o la pagina torna dalla cache, la lista torna com'era. Eventi del puntatore, non drag & drop HTML (al tocco non va); scorrimento automatico a 56 px dai bordi dell'area che scorre (la finestra o il primo antenato con overflow). Il divieto del trascinamento di rg-operation-row (1.20.0) non vale qui: righe SENZA CAMPI, tastiera gia servita dalle frecce, gesto solo dalla maniglia. Il DS non serve JS: controller di riferimento in components/steps.md e nella vetrina (stesso testo); il prodotto ne tiene una copia (piattaforma: static/js/rg-steps-sortable.js) da riportare in pari. Sotto 680 px le azioni vanno a capo se non stanno su una riga invece di allargare la pagina. Tavola in vetrina: #steps-sortable.",
       "keywords": [
         "fase",
         "fasi",
@@ -2837,7 +2860,33 @@
         "badge sotto il nome",
         "telefono",
         "mobile",
-        "phase name first"
+        "phase name first",
+        "trascina",
+        "trascinare",
+        "trascinamento",
+        "drag",
+        "drag and drop",
+        "drag & drop",
+        "sortable",
+        "riordina",
+        "riordinare",
+        "riordino",
+        "ordine delle fasi",
+        "sposta fase",
+        "maniglia",
+        "handle",
+        "grip",
+        "drop indicator",
+        "linea di inserimento",
+        "tocco",
+        "touch",
+        "pointer events",
+        "riga cliccabile",
+        "riga link",
+        "apri dalla riga",
+        "row link",
+        "blocchi",
+        "sposta gruppo"
       ]
     },
     {
@@ -5592,6 +5641,7 @@
         "avanti",
         "sposta-su",
         "sposta-giu",
+        "trascina",
         "scarica",
         "carica",
         "stampa",

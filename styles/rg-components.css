@@ -763,10 +763,18 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
 .rg-step:last-child::before { content: none; }
 .rg-step__head { display: flex; align-items: center; gap: var(--rg-space-2); }
 .rg-step__toggle { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: var(--rg-space-4); min-height: 40px; /* target minimo, regola 11 */ padding: var(--rg-space-3) var(--rg-space-2); color: inherit; background: transparent; border: 0; border-radius: var(--rg-radius-md); font: inherit; text-align: left; cursor: pointer; }
-.rg-step__toggle:hover { background: var(--rg-color-surface); }
+/* LA RIGA CHE APRE LA PAGINA — rg-step__link (1.68.0). Un <a> al posto di __toggle quando la fase non si
+   apre in loco ma nella SUA pagina (la parte della piattaforma: «ogni fase si apre cliccando la riga»,
+   Lorenzo, 09/12). STESSA GEOMETRIA del toggle — padding 12/8, gap 16, casella del numero 32 — perche
+   filo della sequenza, graffa e dente sono calcolati su quel padding. Cosa NON ha: il segno +/− (non
+   c'e niente da aprire qui), il numero invertito (non c'e aria-expanded), il corpo. Niente
+   sottolineatura a riposo: e una riga, non un link nel testo; al passaggio il nome si sottolinea come
+   nel toggle. Il nome accessibile e il contenuto, come nel toggle. */
+.rg-step__link { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: var(--rg-space-4); min-height: 40px; /* target minimo, regola 11 */ padding: var(--rg-space-3) var(--rg-space-2); color: inherit; text-decoration: none; border-radius: var(--rg-radius-md); }
+.rg-step__toggle:hover, .rg-step__link:hover { background: var(--rg-color-surface); }
 /* Affordance non affidata al solo colore: il titolo si sottolinea come un link. */
-.rg-step__toggle:hover .rg-step__title { text-decoration: underline; text-underline-offset: var(--rg-space-1); }
-.rg-step__toggle:focus-visible { outline: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-focus); outline-offset: calc(-1 * var(--rg-border-strong)); }
+.rg-step__toggle:hover .rg-step__title, .rg-step__link:hover .rg-step__title { text-decoration: underline; text-underline-offset: var(--rg-space-1); }
+.rg-step__toggle:focus-visible, .rg-step__link:focus-visible { outline: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-focus); outline-offset: calc(-1 * var(--rg-border-strong)); }
 /* Segno +/- generato dal DS, come nella disclosure: non aggiungere un secondo indicatore.
    Il numero non e un indicatore di apertura: dice la posizione nella sequenza. */
 .rg-step__toggle::after { content: "+"; flex: none; margin-left: auto; font-family: var(--rg-font-mono); font-size: var(--rg-font-size-md); color: var(--rg-color-text-secondary); }
@@ -792,6 +800,10 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
 .rg-step__aside { flex: none; display: inline-flex; align-items: center; gap: var(--rg-space-2); }
 /* Azioni della fase: sorelle del toggle, mai dentro. Sempre visibili, non su hover. */
 .rg-step__actions { flex: none; display: inline-flex; align-items: center; gap: var(--rg-space-1); }
+/* Il <form> di un'azione (spostare la fase: maniglia e frecce, 1.68.0) non fa scatola: i suoi
+   bottoni stanno in fila con gli altri, allo stesso passo. Prima la piattaforma lo scriveva a mano
+   (style="display:contents"). */
+.rg-step__actions > form { display: contents; }
 /* Il corpo si allinea al titolo: il filo della sequenza gli scorre a sinistra. */
 .rg-step__body { padding: 0 var(--rg-space-2) var(--rg-space-6) calc(var(--rg-space-2) + var(--rg-space-8) + var(--rg-space-4)); }
 .rg-step__body[hidden] { display: none; }
@@ -808,11 +820,14 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
    nome+segni+meta cadrebbe a meta' della meta, lontano dal nome. */
 @media (max-width: 680px) {
   .rg-step__head { flex-wrap: wrap; }
-  .rg-step__toggle { flex-basis: 100%; flex-wrap: wrap; row-gap: var(--rg-space-2); }
+  .rg-step__toggle, .rg-step__link { flex-basis: 100%; flex-wrap: wrap; row-gap: var(--rg-space-2); }
   .rg-step__headline { flex-basis: 0; }
   .rg-step__aside { order: 1; flex: 0 0 100%; flex-wrap: wrap; padding-inline-start: calc(var(--rg-space-8) + var(--rg-space-4)); }
   .rg-step__toggle::after { align-self: flex-start; line-height: var(--rg-space-8); }
   .rg-step__actions { margin-left: calc(var(--rg-space-2) + var(--rg-space-8) + var(--rg-space-4)); }
+  /* 1.68.0: con la maniglia la fila delle azioni e piu lunga di 48 px; se non ci sta va a capo invece
+     di allargare la pagina (a 375 «Apri nella 2» usciva di 3 px). */
+  .rg-step__actions { flex-shrink: 1; flex-wrap: wrap; min-width: 0; }
 }
 
 /* Gruppo di fasi collegate (v1.16.0) — una fase PRINCIPALE con 1-3 fasi COLLEGATE contigue, prima
@@ -848,6 +863,61 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
    rg-phase-switch__role) e su carta (rg-worksheet-block__role): le stesse parole nei tre posti in
    cui la fase si incontra. Colore label, non secondario: e contenuto, non contorno. */
 .rg-step__role, .rg-phase-switch__role, .rg-worksheet-block__role { color: var(--rg-color-text-label); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xs); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
+
+/* FASI TRASCINABILI — rg-steps--sortable (1.68.0). «Le fasi si riordinano trascinandole, per blocchi,
+   anche al tocco; le frecce su/giu restano» (Lorenzo, 09/12). MANIGLIA PIU FRECCE, MAI SOLO
+   TRASCINAMENTO: la maniglia e la via del mouse e del dito, le frecce restano la via della tastiera e
+   dello screen reader (la maniglia e fuori dal Tab e aria-hidden). Il divieto di operation-row (1.20.0)
+   non vale qui perche queste righe NON HANNO CAMPI: niente testo da selezionare, niente valori da
+   perdere; e il gesto parte solo dalla maniglia, che sola ha touch-action: none, quindi lo scorrimento
+   col dito sul resto della riga resta libero.
+   Stati, tutti scritti dal controller di riferimento (components/steps.md), mai dalla pagina:
+   - sulla lista: is-sorting (gesto in corso), is-drop-blocked (qui non si puo lasciare),
+     aria-busy="true" (lasciata, la pagina si ricarica);
+   - sulle righe: is-dragging (TUTTE le righe del blocco preso: un gruppo si solleva intero),
+     is-drop-before / is-drop-after (dove cadrebbe: la linea).
+   Il blocco preso segue il dito con --rg-steps-drag-y (scritta dal controller sulla lista); le altre
+   righe NON si spostano e i numeri non cambiano durante il gesto: la sequenza vera la ridisegna il
+   server dopo l'invio. Nessuna animazione: niente da ridurre per prefers-reduced-motion. */
+/* La maniglia: sei puntini (rg-icon-trascina), 40x40 come rg-icon-button--full, 44 al tocco (R40).
+   Prima in rg-step__actions, prima delle frecce. touch-action: none SOLO su di se: il resto della
+   riga scorre col dito. */
+.rg-step__handle { display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: var(--rg-space-2); color: var(--rg-color-text-secondary); border: var(--rg-border-hairline) var(--rg-border-style) transparent; border-radius: var(--rg-radius-md); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.rg-step__handle > .rg-icon { --rg-icon-size: calc(var(--rg-space-4) + var(--rg-space-1)); pointer-events: none; }
+.rg-step__handle:hover { color: var(--rg-color-black); border-color: var(--rg-color-neutral-600); }
+@media (pointer: coarse) { .rg-step__handle { min-width: calc(var(--rg-space-12) - var(--rg-space-1)); min-height: calc(var(--rg-space-12) - var(--rg-space-1)); } }
+/* Durante il gesto: niente selezione di testo, la mano chiusa ovunque (anche sulla maniglia, che tiene
+   il puntatore), e le righe non reagiscono al passaggio. */
+.rg-steps--sortable.is-sorting { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+.rg-steps--sortable.is-sorting .rg-step__handle, .rg-steps--sortable.is-sorting .rg-step__link, .rg-steps--sortable.is-sorting .rg-step__toggle { cursor: grabbing; }
+.rg-steps--sortable.is-sorting .rg-step__link, .rg-steps--sortable.is-sorting .rg-step__toggle { pointer-events: none; }
+/* La riga presa: fondo bianco sopra le vicine, cornice nera forte attorno al BLOCCO (non a ogni riga:
+   fra due righe dello stesso gruppo resta il filetto), segue il dito. Il filo della sequenza della
+   riga presa si spegne: tirato via col blocco puntava a un numero che non c'e piu. Graffa e dente
+   restano e viaggiano col gruppo. Cornice e non ombra: regge la fotocopia e non e un effetto. */
+.rg-steps--sortable > .rg-step.is-dragging { z-index: calc(var(--rg-z-base) + 1); background: var(--rg-color-white); transform: translateY(var(--rg-steps-drag-y, 0)); --rg-step-lift-top: inset 0 var(--rg-border-strong) 0 var(--rg-color-black); --rg-step-lift-bottom: inset 0 calc(-1 * var(--rg-border-strong)) 0 var(--rg-color-black); box-shadow: inset var(--rg-border-strong) 0 0 var(--rg-color-black), inset calc(-1 * var(--rg-border-strong)) 0 0 var(--rg-color-black), var(--rg-step-lift-top), var(--rg-step-lift-bottom); }
+.rg-steps--sortable > .rg-step.is-dragging + .rg-step.is-dragging { --rg-step-lift-top: 0 0 transparent; }
+.rg-steps--sortable > .rg-step.is-dragging:has(+ .rg-step.is-dragging) { --rg-step-lift-bottom: 0 0 transparent; }
+.rg-steps--sortable > .rg-step.is-dragging::before { content: none; }
+/* La linea d'inserimento: nera, spessa il doppio del filetto forte, da bordo a bordo, sul filetto fra
+   due righe (prima della riga con is-drop-before; dopo l'ultima con is-drop-after). Sta sulla testa
+   (::after, libero: ::before della testa e il dente) e si posiziona rispetto alla riga. */
+.rg-steps--sortable > .rg-step.is-drop-before > .rg-step__head::after,
+.rg-steps--sortable > .rg-step.is-drop-after > .rg-step__head::after { content: ""; position: absolute; left: 0; right: 0; z-index: calc(var(--rg-z-base) + 2); height: calc(2 * var(--rg-border-strong)); background: var(--rg-color-black); pointer-events: none; }
+.rg-steps--sortable > .rg-step.is-drop-before > .rg-step__head::after { top: calc(-1 * (var(--rg-border-strong) + var(--rg-border-hairline))); }
+.rg-steps--sortable > .rg-step.is-drop-after > .rg-step__head::after { bottom: calc(-1 * (var(--rg-border-strong) + var(--rg-border-hairline))); }
+/* Qui non si puo lasciare: il divieto nel cursore, NESSUNA linea, e la frase in rg-steps__status. */
+.rg-steps--sortable.is-drop-blocked, .rg-steps--sortable.is-drop-blocked .rg-step__handle { cursor: not-allowed; }
+.rg-steps--sortable.is-drop-blocked > .rg-step > .rg-step__head::after { content: none; }
+/* Lasciata: la pagina si ricarica col nuovo ordine. Niente altri gesti nel frattempo. */
+.rg-steps--sortable[aria-busy="true"] { cursor: progress; }
+.rg-steps--sortable[aria-busy="true"] > .rg-step { pointer-events: none; }
+/* La frase del perche (role="status"): fra la lista e cio che segue nel markup, ma a schermo in basso
+   al centro della finestra, dove l'occhio la trova mentre il dito e sulla riga; nera come il
+   suggerimento (rg-tooltip). Vuota non occupa niente e resta nell'albero, cosi lo screen reader la
+   legge quando si riempie. */
+.rg-steps__status { position: fixed; bottom: var(--rg-space-6); left: 50%; z-index: var(--rg-z-toast); width: max-content; max-width: min(48ch, calc(100vw - 2 * var(--rg-space-6))); margin: 0; padding: var(--rg-space-2) var(--rg-space-3); color: var(--rg-color-white); background: var(--rg-color-black); border-radius: var(--rg-radius-sm); font-family: var(--rg-font-body); font-size: var(--rg-font-size-sm); line-height: var(--rg-line-height-technical); text-align: center; pointer-events: none; transform: translateX(-50%); }
+.rg-steps__status:empty { width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
 /* Phase switch — QUALE FASE di un gruppo di fasi collegate si sta compilando (v1.16.0, rivisto).
    Primo dei due livelli della pagina della fase principale; il secondo sono le SEZIONI della fase

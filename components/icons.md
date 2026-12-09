@@ -35,6 +35,7 @@ Il nome è l'**azione**, non la figura.
 | `salva` | dischetto | Salva | |
 | `indietro` / `avanti` | frecce | ← Prec / Succ → | ← → |
 | `sposta-su` / `sposta-giu` | freccia in su / in giù, senza base | Sposta in su / in giù una riga della sequenza delle operazioni (1.20.0) | ↑ ↓ accanto a una riga (il ↓ di «Scarica» resta `scarica`) |
+| `trascina` | sei puntini, due colonne da tre | la maniglia `rg-step__handle` di una lista trascinabile, `rg-steps--sortable` (1.68.0) | ⠿ ⋮⋮ |
 | `scarica` | freccia sulla base | ↓ Scarica, ↓ Scarica PDF, ↓ Esporta Excel, ↓ PDF | ↓ |
 | `carica` | freccia dalla base | Carica, Carica un altro…, Carica PDF scheda macchina… | |
 | `stampa` | stampante | Stampa | |
@@ -78,6 +79,13 @@ carattere al posto dell'icona.
 ruotate: asta intera e punta aperta, **nessuna base**. `scarica` e `carica` hanno la base (il file che
 arriva o parte), `ordina` ha due frecce affiancate (l'ordine di una colonna, non di una riga).
 Riordinare una riga è sempre la coppia su/giù, mai `ordina`.
+
+**Trascina (1.68.0).** La presa della [lista trascinabile](steps.md#fasi-che-si-aprono-dalla-riga-e-si-trascinano-1680):
+sei punti pieni in due colonne da tre, lo stesso punto di `altro` (diametro 3 sulla griglia 24, sotto il
+limite dei riempimenti ammessi), in verticale perché la riga si muove in su e in giù. **Non è un bottone**:
+sta in `rg-step__handle`, che è `aria-hidden` e fuori dal Tab, e non ha nome accessibile di proposito — la
+stessa mossa, da tastiera e per lo screen reader, la fanno `sposta-su` / `sposta-giu`, che accanto alla
+maniglia ci sono sempre. Mai al posto delle frecce, mai da sola.
 
 ## Uso e limiti
 

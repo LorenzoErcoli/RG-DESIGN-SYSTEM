@@ -7,6 +7,72 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.68.0 — 2026-12-09
+
+**Minor.** Un elemento nuovo della riga (`rg-step__link`), una variante della lista (`rg-steps--sortable`) con
+la sua maniglia e la sua frase, un'icona (`trascina`) e un controller di riferimento. Nessuna classe tolta o
+rinominata, nessun token nuovo. Per chi non usa le classi nuove cambia una cosa sola, sotto i 680 px: le
+azioni della fase che non stanno su una riga vanno a capo invece di allargare la pagina.
+
+Dalla pagina della parte della piattaforma: «nella parte, ogni fase si apre cliccando la riga, e le fasi si
+riordinano trascinandole, per blocchi, anche al tocco; le frecce su/giù restano» (Lorenzo, 09/12; il numero
+1.68.0 l'ha approvato lui).
+
+### Nuovo
+
+- **`rg-step__link`** — la riga che apre la **pagina** della fase: un `<a>` al posto di `rg-step__toggle`, con
+  la stessa geometria (filo, graffa e dente cadono dove cadevano), senza segno `+`/`−`, senza numero invertito,
+  senza corpo. A riposo non è sottolineata; al passaggio il nome si sottolinea; il focus è quello del toggle.
+  Il bottone «Apri» resta nelle azioni **per scelta del proprietario**, anche se R14 delle regole UX lo
+  sconsiglierebbe ([steps](components/steps.md#fasi-che-si-aprono-dalla-riga-e-si-trascinano-1680)).
+- **`rg-steps--sortable`** — la lista si riordina trascinando, **per blocchi** (un gruppo di fasi collegate si
+  solleva intero), col mouse, col dito e con la penna. **Maniglia più frecce, mai solo trascinamento**: la
+  maniglia **`rg-step__handle`** (40×40, 44 al tocco, `touch-action: none` solo su di sé) è fuori dal Tab e
+  `aria-hidden`, e le frecce su/giù restano la via di tastiera e screen reader. Stati scritti dal controller:
+  `is-sorting`, `is-dragging` (cornice nera attorno al blocco, che segue il puntatore), `is-drop-before` /
+  `is-drop-after` (linea nera da 4 px fra le righe), `is-drop-blocked` (cursore di divieto, nessuna linea),
+  `aria-busy`. **`rg-steps__status`**: la frase del perché, `role="status"`, in basso al centro della finestra.
+- **Contratto col server**: ogni riga porta `data-blocco`, `data-da`, `data-a`, `data-perche-su`,
+  `data-perche-giu`; la maniglia sta nel `<form>` di spostamento, e al rilascio valido il controller ci
+  aggiunge `verso` (`su`|`giu`) e `passi` e lo invia (POST normale). Dov'era, fuori dai confini o con `Esc`
+  non parte niente. I numeri non cambiano durante il gesto.
+- **Controller di riferimento** in [steps](components/steps.md#controller-di-riferimento) e nella vetrina
+  (stesso testo): eventi del puntatore, scorrimento automatico vicino ai bordi, nessuna dipendenza. Il DS non
+  serve JavaScript: il prodotto ne tiene una copia.
+- **Icona `trascina`** — sei punti in due colonne da tre, lo stesso punto di `altro`
+  ([icons](components/icons.md)).
+- **`rg-step__actions > form`** non fa scatola (`display: contents`): il form di spostamento non va più
+  scritto con lo `style` in linea.
+
+### Cambiato
+
+- [steps](components/steps.md): «Riordino drag & drop: fuori contratto» diventa **maniglia più frecce, mai
+  solo trascinamento**. Il divieto di [operation-row](components/operation-row.md) (1.20.0) resta per quelle
+  righe, piene di campi; qui non vale perché le righe non hanno campi, la tastiera ha già le frecce e il gesto
+  parte solo dalla maniglia.
+- Sotto i 680 px `rg-step__actions` va a capo se non sta su una riga (a 375 px, con la maniglia, «Apri nella 2»
+  usciva di 3 px).
+
+### Misurato
+
+In Chrome 158, vetrina `#steps-sortable`, col mouse e col tocco emulato. Ricamo portato sotto la Stampa:
+`verso=giu, passi=2`. Gruppo Pressatura+Sabbiatura preso dalla seconda riga e portato in cima: si solleva
+intero, `verso=su, passi=1`. Lo stesso gruppo **al tocco**, una posizione giù: `verso=giu, passi=1`, e la
+pagina non scorre durante il gesto. Controllo qualità portato sopra la Stampa (`data-da="3"`): divieto,
+nessuna linea, la frase nella zona `role="status"`; rilasciato lì non parte niente e la lista torna com'era.
+`Esc` a metà gesto: tutto com'era, niente invio. Rilascio dov'era: niente invio. Vicino al bordo alto la
+pagina scorre da sola. Maniglia 40×40, 44×44 col tocco; `touch-action` `none` sulla maniglia, `auto` sulla
+riga. A 375 px le azioni vanno a capo e la riga non esce. Screen reader e colori forzati non provati.
+
+### Compatibilità
+
+**Nessun intervento obbligatorio.** Per adottarlo nella pagina della parte: (1) `rg-step__toggle` →
+`<a class="rg-step__link" href="…">` (via `aria-expanded`, `aria-controls` e il corpo); (2)
+`rg-steps--sortable` sulla `<ol>`, `data-blocco` / `data-da` / `data-a` / `data-perche-su` /
+`data-perche-giu` sulle righe, la maniglia in testa al form delle frecce, `<p class="rg-steps__status"
+role="status"></p>` dopo la lista; (3) togliere `style="display:contents;"` dal form; (4) copiare il
+controller in `static/js/` e caricarlo; (5) la rotta di spostamento legge `passi` (assente = 1).
+
 ## 1.67.0 — 2026-12-09
 
 **Minor.** Un token nuovo additivo (`--rg-color-laminated`), una variante del badge, un pezzo di riga del

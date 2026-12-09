@@ -17,7 +17,7 @@ Mostrare stato, classificazione o provenienza con ingombro ridotto.
 | `rg-badge--estimated` | source | valore stimato, non rilevato |
 | `rg-badge--unresolved` | source | riferimento non risolto |
 | `rg-badge--material` `--thread` `--operation` | category | tipo di record |
-| `rg-badge--laminated` | category | materiale **accoppiato** («ACC»), con un colore suo (proposta 1.67.0, [sotto](#laccoppiato-rg-badge--laminated-proposta-1670)) |
+| `rg-badge--laminated` | category | materiale **accoppiato** («ACC»), con un colore suo (1.67.0, [sotto](#laccoppiato-rg-badge--laminated-1670)) |
 | `rg-badge--season-sage` `--season-blue` | category | accento stagionale, mai su stato primario |
 | `rg-badge--count` | forma | quantità breve; si compone con una variante semantica |
 
@@ -62,7 +62,7 @@ Testo compatto, bordo 1 px, radius pill (radius compatto per category e count).
 Il badge `--count` porta sempre l'unità o il sostantivo accanto al numero: `3 anomalie`, non `3`.
 
 
-### L'accoppiato (`rg-badge--laminated`, proposta 1.67.0)
+### L'accoppiato (`rg-badge--laminated`, 1.67.0)
 
 Un **accoppiato** è un materiale che nasce da un'accoppiatura in calandra (sigla **ACC**: «ACC
 TOPAZIO RAMIE + TELINA»). Scegliendo il materiale di uno stop, «gli accoppiati devono comparire subito
@@ -86,7 +86,7 @@ distinguono solo dal pallino, questa deve saltare all'occhio fra decine di mater
 
 | Dove | Markup | Come esce |
 | --- | --- | --- |
-| nella tendina di `rg-lookup` | lo disegna il controller dal campo `segno` della riga: `<span class="rg-lookup__mark rg-badge rg-badge--laminated" title="Accoppiato">ACC</span>`, **primo** pezzo della riga ([lookup](lookup.md#il-segno-di-tipo-proposta-1670)) | viola |
+| nella tendina di `rg-lookup` | lo disegna il controller dal campo `segno` della riga: `<span class="rg-lookup__mark rg-badge rg-badge--laminated" title="Accoppiato">ACC</span>`, **primo** pezzo della riga ([lookup](lookup.md#il-segno-di-tipo-1670)) | viola |
 | in una cella di `rg-table`, **prima** del nome | `<td><span class="rg-badge rg-badge--laminated" title="Accoppiato">ACC</span> TOPAZIO RAMIE + TELINA</td>` | viola |
 | sul foglio stampato (dentro `rg-worksheet-block` o `rg-part-sheet`), e in **qualunque stampa** | lo stesso `<span>` della tabella | **nero su bianco, filetto nero**, senza pallino, dentro la riga di testo |
 

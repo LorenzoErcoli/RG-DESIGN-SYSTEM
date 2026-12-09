@@ -134,7 +134,7 @@
   --rg-color-changed: #f2c200;
   --rg-color-changed-fill: color-mix(in srgb, var(--rg-color-changed) 25%, var(--rg-color-white));
   --rg-color-changed-edge: color-mix(in srgb, var(--rg-color-changed) 65%, var(--rg-color-black));
-  /* ACCOPPIATO (proposta 1.67.0, numero da confermare) — il TIPO di materiale che nasce da
+  /* ACCOPPIATO (1.67.0) — il TIPO di materiale che nasce da
      un'accoppiatura in calandra (sigla ACC: «ACC TOPAZIO RAMIE + TELINA»). Vale per UN segno solo,
      rg-badge--laminated, che e lo stesso in tre posti: nella tendina dei materiali (rg-lookup__mark),
      accanto al nome in una tabella, sul foglio stampato. «Gli accoppiati devono comparire subito e

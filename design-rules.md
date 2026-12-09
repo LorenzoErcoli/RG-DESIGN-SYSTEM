@@ -163,10 +163,10 @@ ha ragione, il valore è già sulla scheda, e l'ufficio deve solo **vederlo**.
   (12,9:1).
 - **Segno da schermo**: sul foglio stampato il cambio non si segna.
 
-### Il colore dell'accoppiato (proposta 1.67.0)
+### Il colore dell'accoppiato (1.67.0)
 
 `--rg-color-laminated` dice **di che tipo è un materiale**: un accoppiato, nato da un'accoppiatura in
-calandra (sigla ACC). Vale per un segno solo, [`rg-badge--laminated`](components/badges.md#laccoppiato-rg-badge--laminated-proposta-1670),
+calandra (sigla ACC). Vale per un segno solo, [`rg-badge--laminated`](components/badges.md#laccoppiato-rg-badge--laminated-1670),
 uguale nella tendina dei materiali, in tabella e sul foglio.
 
 - **È una categoria, non uno stato né un'appartenenza.** Non dice «va bene» o «attenzione», e non dice

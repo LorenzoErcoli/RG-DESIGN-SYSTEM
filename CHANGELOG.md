@@ -7,7 +7,7 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
-## 1.67.0 — 2026-12-07 (proposta, numero da confermare, ramo `ds/accoppiato-e-fuoco`)
+## 1.67.0 — 2026-12-09
 
 **Minor.** Un token nuovo additivo (`--rg-color-laminated`), una variante del badge, un pezzo di riga del
 lookup e un comportamento opt-in del lookup. Nessuna classe tolta o rinominata, nessun cambio d'aspetto
@@ -28,17 +28,17 @@ nella tendina e sul foglio stampato; sul foglio in bianco e nero» (Lorenzo, 07/
   posti, con la stessa classe: nella tendina, prima del nome in una cella di `rg-table`, sul foglio.
   **Su carta** (dentro `rg-worksheet-block` / `rg-part-sheet`, e in qualunque `@media print`) diventa
   inline, nero su bianco, filetto nero, senza pallino, interlinea 0: niente `print-color-adjust`, il bordo
-  esce da ogni stampante ([badges](components/badges.md#laccoppiato-rg-badge--laminated-proposta-1670)).
+  esce da ogni stampante ([badges](components/badges.md#laccoppiato-rg-badge--laminated-1670)).
 - **`rg-lookup__mark`** — il segno di tipo come **primo pezzo** della riga del lookup. La riga del server
   porta `"segno": "accoppiato"`, e il controller di riferimento disegna
   `<span class="rg-lookup__mark rg-badge rg-badge--laminated" title="Accoppiato">ACC</span>` da una tabella
   sua (`SEGNI`). Il segno **non entra nel valore** (`valore || codice || nome`, come prima); `detail.riga`
-  lo porta ([lookup](components/lookup.md#il-segno-di-tipo-proposta-1670)).
+  lo porta ([lookup](components/lookup.md#il-segno-di-tipo-1670)).
 - **`rg-lookup` aperto al fuoco** con `data-min="0"`: al fuoco a campo vuoto (e quando si cancella tutto)
   parte una richiesta **muta** con `q` vuoto — niente «Cerco…» — e il pannello si apre **solo se tornano
   righe** e il campo ha ancora il fuoco. Con zero righe o archivio muto resta chiuso: niente «Nessuna voce
   somigliante». Con soglia maggiore di zero non cambia nulla
-  ([lookup](components/lookup.md#aperto-al-fuoco-data-min0-proposta-1670)).
+  ([lookup](components/lookup.md#aperto-al-fuoco-data-min0-1670)).
 
 ### Misurato
 

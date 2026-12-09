@@ -198,7 +198,7 @@ a.rg-segmented__item { display: inline-flex; align-items: center; font-size: var
    spinta a destra la dà lei e la cifra le sta accanto. */
 .rg-lookup__figure { margin-left: auto; color: var(--rg-color-text-primary); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rg-lookup__aside + .rg-lookup__figure { margin-left: 0; }
-/* IL SEGNO DI TIPO (proposta 1.67.0, numero da confermare): il primo pezzo della riga, prima di codice o
+/* IL SEGNO DI TIPO (1.67.0): il primo pezzo della riga, prima di codice o
    nome. Non e una classe di forma: la forma e quella del badge (rg-badge rg-badge--laminated, lo stesso
    segno della tabella e del foglio). Qui c'e solo cio che serve alla riga: non si stringe. Il segno NON
    entra nel valore — il controller scrive nel campo valore || codice || nome, come prima. */
@@ -386,7 +386,7 @@ a.rg-segmented__item { display: inline-flex; align-items: center; font-size: var
    Componibile con una variante semantica, es. .rg-badge--count.rg-badge--estimated. */
 .rg-badge--count { border-radius: var(--rg-radius-sm); font-variant-numeric: tabular-nums; }
 .rg-badge--count::before { display: none; }
-/* ACCOPPIATO — rg-badge--laminated (proposta 1.67.0, numero da confermare). Variante di CATEGORIA come
+/* ACCOPPIATO — rg-badge--laminated (1.67.0). Variante di CATEGORIA come
    --material/--thread/--operation (stessa forma: radius compatto, pallino), ma con un colore SUO:
    --rg-color-laminated, viola. «Gli accoppiati devono comparire subito e avere un colore diverso»
    (Lorenzo, 07/12): le altre categorie hanno il testo nero e si distinguono solo dal pallino, questa

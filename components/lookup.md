@@ -46,10 +46,10 @@ Due estensioni della **lista**, indipendenti dalla variante del campo (1.48.0):
 | --- | --- | --- |
 | **gruppi con titolo** | `rg-lookup__group`, `rg-lookup__group-title`, `rg-lookup__group-list` | le proposte vengono da posti diversi e chi sceglie deve sapere da dove ([sotto](#gruppi-con-titolo)) |
 | **riga a nome** | `rg-lookup__name` al posto di `rg-lookup__code`, più `rg-lookup__figure` a destra | la voce è un nome («CANVAS GREGGIO»), non un codice, e porta una cifra da confrontare (un prezzo) |
-| **segno di tipo** (proposta 1.67.0) | `rg-lookup__mark`, con la forma di `rg-badge rg-badge--laminated` | la riga è di un **tipo** che chi sceglie deve vedere subito: oggi l'**accoppiato** («ACC») ([sotto](#il-segno-di-tipo-proposta-1670)) |
+| **segno di tipo** (1.67.0) | `rg-lookup__mark`, con la forma di `rg-badge rg-badge--laminated` | la riga è di un **tipo** che chi sceglie deve vedere subito: oggi l'**accoppiato** («ACC») ([sotto](#il-segno-di-tipo-1670)) |
 
-È un'estensione del **comportamento** (proposta 1.67.0): con `data-min="0"` il pannello **si apre al
-fuoco**, a campo vuoto, se l'archivio ha qualcosa da proporre ([sotto](#aperto-al-fuoco-data-min0-proposta-1670)).
+È un'estensione del **comportamento** (1.67.0): con `data-min="0"` il pannello **si apre al
+fuoco**, a campo vuoto, se l'archivio ha qualcosa da proporre ([sotto](#aperto-al-fuoco-data-min0-1670)).
 
 Per i materiali dell'editor ricamo si usa `rg-lookup` **senza** `--code` (si batte un nome), con i
 gruppi e con la riga a nome.
@@ -130,7 +130,7 @@ CANVAS GREGGIO        h150 · h160                      3,20 €/m
 - Le altezze si scrivono **con la loro sigla** («h150 · h160»), mai numeri nudi — stessa ragione
   di «Tit. 30».
 
-### Il segno di tipo (proposta 1.67.0)
+### Il segno di tipo (1.67.0)
 
 ```
 [ACC] TOPAZIO RAMIE + TELINA      h140                        8,40 €/m
@@ -143,7 +143,7 @@ segno è il **primo pezzo della riga**, prima di codice o nome: è lì che l'occ
 
 | Parte | Cos'è | Forma |
 | --- | --- | --- |
-| `rg-lookup__mark` | il **tipo** della voce, quando chi sceglie deve vederlo subito | quella di [`rg-badge rg-badge--laminated`](badges.md#laccoppiato-rg-badge--laminated-proposta-1670): la parola **ACC**, viola, filetto e fondo chiaro; non si stringe |
+| `rg-lookup__mark` | il **tipo** della voce, quando chi sceglie deve vederlo subito | quella di [`rg-badge rg-badge--laminated`](badges.md#laccoppiato-rg-badge--laminated-1670): la parola **ACC**, viola, filetto e fondo chiaro; non si stringe |
 
 - **È lo stesso segno della tabella e del foglio.** Il controller disegna
   `<span class="rg-lookup__mark rg-badge rg-badge--laminated" title="Accoppiato">ACC</span>`:
@@ -232,7 +232,7 @@ intercettato**: il testo battuto è già il valore.
 soglia non parte nessuna richiesta — con 35.000 articoli, una ricerca su un carattere è una
 risposta inutile pagata da tutti.
 
-### Aperto al fuoco: `data-min="0"` (proposta 1.67.0)
+### Aperto al fuoco: `data-min="0"` (1.67.0)
 
 Con la soglia a **zero** il campo chiede all'archivio anche **a testo vuoto**, e lo fa da sé **al
 fuoco**: chi entra nel materiale di uno stop vede subito le proposte (gli accoppiati del prodotto, i
@@ -388,7 +388,7 @@ Cosa cambia dalla 1.48.0 (le parti segnate `1.53.0`): due righe sole — `opzion
 di partenza su `li._dato`, e `scegli()` manda un `CustomEvent` al posto di un `Event`, con quella
 riga in `detail.riga`.
 
-Cosa cambia dalla 1.53.0 (le parti segnate `1.67.0`, numero da confermare): la tabella `SEGNI` e il
+Cosa cambia dalla 1.53.0 (le parti segnate `1.67.0`): la tabella `SEGNI` e il
 campo `segno` della riga, che `opzione()` disegna per primo come `rg-lookup__mark`; in `chiedi()` la
 richiesta **muta** a testo vuoto con soglia zero; un ascoltatore di `focus`. Con soglia maggiore di
 zero, e con righe senza `segno`, il comportamento è identico. **Chi passa una sua `riga`** (la mappa
@@ -626,7 +626,7 @@ La forma più semplice che il controller di riferimento capisce così com'è, se
 - **Il titolo arriva in minuscolo normale**; il maiuscolo lo mette il CSS.
 - Un gruppo senza righe si può mandare: non si vede.
 
-### Il segno (proposta 1.67.0)
+### Il segno (1.67.0)
 
 ```json
 {"gruppi": [

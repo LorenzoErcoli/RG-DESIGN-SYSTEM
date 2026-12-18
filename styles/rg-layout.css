@@ -12,9 +12,14 @@
 .rg-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--rg-layout-grid-gap); }
 .rg-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 /* rg-grid--5 (1.69.0): cinque colonne uguali, per una riga di cinque numeri del prodotto (rg-card--metric).
-   Sotto i 680 px va a una colonna come le altre. Fra 680 e ~1100 px una colonna e larga 110-180 px:
-   un rg-value di 6 cifre (38.522) ci sta solo da ~1060 px in su, vedi components/grid.md. */
+   Tre fasce: sopra i 1000 px una riga di cinque (i PC); fra 681 e 1000 px tre colonne, cioe 3 sopra e 2
+   sotto (i tablet di reparto: a cinque una card e larga ~118 px a 768 e un rg-value di 6 caratteri,
+   38.522, ne occupa ~115 piu 50 di padding e bordo, quindi usciva dalla card); fino a 680 px una
+   colonna, nella regola del telefono piu sotto. Vedi components/grid.md. */
 .rg-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 681px) and (max-width: 1000px) {
+  .rg-grid--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .rg-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rg-stack { display: grid; gap: var(--rg-space-4); }
 .rg-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-space-3); }

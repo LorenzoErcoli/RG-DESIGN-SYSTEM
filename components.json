@@ -1277,7 +1277,7 @@
         "12 colonne (base)",
         "2 colonne",
         "4 colonne",
-        "5 colonne"
+        "5 colonne (3 fra 681 e 1000 px)"
       ],
       "variantsSince": {
         "rg-grid--5": "1.69.0"
@@ -1288,7 +1288,7 @@
       "tokens": [
         "--rg-layout-grid-gap"
       ],
-      "notes": "In styles/rg-layout.css; documentata solo dalla 1.69.0 (prima la classe esisteva senza doc). Colonne repeat(n, minmax(0, 1fr)), gap --rg-layout-grid-gap (24 px). Sotto 680 px rg-grid, --5, --4 e --2 vanno a una colonna. La variante si sceglie dal NUMERO di elementi. rg-grid--5 (1.69.0): i cinque numeri del prodotto (Parti totali, Parti validate, Punti totali, Issues aperte, Progettazione) in una riga sola, scelta di Lorenzo. LIMITE MISURATO: con rg-appshell__main (padding 32) e gap 24 una card di --5 e larga ~118 px a 768, ~165 a 1000, ~185 a 1100; un rg-value di 6 caratteri (38.522, 36 px mono) occupa ~115 px e la card ne prende 50 di padding e bordo, quindi ci sta da ~1000 px di finestra in su; sotto il numero non va a capo ed esce dalla card, un valore con unita va a capo. Il DS non cambia rg-value per una sola griglia. Non serve per i moduli (rg-param-grid, rg-form-row).",
+      "notes": "In styles/rg-layout.css; documentata solo dalla 1.69.0 (prima la classe esisteva senza doc). Colonne repeat(n, minmax(0, 1fr)), gap --rg-layout-grid-gap (24 px). Fino a 680 px rg-grid, --5, --4 e --2 vanno a una colonna. La variante si sceglie dal NUMERO di elementi. rg-grid--5 (1.69.0): i cinque numeri del prodotto (Parti totali, Parti validate, Punti totali, Issues aperte, Progettazione). TRE FASCE: oltre 1000 px cinque colonne, una riga sola (i PC, la scelta di Lorenzo); 681-1000 px tre colonne, tre sopra e due sotto (i tablet di reparto); fino a 680 px una colonna. Perche la fascia di mezzo: a cinque colonne una card era larga ~118 px a 768 e un rg-value di 6 caratteri (38.522, 36 px mono, ~115 px) piu 50 di padding e bordo usciva dalla card; a tre e larga ~214 px a 768 e ~291 a 1000. LIMITE: sei caratteri al massimo; a 1001 px con barra di scorrimento lo spazio interno e ~115 px, margine di mezzo pixel (Consolas di ripiego, GT America Mono non provato). Il DS non cambia rg-value per una sola griglia. Non serve per i moduli (rg-param-grid, rg-form-row).",
       "doc": "components/grid.md",
       "specimenAnchor": "grid-5",
       "snippet": "<div class=\"rg-grid rg-grid--5\"><article class=\"rg-card rg-card--metric\"><p class=\"rg-card__eyebrow\">Parti totali</p><p class=\"rg-value\">12</p></article><article class=\"rg-card rg-card--metric\"><p class=\"rg-card__eyebrow\">Punti totali</p><p class=\"rg-value\">38.522</p></article></div>",
@@ -1313,7 +1313,10 @@
         "layout",
         "impaginazione",
         "responsive",
-        "una colonna sul telefono"
+        "una colonna sul telefono",
+        "tablet",
+        "tre colonne sul tablet",
+        "due righe"
       ]
     },
     {

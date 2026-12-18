@@ -4839,7 +4839,7 @@ Ho gi&#224; provato a ricaricare la pagina.</p></div>
         <p class="specimen-note"><strong>Il server decide, la pagina si ricarica.</strong> Ogni riga porta <code class="rg-mono">data-blocco</code>, <code class="rg-mono">data-da</code>, <code class="rg-mono">data-a</code> (i confini dove quel blocco si può lasciare) e le due frasi del perché. Al rilascio valido il controller aggiunge al form della maniglia <code class="rg-mono">verso</code> e <code class="rg-mono">passi</code> e lo invia; dov’era o fuori dai confini non invia niente. I numeri non cambiano durante il gesto.</p>
       </section>
       <section class="specimen-section" id="grid-5">
-        <div class="specimen-section__head"><span class="specimen-section__index">89</span><h2>La griglia a cinque colonne (1.69.0)</h2><p>I numeri del prodotto passano da quattro a cinque (Parti totali, Parti validate, Punti totali, Issues aperte, Progettazione) e Lorenzo li tiene <strong>in una riga sola</strong>. <code class="rg-mono">rg-grid--5</code> è la sorella di <code class="rg-mono">rg-grid--4</code>: cinque colonne uguali, sotto i 680 px una colonna. Vedi components/grid.md.</p></div>
+        <div class="specimen-section__head"><span class="specimen-section__index">89</span><h2>La griglia a cinque colonne (1.69.0)</h2><p>I numeri del prodotto passano da quattro a cinque (Parti totali, Parti validate, Punti totali, Issues aperte, Progettazione) e Lorenzo li tiene <strong>in una riga sola</strong> sui PC. <code class="rg-mono">rg-grid--5</code> è la sorella di <code class="rg-mono">rg-grid--4</code>: cinque colonne uguali, tre fra 681 e 1000 px, una fino a 680 px. Vedi components/grid.md.</p></div>
         <div class="specimen-grid">
           <div class="specimen-cell specimen-cell--wide"><span class="specimen-label">rg-grid rg-grid--5 con cinque rg-card--metric, sul fondo di pagina</span><div class="specimen-stage specimen-stage--page">
             <div class="rg-grid rg-grid--5">
@@ -4849,7 +4849,7 @@ Ho gi&#224; provato a ricaricare la pagina.</p></div>
               <article class="rg-card rg-card--metric is-warning"><p class="rg-card__eyebrow">Issues aperte</p><p class="rg-value">2</p></article>
               <article class="rg-card rg-card--metric"><p class="rg-card__eyebrow">Progettazione</p><p class="rg-value">145 <span class="rg-value__unit">min</span></p></article>
             </div>
-          </div><p class="specimen-note"><strong>Il limite è la larghezza, non il CSS.</strong> Con <code class="rg-mono">rg-appshell__main</code> (padding 32) e gap 24, una colonna è larga ~118 px a 768, ~165 a 1000, ~185 a 1100. Un <code class="rg-mono">rg-value</code> di sei caratteri come <code class="rg-mono">38.522</code> (36 px mono) occupa ~115 px e la card ne lascia 50 di padding e bordo: ci sta da <strong>~1000 px di finestra</strong> in su. Sotto, il numero non va a capo ed esce dalla card. Per chi la usa fra 680 e 1000 px: vedi i limiti in components/grid.md.</p></div>
+          </div><p class="specimen-note"><strong>Tre fasce.</strong> Oltre 1000 px una riga di cinque (i PC). Fra 681 e 1000 px tre colonne: tre numeri sopra e due sotto (i tablet di reparto), perché a cinque una card era larga ~118 px a 768 e <code class="rg-mono">38.522</code> (~115 px di <code class="rg-mono">rg-value</code> più 50 di padding e bordo) usciva dalla card. Fino a 680 px una colonna. Sei caratteri sono il massimo: a 1001 px il margine è di mezzo pixel. Vedi components/grid.md.</p></div>
         </div>
       </section>
     </main>

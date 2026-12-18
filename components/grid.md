@@ -13,11 +13,24 @@ esisteva senza documento; la 1.69.0 la documenta e aggiunge `--5`.
 | `rg-grid` | 12 uguali | La griglia di base. |
 | `rg-grid--2` | 2 uguali | |
 | `rg-grid--4` | 4 uguali | Per esempio le revisioni di una parte, una delle quali `rg-card--emphasis`. |
-| `rg-grid--5` | 5 uguali | **1.69.0.** I cinque numeri del prodotto (Parti totali, Parti validate, Punti totali, Issues aperte, Progettazione) in una riga sola. |
+| `rg-grid--5` | 5 uguali, 3 fra 681 e 1000 px | **1.69.0.** I cinque numeri del prodotto (Parti totali, Parti validate, Punti totali, Issues aperte, Progettazione): una riga sola sui PC, 3 sopra e 2 sotto sui tablet. |
 
 Le colonne sono `repeat(n, minmax(0, 1fr))`: uguali anche se il contenuto di una è più lungo. Il
-gap è `--rg-layout-grid-gap` (24 px). **Sotto i 680 px tutte vanno a una colonna** (`rg-grid`,
+gap è `--rg-layout-grid-gap` (24 px). **Fino a 680 px tutte vanno a una colonna** (`rg-grid`,
 `--5`, `--4`, `--2`).
+
+### Le tre fasce di `rg-grid--5`
+
+| Finestra | Colonne | Dove |
+|---|---|---|
+| oltre 1000 px | 5, una riga sola | i PC (la riga che ha scelto Lorenzo) |
+| 681–1000 px | 3: tre sopra, due sotto | i tablet di reparto |
+| fino a 680 px | 1 | il telefono |
+
+Perché la fascia di mezzo: a cinque colonne una card è larga ~118 px a 768 px di finestra, e un
+`rg-value` di sei caratteri come `38.522` (36 px, mono) ne occupa ~115 più 50 di padding e bordo.
+Il numero non va a capo: usciva dalla card e finiva su quella accanto. A tre colonne la card è
+larga ~214 px a 768 e ~291 a 1000, e il numero ci sta con largo margine.
 
 ## Uso e limiti
 
@@ -25,16 +38,11 @@ gap è `--rg-layout-grid-gap` (24 px). **Sotto i 680 px tutte vanno a una colonn
   `--5`; quattro, `--4`. Un elemento in più di quante sono le colonne va a capo sotto, da solo.
 - Non serve a impaginare un modulo: per i campi c'è `rg-param-grid` / `rg-form-row`
   ([forms](forms.md)).
-- **Il limite di `--5` è la larghezza, non il CSS.** Fra 680 e ~1000 px di finestra la colonna è
-  stretta: con `rg-appshell__main` (padding 32 per lato) e gap 24, una card è larga ~118 px a
-  768, ~145 a 900, ~165 a 1000, ~185 a 1100. Un `rg-value` (36 px, mono) di sei caratteri come
-  `38.522` occupa ~115 px, e la card ne prende 50 fra padding e bordo: **ci sta da ~1000 px di
-  finestra in su** (misurato in Chrome col mono di ripiego, Consolas; con GT America Mono può
-  servire qualche pixel in più). Sotto, il numero non va a capo ed esce dalla card, sopra il gap
-  e fino alla card accanto; un valore con unità (`145 min`) va a capo su due righe. Chi tiene
-  cinque numeri lunghi in una riga deve sapere che fra 680 e ~1000 px non ci stanno: o accorcia
-  il valore, o accetta che la riga diventi più alta/sbordi in quella fascia. Il DS non cambia la
-  dimensione di `rg-value` per una sola griglia.
+- **Sei caratteri è il massimo per `rg-value` in `--5`.** Appena sopra i 1000 px, con la barra di
+  scorrimento, lo spazio dentro la card è di ~115 px e `38.522` ne occupa ~115: ci sta, con mezzo
+  pixel di margine (misurato in Chrome col mono di ripiego, Consolas; GT America Mono non provato).
+  Un valore di sette caratteri (`138.522`) in quella fascia esce dalla card. Il DS non cambia la
+  dimensione di `rg-value` per una sola griglia: se i numeri crescono, si sposta il confine.
 
 ## Struttura
 

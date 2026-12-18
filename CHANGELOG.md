@@ -17,18 +17,22 @@ Parti validate, Punti totali, Issues aperte, Progettazione) e Lorenzo li tiene i
 
 ### Nuovo
 
-- **`rg-grid--5`** — cinque colonne uguali, `repeat(5, minmax(0, 1fr))`, accanto a `rg-grid--4`. Sotto i
-  680 px va a una colonna come le altre ([grid](components/grid.md), vetrina `#grid-5`).
+- **`rg-grid--5`** — cinque colonne uguali, `repeat(5, minmax(0, 1fr))`, accanto a `rg-grid--4`, in **tre
+  fasce**: oltre 1000 px una riga di cinque (i PC); fra 681 e 1000 px tre colonne, tre numeri sopra e due
+  sotto (i tablet di reparto); fino a 680 px una colonna come le altre ([grid](components/grid.md), vetrina
+  `#grid-5`).
 - **[grid](components/grid.md)** — `rg-grid`, `--2`, `--4` esistevano senza documento: ora ce l'hanno, e il
   manifest ha la voce `grid`. [cards](components/cards.md) rimanda lì per le metriche in fila.
 
 ### Misurato
 
-In Chrome, cinque `rg-card--metric` in `rg-appshell__main`, mono di ripiego (Consolas). Larghezza di una card:
-~118 px a 768, ~145 a 900, ~165 a 1000, ~185 a 1100, ~221 a 1280. `38.522` in `rg-value` occupa ~115 px e la
-card ne prende 50 fra padding e bordo: ci sta da **~1000 px di finestra** in su. Sotto non va a capo ed esce
-dalla card; `145 min` va su due righe. Sotto i 680 px una colonna, nessuno sbordo. Con GT America Mono non
-provato.
+In Chrome, cinque `rg-card--metric` in `rg-appshell__main`, mono di ripiego (Consolas), con la barra di
+scorrimento. `38.522` in `rg-value` occupa ~115 px; la card ne prende 50 fra padding e bordo. A cinque colonne
+fisse una card era larga ~118 px a 768: il numero usciva di ~47 px e finiva sulla card accanto, da qui la
+fascia a tre. Con le tre fasce: a 768 tre colonne, card 214 px, spazio interno 164; a 1000 tre colonne, card
+291, interno 241; a 1001 cinque colonne, card 165, interno 115 (mezzo pixel di margine: sei caratteri sono il
+massimo); a 1024 card 170, interno 120. Fino a 680 px una colonna. Nessuno sbordo in nessuna fascia. Con GT
+America Mono non provato.
 
 ### Compatibilità
 

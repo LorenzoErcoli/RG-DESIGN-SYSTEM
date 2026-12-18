@@ -2,7 +2,7 @@
   "$schema": "./components.schema.json",
   "schemaVersion": "1.0",
   "dsName": "RG Design System",
-  "dsVersion": "1.68.0",
+  "dsVersion": "1.69.0",
   "generated": "2026-10-22",
   "note": "Registro macchina-leggibile dei componenti RG. Fonte di verita per il MATCH dell'agente design-system e per i sistemi chiamanti. Aggiornato a ogni componente creato o modificato. Regola: se un componente esiste qui, non ricrearlo; estendine le varianti.",
   "appLocalPolicy": "Il prefisso rg- appartiene al DS e a nessun altro. Un componente app-local non si dichiara come eccezione: si chiama con un prefisso proprio (app-, o il nome del dominio) nel CSS locale del prodotto. La regola e verificabile con un grep, non richiede di consultare questo file, e non ha stati intermedi. Da 1.1.0 appLocalExceptions e vuota di proposito e non va ripopolata: se una classe merita il prefisso rg-, merita di stare nel DS.",
@@ -1252,6 +1252,68 @@
         "elevation",
         "bordo forte",
         "contorno nero"
+      ]
+    },
+    {
+      "id": "grid",
+      "title": "Grid (colonne uguali)",
+      "role": "Mettere in fila a colonne uguali elementi dello stesso livello: una riga di card metriche, una collezione di card confrontabili.",
+      "status": "stable",
+      "since": "0.1.0",
+      "kind": "foundation",
+      "classes": {
+        "base": "rg-grid",
+        "variants": [
+          "rg-grid--2",
+          "rg-grid--4",
+          "rg-grid--5"
+        ],
+        "related": [
+          "rg-card",
+          "rg-card--metric"
+        ]
+      },
+      "variants": [
+        "12 colonne (base)",
+        "2 colonne",
+        "4 colonne",
+        "5 colonne"
+      ],
+      "variantsSince": {
+        "rg-grid--5": "1.69.0"
+      },
+      "states": [
+        "default"
+      ],
+      "tokens": [
+        "--rg-layout-grid-gap"
+      ],
+      "notes": "In styles/rg-layout.css; documentata solo dalla 1.69.0 (prima la classe esisteva senza doc). Colonne repeat(n, minmax(0, 1fr)), gap --rg-layout-grid-gap (24 px). Sotto 680 px rg-grid, --5, --4 e --2 vanno a una colonna. La variante si sceglie dal NUMERO di elementi. rg-grid--5 (1.69.0): i cinque numeri del prodotto (Parti totali, Parti validate, Punti totali, Issues aperte, Progettazione) in una riga sola, scelta di Lorenzo. LIMITE MISURATO: con rg-appshell__main (padding 32) e gap 24 una card di --5 e larga ~118 px a 768, ~165 a 1000, ~185 a 1100; un rg-value di 6 caratteri (38.522, 36 px mono) occupa ~115 px e la card ne prende 50 di padding e bordo, quindi ci sta da ~1000 px di finestra in su; sotto il numero non va a capo ed esce dalla card, un valore con unita va a capo. Il DS non cambia rg-value per una sola griglia. Non serve per i moduli (rg-param-grid, rg-form-row).",
+      "doc": "components/grid.md",
+      "specimenAnchor": "grid-5",
+      "snippet": "<div class=\"rg-grid rg-grid--5\"><article class=\"rg-card rg-card--metric\"><p class=\"rg-card__eyebrow\">Parti totali</p><p class=\"rg-value\">12</p></article><article class=\"rg-card rg-card--metric\"><p class=\"rg-card__eyebrow\">Punti totali</p><p class=\"rg-value\">38.522</p></article></div>",
+      "keywords": [
+        "griglia",
+        "grid",
+        "colonne",
+        "columns",
+        "colonne uguali",
+        "equal columns",
+        "cinque colonne",
+        "five columns",
+        "quattro colonne",
+        "four columns",
+        "due colonne",
+        "riga di numeri",
+        "riga di metriche",
+        "metric row",
+        "kpi row",
+        "numeri del prodotto",
+        "card in fila",
+        "layout",
+        "impaginazione",
+        "responsive",
+        "una colonna sul telefono"
       ]
     },
     {

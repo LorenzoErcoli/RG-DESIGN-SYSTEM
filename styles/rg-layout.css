@@ -11,6 +11,10 @@
 .rg-section-header--sub { align-items: baseline; margin-bottom: var(--rg-space-3); }
 .rg-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--rg-layout-grid-gap); }
 .rg-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* rg-grid--5 (1.69.0): cinque colonne uguali, per una riga di cinque numeri del prodotto (rg-card--metric).
+   Sotto i 680 px va a una colonna come le altre. Fra 680 e ~1100 px una colonna e larga 110-180 px:
+   un rg-value di 6 cifre (38.522) ci sta solo da ~1060 px in su, vedi components/grid.md. */
+.rg-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .rg-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rg-stack { display: grid; gap: var(--rg-space-4); }
 .rg-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-space-3); }
@@ -158,7 +162,7 @@ details.rg-param-section:not([open]) > .rg-param-section__header { margin-bottom
 }
 @media (max-width: 680px) {
   .rg-appshell__main { padding: var(--rg-space-4); }
-  .rg-grid, .rg-grid--4, .rg-grid--2, .rg-filter-group, .rg-parameter-group__grid, .rg-split-panel { grid-template-columns: 1fr; }
+  .rg-grid, .rg-grid--5, .rg-grid--4, .rg-grid--2, .rg-filter-group, .rg-parameter-group__grid, .rg-split-panel { grid-template-columns: 1fr; }
   .rg-split-panel > div + div { border-top: 1px solid var(--rg-color-black); border-left: 0; }
   .rg-consumption-row { grid-template-columns: 1fr auto; }
   .rg-consumption-row__bar { grid-column: 1 / -1; grid-row: 2; }

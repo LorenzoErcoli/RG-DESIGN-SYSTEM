@@ -7,6 +7,33 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.69.0 — 2026-12-18
+
+**Minor.** Una variante additiva della griglia (`rg-grid--5`). Nessuna classe tolta o rinominata, nessun token
+nuovo, nessun cambio per chi non la usa.
+
+Dalla pagina del prodotto della piattaforma: i numeri del prodotto passano da quattro a cinque (Parti totali,
+Parti validate, Punti totali, Issues aperte, Progettazione) e Lorenzo li tiene in una riga sola.
+
+### Nuovo
+
+- **`rg-grid--5`** — cinque colonne uguali, `repeat(5, minmax(0, 1fr))`, accanto a `rg-grid--4`. Sotto i
+  680 px va a una colonna come le altre ([grid](components/grid.md), vetrina `#grid-5`).
+- **[grid](components/grid.md)** — `rg-grid`, `--2`, `--4` esistevano senza documento: ora ce l'hanno, e il
+  manifest ha la voce `grid`. [cards](components/cards.md) rimanda lì per le metriche in fila.
+
+### Misurato
+
+In Chrome, cinque `rg-card--metric` in `rg-appshell__main`, mono di ripiego (Consolas). Larghezza di una card:
+~118 px a 768, ~145 a 900, ~165 a 1000, ~185 a 1100, ~221 a 1280. `38.522` in `rg-value` occupa ~115 px e la
+card ne prende 50 fra padding e bordo: ci sta da **~1000 px di finestra** in su. Sotto non va a capo ed esce
+dalla card; `145 min` va su due righe. Sotto i 680 px una colonna, nessuno sbordo. Con GT America Mono non
+provato.
+
+### Compatibilità
+
+**Nessun intervento obbligatorio.** Per i cinque numeri: `rg-grid rg-grid--4` → `rg-grid rg-grid--5`.
+
 ## 1.68.0 — 2026-12-09
 
 **Minor.** Un elemento nuovo della riga (`rg-step__link`), una variante della lista (`rg-steps--sortable`) con

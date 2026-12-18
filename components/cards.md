@@ -8,7 +8,8 @@ Raggruppare un'entità autonoma o un contenuto con una destinazione chiara. La c
 
 - **Entity**: titolo, codice, metadati e stato.
 - **Editorial**: immagine/texture, titolo, testo e didascalia; può usare un accento stagionale.
-- **Metric**: valore, unità, contesto e trend; solo per metriche davvero prioritarie.
+- **Metric**: valore, unità, contesto e trend; solo per metriche davvero prioritarie. Più metriche in
+  fila stanno in una [griglia](grid.md) a colonne uguali (`rg-grid--4`, `rg-grid--5` dalla 1.69.0).
 - **Selectable**: selezione esplicita con checkbox/radio, non intera area ambigua.
 - **`rg-card--emphasis`** (v1.13.0): la card che è il **soggetto della vista**. Contorno nero al
   posto del gradino intermedio, nient'altro.

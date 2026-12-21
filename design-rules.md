@@ -180,7 +180,7 @@ uguale nella tendina dei materiali, in tabella e sul foglio.
 - **Segno da schermo.** Su carta (foglio e `@media print`) il badge è nero su bianco col filetto nero: il
   bordo esce da qualunque stampante e regge la fotocopia, il colore non serve.
 
-### Il colore del modello (proposta 1.70.0)
+### Il colore del modello (1.69.0)
 
 `--rg-color-follow` dice **«questa fase, in questa variante colore, viene dal modello»**: fasi, tempi,
 parametri e stop si cambiano nel modello, il colore tiene i suoi fili e i suoi materiali

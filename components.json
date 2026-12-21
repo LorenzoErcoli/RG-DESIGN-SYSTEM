@@ -2,7 +2,7 @@
   "$schema": "./components.schema.json",
   "schemaVersion": "1.0",
   "dsName": "RG Design System",
-  "dsVersion": "1.68.0",
+  "dsVersion": "1.69.0",
   "generated": "2026-10-22",
   "note": "Registro macchina-leggibile dei componenti RG. Fonte di verita per il MATCH dell'agente design-system e per i sistemi chiamanti. Aggiornato a ogni componente creato o modificato. Regola: se un componente esiste qui, non ricrearlo; estendine le varianti.",
   "appLocalPolicy": "Il prefisso rg- appartiene al DS e a nessun altro. Un componente app-local non si dichiara come eccezione: si chiama con un prefisso proprio (app-, o il nome del dominio) nel CSS locale del prodotto. La regola e verificabile con un grep, non richiede di consultare questo file, e non ha stati intermedi. Da 1.1.0 appLocalExceptions e vuota di proposito e non va ripopolata: se una classe merita il prefisso rg-, merita di stare nel DS.",
@@ -6437,7 +6437,7 @@
       "id": "follow-band",
       "title": "Fascia della fase del modello",
       "status": "beta",
-      "since": "1.70.0",
+      "since": "1.69.0",
       "kind": "component",
       "role": "Dichiara che questa fase, in questa VARIANTE COLORE, SEGUE IL MODELLO: fasi, tempi, parametri e stop vengono dal modello e si cambiano li', il colore tiene i suoi fili e i suoi materiali. Fascia a campitura piena nel colore di ruolo --rg-color-follow (AZZURRO chiaro e saturo #7dd3fc, testo nero 12,60:1; lontano per saturazione e luce dal powder blue dei fili e dal blu info), da bordo a bordo, in testa a rg-phase-panel. Terzo segno di ruolo con la grammatica di rg-scope-band e rg-twin-band, ma asse proprio: le fasce si impilano, ambito -> uguale -> modello -> reparto (angoli alti solo al primo figlio, cio' che segue e' squadrato). Tre segnali e uno solo e' il colore: parola, RAMO (angolo di due filetti neri, sinistra e sotto, generato dal DS: diverso dal filetto forte dell'ambito e dal segno di uguale), filetto hairline sotto. La nota (cosa si cambia dove) e' obbligatoria e AMMETTE UN LINK, <a> semplice: «Apri la fase nel modello», nero e sottolineato, alto 40 px (44 al tocco). Variante quieta --own «solo di questo colore»: fondo rientrante, filetto medio, niente ramo. Solo a schermo: niente print-color-adjust.",
       "classes": {
@@ -6549,7 +6549,7 @@
       "id": "follow-mark",
       "title": "Timbro della fase del modello in linea",
       "status": "beta",
-      "since": "1.70.0",
+      "since": "1.69.0",
       "kind": "component",
       "role": "Il segno della fase del modello in misura da etichetta: campitura azzurra (--rg-color-follow) con la parola in NERO, contorno nero e il RAMO (angolo di due filetti neri) davanti alla parola. Dove: nella riga dell'elenco delle fasi (rg-step__headline, riga rg-cluster dei segni, DOPO rg-step__role, rg-scope-mark e rg-twin-mark), accanto ai chip in un rg-cluster, nel sottotitolo di rg-section-card (rg-section-card__subtitle), in rg-phase-panel__name dove la fascia non ci sta. Non e' interattivo e non e' un chip ne' un badge. Il ramo lo separa in fotocopia dal timbro d'ambito (nessun segno) e da quello del gemellaggio (uguale). Variante quieta --own «solo di questo colore»: bianco, filetto medio, niente ramo, solo dove le due cose convivono.",
       "classes": {

@@ -787,7 +787,7 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
 .rg-step__toggle[aria-expanded="true"] .rg-step__num { color: var(--rg-color-white); background: var(--rg-color-black); }
 /* IL NOME PRIMA DI TUTTO (proposta 1.57.2). Ordine dei figli di __headline: __title, poi UNA riga
    rg-cluster coi segni della riga (rg-step__role, rg-scope-mark, rg-twin-mark, rg-follow-mark —
-   quest'ultimo dalla proposta 1.70.0 — in quest'ordine), poi
+   quest'ultimo dalla 1.69.0 — in quest'ordine), poi
    __meta. Prima i segni stavano SOPRA il titolo: con tante fasi e un timbro colorato su ogni riga
    l'occhio leggeva i timbri e perdeva i nomi («si perde un po' il nome della fase», Lorenzo,
    2026-11-26). Il nome sta sulla riga del numero e pesa bold: piu' dei timbri, che restano come sono
@@ -3207,7 +3207,7 @@ a.rg-icon-button { text-decoration: none; }
 .rg-twin-mark::before { width: var(--rg-space-2); }
 .rg-step__headline > .rg-twin-mark, .rg-phase-panel__name > .rg-twin-mark { justify-self: start; }
 
-/* ── LA FASE DEL MODELLO: IL COLORE SEGUE (proposta 1.70.0) ────────────────────────────────────────
+/* ── LA FASE DEL MODELLO: IL COLORE SEGUE (1.69.0) ────────────────────────────────────────
    Le varianti colore di un prodotto SEGUONO un modello: fasi, tempi, parametri e stop vengono dal
    modello, il colore tiene i suoi fili e i suoi materiali. Aprendo una fase di un colore bisogna
    capire subito che quella fase NON si cambia li', e dove si cambia. Richiesta: «usiamo un colore

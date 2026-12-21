@@ -156,7 +156,7 @@
      rg-part-sheet) e in @media print il badge diventa nero su bianco con il filetto nero — il bordo
      esce da qualunque stampante, la fotocopia lo tiene; il colore non conta. Vedi components/badges.md. */
   --rg-color-laminated: #6d28d9;
-  /* MODELLO (proposta 1.70.0) — la fase di una VARIANTE COLORE che SEGUE il modello: fasi, tempi,
+  /* MODELLO (1.69.0) — la fase di una VARIANTE COLORE che SEGUE il modello: fasi, tempi,
      parametri e stop vengono dal modello e si cambiano li', il colore tiene i suoi fili e i suoi
      materiali. Vale per UN segno solo, in due misure: rg-follow-band (la fascia in testa alla fase) e
      rg-follow-mark (il timbro in linea). «Usiamo un colore nuovo per indicare questa cosa, suggerisco

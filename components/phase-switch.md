@@ -864,7 +864,7 @@ composto (chi è lì sa su quale fase sta), è la cucitura.
 - **Non è un terzo figlio di `__name`.** È la ragione per cui la proposta 1.21.0 scartò l'etichetta
   del reparto a destra: nella riga del titolo un campo contende lo spazio a `__gestures`, e sotto i
   680 px va a capo in un punto che non si decide. I due soli altri figli ammessi in `__name` sono
-  `rg-scope-mark`, `rg-twin-mark` e `rg-follow-mark` (proposta 1.70.0), che sono timbri da 20 px, non
+  `rg-scope-mark`, `rg-twin-mark` e `rg-follow-mark` (1.69.0), che sono timbri da 20 px, non
   controlli da 40.
 - **Il valore si legge senza aprire niente**, perché è il valore del campo: leggere è il 95% degli
   usi, quindi niente `rg-disclosure`, chiuso o aperto.

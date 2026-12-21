@@ -7,7 +7,7 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
-## 1.70.0 — 2026-12-21 (proposta, numero da concordare, ramo `claude/follow-mark`)
+## 1.69.0 — 2026-12-21
 
 **Minor.** Un token di ruolo additivo (`--rg-color-follow` con `--rg-color-follow-text`), un segno nuovo in
 due misure con la sua variante quieta. Nessuna classe tolta o rinominata, nessun cambio per chi non le usa.

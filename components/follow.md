@@ -7,7 +7,7 @@ stop vengono dal modello e si cambiano lì; il colore tiene **i suoi fili e i su
 la fase di un colore deve capire subito due cose: che lì non si cambiano i tempi, e **dove** si
 cambiano.
 
-Proposta 1.70.0 (numero da concordare). Nasce dai colori collegati della piattaforma: un modello
+Dalla 1.69.0. Nasce dai colori collegati della piattaforma: un modello
 (es. `RG20260463-2P`) e i suoi colori (`GIRIGIOGRIGI`, `MARRONEMARRO`), che si riallineano al modello
 a ogni salvataggio.
 

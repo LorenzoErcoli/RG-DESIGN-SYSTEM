@@ -101,8 +101,8 @@ L'ordine dei figli di `rg-step__headline` è questo, ed è il contratto:
 
 1. `rg-step__title` — il nome, sulla riga del numero, in **bold** (prima medium): pesa più dei timbri;
 2. **una** riga `rg-cluster` (quella di `rg-layout.css`) coi segni della riga, in quest'ordine:
-   `rg-step__role`, `rg-scope-mark`, `rg-twin-mark`, `rg-follow-mark` ([follow](follow.md), proposta
-   1.70.0). Si scrive solo se c'è almeno un segno;
+   `rg-step__role`, `rg-scope-mark`, `rg-twin-mark`, `rg-follow-mark` ([follow](follow.md), dalla
+   1.69.0). Si scrive solo se c'è almeno un segno;
 3. `rg-step__meta`.
 
 ```html

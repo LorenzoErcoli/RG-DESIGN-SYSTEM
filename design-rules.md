@@ -180,6 +180,27 @@ uguale nella tendina dei materiali, in tabella e sul foglio.
 - **Segno da schermo.** Su carta (foglio e `@media print`) il badge è nero su bianco col filetto nero: il
   bordo esce da qualunque stampante e regge la fotocopia, il colore non serve.
 
+### Il colore del modello (proposta 1.70.0)
+
+`--rg-color-follow` dice **«questa fase, in questa variante colore, viene dal modello»**: fasi, tempi,
+parametri e stop si cambiano nel modello, il colore tiene i suoi fili e i suoi materiali
+([follow](components/follow.md)). È il **terzo segno di ruolo**, con la stessa grammatica di ambito e
+gemellaggio (fascia + timbro), e un asse suo: le fasce si impilano, ambito → uguale → modello → reparto.
+
+- **Un ruolo solo**, come `--rg-color-scope` e `--rg-color-twin`: mai azione, navigazione, focus, testo,
+  stato. Testo nero in coppia col colore (12,60:1).
+- **Azzurro chiaro e saturo (#7dd3fc, 199°, S 95%, L 74%).** È nella famiglia del powder blue dei fili
+  (`--rg-color-accent-blue`, 203°) e del blu `info` (200°): se ne allontana per **saturazione e luce**
+  (S 21% e L 32%), e per **figura** — il powder blue è un pallino tondo o una tinta al 12–40% (righe
+  selezionate, piano dei pezzi), `info` un filetto scuro su bianco; qui una campitura piena col
+  contorno nero.
+- **Mai da solo**: la parola, e il **ramo** — un angolo di due filetti neri, sinistra e sotto. In
+  fotocopia azzurro, verde e ambra sono quasi lo stesso grigio (L\* 81, 78, 72): a separare i tre timbri
+  è la figura (niente, uguale, ramo).
+- **L'unico segno di ruolo con un link**, e solo nella fascia: «Apri la fase nel modello», nero e
+  sottolineato, alto 40 px (44 al tocco). Il timbro non è mai interattivo.
+- **Segno da schermo**: niente `print-color-adjust`, non va sul foglio di reparto.
+
 ### Identità delle parti (dalla 1.17.0)
 
 Le parti di un prodotto (DAVANTI, DIETRO, LATO, FONDO, MANICO…) sono oggetti pari-ordinati: la

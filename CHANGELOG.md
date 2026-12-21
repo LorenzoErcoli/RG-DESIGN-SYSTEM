@@ -7,6 +7,54 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.70.0 — 2026-12-21 (proposta, numero da concordare, ramo `claude/follow-mark`)
+
+**Minor.** Un token di ruolo additivo (`--rg-color-follow` con `--rg-color-follow-text`), un segno nuovo in
+due misure con la sua variante quieta. Nessuna classe tolta o rinominata, nessun cambio per chi non le usa.
+Numero da concordare: `ds/grid-5` propone già 1.69.0; se quella non esce, questa diventa 1.69.0.
+
+Dai colori collegati della piattaforma: «quando apro le fasi dovrei vedere qualcosa. Usiamo un colore nuovo
+per indicare questa cosa, suggerisco un azzurro, stile la chip di tutto il prodotto» (Lorenzo, 21/12).
+
+### Nuovo
+
+- **`--rg-color-follow`** `#7dd3fc` + **`--rg-color-follow-text`** (nero): il colore del **modello**, un ruolo
+  solo come `--rg-color-scope` e `--rg-color-twin` — mai azione, navigazione, focus, testo, stato. Azzurro
+  chiaro e saturo (199°, S 95%, L 74%), lontano per saturazione e luce dal powder blue dei fili (203°, S 21%)
+  e dal blu `info` (200°, L 32%). Nero sopra = 12,60:1, bianco 1,67:1. In `tokens.json` e `tokens.css`.
+- **`rg-follow-band`** (`__text`, `__note`) — la fascia in testa a `rg-phase-panel`: «Fase del modello
+  MARRONE-GRIGIO», e la nota obbligatoria con cosa si cambia dove. **La nota ammette un link** (`<a>`
+  semplice): «Apri la fase nel modello», nero e sottolineato, 40 px di altezza (44 al tocco); con il link la
+  fascia stringe il padding verticale. Ambito e uguale restano non interattivi.
+- **`rg-follow-mark`** — il timbro in linea: nella riga dei segni di `rg-step__headline` dopo
+  `rg-twin-mark`, accanto ai chip in un `rg-cluster`, nel sottotitolo di `rg-section-card`.
+- **`rg-follow-band--own`** / **`rg-follow-mark--own`** — «solo di questo colore», il caso quieto (fondo
+  chiaro, filetto medio, niente ramo), come `rg-scope-mark--part`.
+- **Il ramo**, la figura non cromatica: un angolo di due filetti neri da 2 px (sinistra e sotto), fatto di
+  bordi. Separa i tre timbri di ruolo in fotocopia, dove azzurro, verde e ambra sono quasi lo stesso grigio
+  (L* 81, 78, 72): ambito senza segno, uguale con due filetti orizzontali, modello col ramo.
+
+### Cambiato
+
+- **Fasce impilate in `rg-phase-panel`**: ambito → uguale → modello → reparto. Gli angoli alti li prende solo
+  il primo figlio, la banda del reparto dopo la fascia del modello è squadrata, la fascia rientra di 24 px
+  (16 sotto i 680) come le altre.
+- Ordine della riga dei segni in `rg-step__headline`: `rg-step__role`, `rg-scope-mark`, `rg-twin-mark`,
+  `rg-follow-mark` ([steps](components/steps.md)). Aggiornati anche [twin](components/twin.md),
+  [scope](components/scope.md), [phase-switch](components/phase-switch.md) e le regole §4.
+
+### Carta
+
+Segno da schermo: niente `print-color-adjust`, non va sul foglio di reparto. Se una pagina a schermo viene
+stampata la campitura cade e restano parola e ramo.
+
+### Misurato
+
+Chrome headless, pagina di prova con i sei CSS del DS a 950 e a 500 px: fascia sola col link, tre fasce
+impilate (angoli alti solo sull'ambra, reparto squadrato), elenco con timbri misti, `--own`, chip e
+sottotitolo, fotocopia. A 500 px la nota va a capo e il link sta su una riga sua; nessuno sbordo
+(`scrollWidth` = `clientWidth`).
+
 ## 1.68.0 — 2026-12-09
 
 **Minor.** Un elemento nuovo della riga (`rg-step__link`), una variante della lista (`rg-steps--sortable`) con

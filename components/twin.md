@@ -120,8 +120,9 @@ la graffa del gruppo di fasi collegate. **Ordine dei figli di `rg-phase-panel`**
 
 1. `rg-scope-band` — *di chi è* la fase (se è di tutto il prodotto);
 2. `rg-twin-band` — *come è tenuta* (se è gemella);
-3. `rg-dept-band.rg-phase-panel__band` **oppure** `rg-phase-panel__department` — *chi la esegue*;
-4. `rg-phase-panel__head`, poi `__body`, poi `__foot`.
+3. `rg-follow-band` — *da dove viene* (se il colore segue un modello: [follow](follow.md), proposta 1.70.0);
+4. `rg-dept-band.rg-phase-panel__band` **oppure** `rg-phase-panel__department` — *chi la esegue*;
+5. `rg-phase-panel__head`, poi `__body`, poi `__foot`.
 
 Le due fasce sono **mutuamente esclusive nei fatti**: una fase di tutto il prodotto non ha altre
 parti con cui essere gemella. Ma il CSS non si rompe se capitano insieme: gli **angoli alti** li

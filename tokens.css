@@ -156,6 +156,27 @@
      rg-part-sheet) e in @media print il badge diventa nero su bianco con il filetto nero — il bordo
      esce da qualunque stampante, la fotocopia lo tiene; il colore non conta. Vedi components/badges.md. */
   --rg-color-laminated: #6d28d9;
+  /* MODELLO (proposta 1.70.0) — la fase di una VARIANTE COLORE che SEGUE il modello: fasi, tempi,
+     parametri e stop vengono dal modello e si cambiano li', il colore tiene i suoi fili e i suoi
+     materiali. Vale per UN segno solo, in due misure: rg-follow-band (la fascia in testa alla fase) e
+     rg-follow-mark (il timbro in linea). «Usiamo un colore nuovo per indicare questa cosa, suggerisco
+     un azzurro, stile la chip di tutto il prodotto» (Lorenzo, 21/12).
+     NON E UNO STATO, ne un'azione: dice un'APPARTENENZA, come --rg-color-scope e --rg-color-twin. Un
+     ruolo solo: mai azione, navigazione, focus, testo, stato. Il link «Apri la fase nel modello» che
+     la fascia ammette e' NERO e sottolineato, non azzurro.
+     IL VALORE. #7dd3fc, azzurro chiaro e saturo: tinta 199°, saturazione 95%, luce 74%. Sta nella
+     famiglia del powder blue dei fili (--rg-color-accent-blue, #aabcc7, 203°) e del blu info
+     (#36596b, 200°), e se ne allontana per SATURAZIONE e LUCE, non per tinta: il powder blue e' un
+     grigio-azzurro spento (S 21%) che compare come pallino tondo; info e' un blu scuro (L 32%) che e'
+     lo stato informativo e la seconda parte. Qui una campitura chiara e piena col contorno nero.
+     TESTO NERO, e i due token sono una COPPIA come per scope e twin: nero su #7dd3fc fa 12,60:1,
+     bianco farebbe 1,67:1. Chi cambia il primo ricalcola il secondo.
+     FOTOCOPIA. L* 81, accanto al verde del gemellaggio (78) e all'ambra (72): i tre segni di ruolo in
+     grigio sono quasi lo stesso tono, e si separano per FIGURA — l'ambito non ha segno e chiude col
+     filetto forte, l'uguale ha due filetti orizzontali, il modello ha il RAMO (un angolo di due
+     filetti, sinistra e sotto). Bordi, non sfondi: in stampa i bordi escono sempre.
+     Segno da SCHERMO: niente print-color-adjust. Vedi components/follow.md. */
+  --rg-color-follow: #7dd3fc; --rg-color-follow-text: var(--rg-color-black);
   --rg-color-accent-sage: var(--rg-color-perugino-sage); --rg-color-accent-blue: var(--rg-color-perugino-powder-blue);
   --rg-color-accent-sand: var(--rg-color-perugino-sand-ochre);
 

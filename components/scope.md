@@ -34,6 +34,11 @@ la **figura** — il timbro del gemellaggio porta un segno di **uguale** fatto d
 questo no — perché in fotocopia il verde (75% di grigio) e l'ambra (69%) sono vicini. Il verde non è
 `--rg-color-success`: il perché sta in [twin](twin.md#il-colore---rg-color-twin-e-perché-non-il-verde-che-cera-già).
 
+Accanto a quest'asse, dalla proposta 1.70.0, ce n'è un altro con la stessa grammatica: la fase di una
+**variante colore** che segue il modello, [`rg-follow-band` / `rg-follow-mark`](follow.md), azzurra e
+col segno del **ramo**. Non è un quarto stato: una fase di tutto il prodotto può stare in un colore
+che segue il modello, e allora le fasce si impilano (ambito → uguale → modello → reparto).
+
 ## Il segno: uno, in due misure
 
 | Classe | Misura | Dove |

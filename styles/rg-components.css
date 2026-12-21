@@ -786,7 +786,8 @@ button.rg-list-row--link { width: 100%; font: inherit; text-align: left; }
 /* Fase aperta: numero invertito. Rinforzo di aria-expanded e del segno, mai unico segnale. */
 .rg-step__toggle[aria-expanded="true"] .rg-step__num { color: var(--rg-color-white); background: var(--rg-color-black); }
 /* IL NOME PRIMA DI TUTTO (proposta 1.57.2). Ordine dei figli di __headline: __title, poi UNA riga
-   rg-cluster coi segni della riga (rg-step__role, rg-scope-mark, rg-twin-mark, in quest'ordine), poi
+   rg-cluster coi segni della riga (rg-step__role, rg-scope-mark, rg-twin-mark, rg-follow-mark —
+   quest'ultimo dalla proposta 1.70.0 — in quest'ordine), poi
    __meta. Prima i segni stavano SOPRA il titolo: con tante fasi e un timbro colorato su ogni riga
    l'occhio leggeva i timbri e perdeva i nomi («si perde un po' il nome della fase», Lorenzo,
    2026-11-26). Il nome sta sulla riga del numero e pesa bold: piu' dei timbri, che restano come sono
@@ -3205,6 +3206,96 @@ a.rg-icon-button { text-decoration: none; }
 .rg-twin-mark { display: inline-flex; align-items: center; gap: var(--rg-space-1); padding: calc(var(--rg-space-1) / 2) var(--rg-space-2); color: var(--rg-color-twin-text); background: var(--rg-color-twin); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-black); border-radius: var(--rg-radius-sm); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xs); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
 .rg-twin-mark::before { width: var(--rg-space-2); }
 .rg-step__headline > .rg-twin-mark, .rg-phase-panel__name > .rg-twin-mark { justify-self: start; }
+
+/* ── LA FASE DEL MODELLO: IL COLORE SEGUE (proposta 1.70.0) ────────────────────────────────────────
+   Le varianti colore di un prodotto SEGUONO un modello: fasi, tempi, parametri e stop vengono dal
+   modello, il colore tiene i suoi fili e i suoi materiali. Aprendo una fase di un colore bisogna
+   capire subito che quella fase NON si cambia li', e dove si cambia. Richiesta: «usiamo un colore
+   nuovo per indicare questa cosa, suggerisco un azzurro, stile la chip di tutto il prodotto»
+   (Lorenzo, 21/12).
+   E' un TERZO ASSE accanto a quello dell'ambito e del gemellaggio, non un loro valore: una fase di
+   tutto il prodotto o gemella puo' stare in un colore che segue il modello, e le fasce si impilano.
+
+   DUE MISURE, LE STESSE DI scope E twin, cosi' i segni di ruolo si leggono con una grammatica sola:
+   - rg-follow-band — la FASCIA in testa al blocco della fase a schermo (rg-phase-panel);
+   - rg-follow-mark — il TIMBRO in linea: nella riga dell'elenco (rg-step__headline, dopo
+     rg-twin-mark), accanto ai chip in un rg-cluster, nel sottotitolo di rg-section-card.
+   ORDINE DEI FIGLI in rg-phase-panel: ambito (rg-scope-band) -> uguale (rg-twin-band) -> modello
+   (rg-follow-band) -> reparto (__band o __department) -> __head, __body, __foot. Di chi e' la fase,
+   come e' tenuta fra le parti, da dove viene, chi la esegue. Gli angoli alti li prende solo il primo
+   figlio; cio' che segue una fascia e' squadrato.
+
+   IL COLORE: --rg-color-follow (#7dd3fc), token di RUOLO come scope e twin, testo nero obbligatorio
+   (12,60:1; bianco 1,67:1). Azzurro CHIARO e SATURO: tinta 199 come il powder blue dei fili
+   (--rg-color-accent-blue, 203) e il blu info (200), ma lontano da entrambi per saturazione e luce
+   (95% contro 21% e 33%; L 74% contro 72% e 32%). Il powder blue e' grigio-azzurro e compare come
+   pallino tondo; info e' un blu scuro, stato e seconda parte. Qui una campitura rettangolare chiara
+   e satura col contorno nero: la distanza la fanno tinta piena E figura.
+
+   TRE SEGNALI, E UNO SOLO E' IL COLORE (regole §4):
+   (a) LA PAROLA, contenuto del markup: «Fase del modello MARRONE-GRIGIO», e la nota che dice cosa si
+       cambia dove. Resta senza CSS.
+   (b) IL RAMO, una figura generata dal DS: un angolo di due filetti neri da 2 px (sinistra e sotto),
+       come il ramo di un albero di cartelle — la riga che scende dal modello e piega verso questo
+       colore. Fatto di BORDI, che si stampano anche dove la campitura cade. Diverso dall'ambito
+       (nessuna figura, filetto forte sotto la fascia) e dall'uguale (due filetti orizzontali). Non
+       e' l'icona collega: quella dice un'azione, questo un'appartenenza.
+   (c) IL FILETTO SOTTO, nero hairline come quello del gemellaggio: la fascia del modello non e' il
+       fatto piu' forte della pagina, lo e' l'ambito.
+
+   L'UNICA DIFFERENZA DI COMPORTAMENTO: un link nella nota. Ambito e uguale «non sono interattivi»;
+   qui la domanda che segue e' «dove la cambio?», e la risposta e' un posto: «Apri la fase nel
+   modello». Un <a> semplice dentro __note, nero e sottolineato (mai azzurro: il colore di ruolo non
+   e' mai azione), alto 40 px (44 al tocco) senza alzare la fascia piu' del necessario. Il timbro
+   resta non interattivo: nella riga d'elenco e' dentro il toggle, e un link nel bottone non si puo'.
+
+   --own: «SOLO DI QUESTO COLORE», la fase che il colore ha e il modello no. E' il caso quieto, come
+   rg-scope-mark--part: niente campitura azzurra, niente ramo, filetto medio. Si usa solo dove le due
+   cose convivono nella stessa vista (l'elenco delle fasi di un colore); altrove non si marca.
+
+   CARTA: segno da SCHERMO. Il reparto lavora la fase che ha davanti, da qualunque parte venga;
+   «segue il modello» e' un fatto d'ufficio, come il gemellaggio. Nessun print-color-adjust: se una
+   pagina a schermo viene stampata la campitura cade e restano parola e ramo. Vedi components/follow.md. */
+.rg-follow-band { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--rg-space-1) var(--rg-space-3); margin: 0; padding: var(--rg-space-2) var(--rg-space-4); color: var(--rg-color-follow-text); background: var(--rg-color-follow); border-bottom: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-black); }
+/* IL RAMO, generato dal DS: due filetti di 2 px, a sinistra e sotto. box-sizing esplicito (in rg-core
+   tutto e' border-box e i filetti mangerebbero la luce). align-self: center come il segno di uguale. */
+.rg-follow-band::before, .rg-follow-mark::before { content: ""; flex: none; align-self: center; box-sizing: content-box; border-inline-start: var(--rg-border-strong) var(--rg-border-style) currentColor; border-bottom: var(--rg-border-strong) var(--rg-border-style) currentColor; }
+.rg-follow-band::before { width: var(--rg-space-2); height: var(--rg-space-3); }
+.rg-follow-band__text { flex: none; color: inherit; font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-bold); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
+/* La nota dice cosa si cambia DOVE: e' meta' del significato, come il limite del gemellaggio. Nera
+   come il testo (12,60:1 anche a 12 px), distinta per misura e peso. */
+.rg-follow-band__note { min-width: 0; color: inherit; font-size: var(--rg-font-size-xs); line-height: var(--rg-line-height-technical); }
+/* IL LINK AMMESSO: un <a> nella nota. Nero (eredita), sottolineato sempre, piu' spesso al passaggio;
+   il focus e' quello globale di rg-core (2 px nero, 12,60:1 sull'azzurro). Alto 40 px senza padding
+   sui lati: la riga della nota cresce, la parola resta sulla linea di base delle altre. Con il link
+   la fascia stringe il padding verticale, cosi' cresce di 16 px e non di 24. */
+.rg-follow-band__note a { display: inline-flex; align-items: center; min-height: calc(var(--rg-space-8) + var(--rg-space-2)); color: inherit; font-weight: var(--rg-weight-medium); text-decoration: underline; text-decoration-thickness: var(--rg-border-hairline); text-underline-offset: calc(var(--rg-space-1) / 2); }
+.rg-follow-band__note a:hover { text-decoration-thickness: var(--rg-border-strong); }
+.rg-follow-band:has(.rg-follow-band__note a) { padding-block: var(--rg-space-1); }
+@media (pointer: coarse) {
+  .rg-follow-band__note a { min-height: calc(var(--rg-space-8) + var(--rg-space-3)); }
+}
+/* --own: SOLO DI QUESTO COLORE. Fondo rientrante (dentro il blocco sollevato), filetto medio, niente
+   ramo: e' il caso quieto, e non deve somigliare alla fascia del modello neanche in fotocopia. */
+.rg-follow-band--own { color: var(--rg-color-text-primary); background: var(--rg-color-surface); border-bottom-color: var(--rg-color-border-medium); }
+.rg-follow-band--own::before, .rg-follow-mark--own::before { content: none; }
+/* IN TESTA AL BLOCCO DELLA FASE (a schermo), dopo l'eventuale fascia d'ambito e quella dell'uguale,
+   sopra la riga del reparto. Gli angoli alti li prende solo il primo figlio del pannello. */
+.rg-phase-panel > .rg-follow-band { padding-inline: var(--rg-space-6); }
+.rg-phase-panel > .rg-follow-band:first-child { border-start-start-radius: calc(var(--rg-radius-md) - var(--rg-border-hairline)); border-start-end-radius: calc(var(--rg-radius-md) - var(--rg-border-hairline)); }
+.rg-phase-switch ~ .rg-phase-panel > .rg-follow-band:first-child { border-start-start-radius: 0; }
+.rg-phase-panel > .rg-follow-band ~ .rg-phase-panel__band { border-start-start-radius: 0; border-start-end-radius: 0; }
+@media (max-width: 680px) {
+  .rg-phase-panel > .rg-follow-band { padding-inline: var(--rg-space-4); }
+}
+
+/* IL TIMBRO IN LINEA — stessa cassa di rg-scope-mark e rg-twin-mark. Nella riga dell'elenco sta nella
+   riga rg-cluster dei segni, DOPO rg-step__role, rg-scope-mark e rg-twin-mark: prima cio' che accade
+   nella parte, poi fra le parti, poi da dove viene la fase. Non interattivo: cliccabile e' la riga. */
+.rg-follow-mark { display: inline-flex; align-items: center; gap: var(--rg-space-1); padding: calc(var(--rg-space-1) / 2) var(--rg-space-2); color: var(--rg-color-follow-text); background: var(--rg-color-follow); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-black); border-radius: var(--rg-radius-sm); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-xs); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); letter-spacing: var(--rg-letter-label); text-transform: uppercase; }
+.rg-follow-mark::before { width: var(--rg-space-1); height: var(--rg-space-2); }
+.rg-follow-mark--own { color: var(--rg-color-text-primary); background: var(--rg-color-surface-raised); border-color: var(--rg-color-border-medium); }
+.rg-step__headline > .rg-follow-mark, .rg-phase-panel__name > .rg-follow-mark { justify-self: start; }
 
 /* ── PANNELLO LATERALE: rg-drawer (proposta 1.46.0) ──────────────────────────────────────────────
    Nato dall'ASSISTENZA della piattaforma prodotti: un pannello che si apre da ogni pagina (bottone in

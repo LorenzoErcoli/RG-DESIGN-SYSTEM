@@ -47,7 +47,8 @@ disabilitato: se il modello non si può aprire (permessi), il link non si scrive
 
 ### `--own`: solo di questo colore
 
-La fase che il colore ha e il modello no. È il caso **quieto**, come
+La fase che **non segue** il modello: quella che il colore ha e il modello no, o quella che il
+colore ha «reso solo sua» (staccata) e che il modello non cambia più. È il caso **quieto**, come
 [`rg-scope-mark--part`](scope.md): niente campitura azzurra, niente ramo. Il timbro è bianco col
 filetto medio; la fascia ha il fondo rientrante (`--rg-color-surface`) e il filetto medio sotto.
 
@@ -216,5 +217,6 @@ Per la fase propria del colore: `<span class="rg-follow-mark rg-follow-mark--own
 - **Mantenere la promessa**: se la fascia dice «tempi, parametri e stop si cambiano lì», nel colore quei
   campi non si salvano (sola lettura), e il salvataggio del modello li riallinea.
 - **Il link porta alla stessa fase nel modello**, non alla pagina del modello in generale.
-- **`--own` solo per le fasi che il modello non ha.** Una fase del modello che nel colore ha solo fili
-  diversi è ancora «del modello»: i fili sono già detti nella nota.
+- **`--own` solo per le fasi che non seguono il modello** (staccate, o che il modello non ha). Una
+  fase del modello che nel colore ha solo fili diversi è ancora «del modello»: i fili sono già detti
+  nella nota.

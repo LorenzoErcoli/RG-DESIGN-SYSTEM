@@ -7,6 +7,23 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.70.0 — 2026-12-22
+
+**Minor.** Una variante facoltativa. Nessuna classe tolta o rinominata, nessun cambio per chi non la usa.
+
+Dal tagliando dei fili da ordinare: «Questo tagliandino deve essere più piccolo possibile» (Lorenzo, 21/12).
+
+### Nuovo
+
+- **`rg-cutout--compact`** — il riquadro da ritagliare più piccolo possibile: le righe della tabella scendono
+  a 24 px (~6,3 mm) da 36. È il minimo per scrivere due cifre a penna e tenere la casella `--check` da 20 px.
+  Senza il modificatore il riquadro resta com'era: la legenda dei coni si legge dalla macchina.
+
+### Documentazione
+
+- `cutout-sheet.md`: il tagliando di prodotto passa da `--single` a mezza pagina, compatto; se continua, il
+  secondo pezzo gli sta accanto.
+
 ## 1.69.0 — 2026-12-21
 
 **Minor.** Un token di ruolo additivo (`--rg-color-follow` con `--rg-color-follow-text`), un segno nuovo in

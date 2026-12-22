@@ -2127,6 +2127,11 @@ td.rg-fill-field--cell { display: table-cell; height: var(--rg-space-8); backgro
 .rg-cutout__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--rg-space-1) var(--rg-space-3); margin-bottom: var(--rg-space-2); }
 .rg-cutout__title { margin: 0; color: var(--rg-color-text-primary); font-family: var(--rg-font-identity); font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); line-height: var(--rg-line-height-technical); }
 .rg-cutout__meta { margin: 0 0 0 auto; color: var(--rg-color-text-label); font-family: var(--rg-font-mono); font-size: var(--rg-font-size-xs); font-variant-numeric: tabular-nums; }
+/* COMPATTO (1.70.0) — il tagliando piu piccolo possibile: righe da 24 px (~6,3 mm), quanto basta a scrivere
+   due cifre a penna e a tenere la casella --check da 20. Facoltativo: senza, il riquadro resta com'era. Il peso
+   (0,2,1) supera rg-table--compact e l'altezza di td.rg-fill-field--cell. */
+.rg-cutout--compact .rg-table :is(th, td) { padding: calc(var(--rg-space-1) / 2) var(--rg-space-2); line-height: var(--rg-line-height-technical); }
+.rg-cutout--compact td.rg-fill-field--cell { height: var(--rg-space-6); }
 
 /* Pagina lasciata BIANCA di proposito (proposta 1.23.0), per la stampa fronte/retro: l'app la mette
    prima di una parte che cadrebbe sul retro, cosi ogni parte comincia su una facciata dispari. SOLO

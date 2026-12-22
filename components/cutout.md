@@ -10,7 +10,10 @@ Nasce dal fascicolo compatto (proposta 1.23.0).
 
 ## Varianti
 
-Nessuna.
+| Classe | Quando |
+| --- | --- |
+| `rg-cutout` | La misura normale: legende da attaccare alla macchina, che si leggono da lontano. |
+| `rg-cutout rg-cutout--compact` | **Il più piccolo possibile** (1.70.0): righe della tabella da 24 px (~6,3 mm) invece di 36. Per il tagliando che si compila a penna e gira in mano, come i «Fili da ordinare». Nella riga ci stanno due cifre scritte a mano e la casella [`rg-fill-field--check`](fill-field.md) da 20 px: più bassa non si va. |
 
 | Elemento | Cosa porta |
 | --- | --- |

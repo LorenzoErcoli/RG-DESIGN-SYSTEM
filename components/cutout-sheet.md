@@ -8,7 +8,8 @@ vanno insieme su una pagina loro, col retro bianco.
 
 Due modi di riempirla:
 - **un tagliando per il prodotto** (dal 29/10/2026 il caso dei «Fili da ordinare»): i fili di tutte le parti
-  accorpati, una riga per codice, in `--single`;
+  accorpati, una riga per codice. Dal 22/12/2026 è largo **mezza pagina** e compatto
+  ([`rg-cutout--compact`](cutout.md), 1.70.0): se continua, il secondo pezzo gli sta accanto;
 - **un tagliando per fase di ricamo** (anche 4–9), a due colonne: resta possibile quando ogni pezzo va alla
   sua macchina, come la legenda dei coni.
 
@@ -18,8 +19,8 @@ Nasce dalla seconda versione del fascicolo (proposta 1.25.0).
 
 | Classe | Quando |
 | --- | --- |
-| `rg-cutout-sheet` | **Due colonne**: tagliandi stretti, uno per fase, legende da tre-sei righe. |
-| `rg-cutout-sheet--single` | **Una colonna**: il tagliando unico di prodotto, o legende larghe o con molte colonne. |
+| `rg-cutout-sheet` | **Due colonne**: il tagliando di prodotto compatto, quelli per fase, legende da tre-sei righe. |
+| `rg-cutout-sheet--single` | **Una colonna**: legende larghe o con molte colonne. |
 
 | Elemento | Cosa porta |
 | --- | --- |
@@ -51,9 +52,9 @@ in `rg-mono`. Filo sopra e spolina con lo stesso codice restano due righe, ↑ e
 
 **Continuazione «N di M».** Un tagliando non si spezza fra due pagine, quindi non può crescere oltre una
 pagina: **oltre ~21 righe** l'app chiude il tagliando e continua in un altro, e il titolo lo dice
-(«Fili da ordinare · tutte le parti · 2 di 3»). Ognuno sta sulla sua pagina, col retro bianco, ripete il
-prodotto in `rg-cutout__meta` e si ritaglia da solo. Con un tagliando solo, niente «1 di 1». Il salto di
-pagina fra un tagliando e l'altro lo decide l'app: il componente non lo forza.
+(«Fili da ordinare · tutte le parti · 2 di 3»). Stanno due per riga; ognuno ripete il
+prodotto in `rg-cutout__meta` e si ritaglia da solo, e ogni pagina di tagliandi ha il retro bianco. Con un
+tagliando solo, niente «1 di 1».
 
 **La legenda dei coni per fase** (dalla 1.25.0 comprende la spolina): Codice filo · Tipo (sopra / sotto) · Aghi ·
 Metri · Colore, con la casella [`rg-fill-field--swatch`](fill-field.md) nella colonna Colore e
@@ -64,9 +65,9 @@ Metri · Colore, con la casella [`rg-fill-field--swatch`](fill-field.md) nella c
 Tagliando di prodotto (Fili da ordinare), qui il secondo di tre:
 
 ```html
-<section class="rg-cutout-sheet rg-cutout-sheet--single">
+<section class="rg-cutout-sheet">
   <h2 class="rg-cutout-sheet__title">Fili da ordinare · M3641 COCOTTE · RG-26-DIO-0441-P</h2>
-  <div class="rg-cutout">
+  <div class="rg-cutout rg-cutout--compact">
     <span class="rg-cutout__cue">Ritaglia lungo il tratteggio</span>
     <div class="rg-cutout__head">
       <p class="rg-cutout__title">Fili da ordinare · tutte le parti · 2 di 3</p>

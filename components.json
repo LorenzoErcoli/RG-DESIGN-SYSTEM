@@ -2,7 +2,7 @@
   "$schema": "./components.schema.json",
   "schemaVersion": "1.0",
   "dsName": "RG Design System",
-  "dsVersion": "1.69.0",
+  "dsVersion": "1.70.0",
   "generated": "2026-10-22",
   "note": "Registro macchina-leggibile dei componenti RG. Fonte di verita per il MATCH dell'agente design-system e per i sistemi chiamanti. Aggiornato a ogni componente creato o modificato. Regola: se un componente esiste qui, non ricrearlo; estendine le varianti.",
   "appLocalPolicy": "Il prefisso rg- appartiene al DS e a nessun altro. Un componente app-local non si dichiara come eccezione: si chiama con un prefisso proprio (app-, o il nome del dominio) nel CSS locale del prodotto. La regola e verificabile con un grep, non richiede di consultare questo file, e non ha stati intermedi. Da 1.1.0 appLocalExceptions e vuota di proposito e non va ripopolata: se una classe merita il prefisso rg-, merita di stare nel DS.",
@@ -3756,15 +3756,20 @@
           "rg-cutout__title",
           "rg-cutout__meta"
         ],
+        "variants": [
+          "rg-cutout--compact"
+        ],
         "related": [
           "rg-worksheet-block",
           "rg-table--compact",
           "rg-table__grow",
-          "rg-fill-field--swatch"
+          "rg-fill-field--swatch",
+          "rg-fill-field--check"
         ]
       },
       "variants": [
-        "base"
+        "base",
+        "compact"
       ],
       "states": [
         "print"
@@ -3784,12 +3789,14 @@
         "--rg-space-1",
         "--rg-space-2",
         "--rg-space-3",
-        "--rg-space-4"
+        "--rg-space-4",
+        "--rg-space-6",
+        "--rg-line-height-technical"
       ],
       "doc": "components/cutout.md",
       "specimenAnchor": "cutout",
       "snippet": "<div class=\"rg-cutout\">\n  <span class=\"rg-cutout__cue\">Ritaglia lungo il tratteggio</span>\n  <div class=\"rg-cutout__head\">\n    <p class=\"rg-cutout__title\">Legenda coni · Fase 1 di 3 · Ricamo</p>\n    <p class=\"rg-cutout__meta\">COCOTTE · Parte 1 · FONDO BORDATO</p>\n  </div>\n  <table class=\"rg-table rg-table--compact\">\n    <thead><tr><th class=\"rg-table__numeric\" scope=\"col\">Ago</th><th scope=\"col\">Codice filo</th><th class=\"rg-table__grow\" scope=\"col\">Colore</th><th class=\"rg-table__numeric\" scope=\"col\">Metri</th><th scope=\"col\">Cono</th></tr></thead>\n    <tbody><tr><td class=\"rg-table__numeric\">1</td><td class=\"rg-table__code\">MAD-1800</td><td>Bianco ottico</td><td class=\"rg-table__numeric\">42,5</td><td><span class=\"rg-fill-field rg-fill-field--swatch\"></span></td></tr></tbody>\n  </table>\n</div>",
-      "notes": "Solo carta. Ultimo figlio di rg-worksheet-block, dopo il piede (margini laterali del blocco, resta con la sua fase). Mai spezzato fra due pagine. Indicazione in testo, non icona (niente forbice nello sprite, niente Unicode al posto di icone); il fondo bianco sotto la parola arriva in stampa con print-color-adjust, altrimenti la linea passa sotto la parola.",
+      "notes": "Solo carta. Con --compact (1.70.0) le righe della tabella scendono a 24 px (~6,3 mm): il tagliando che si compila a penna, come i fili da ordinare; ci stanno due cifre scritte a mano e la casella --check da 20. Ultimo figlio di rg-worksheet-block, dopo il piede (margini laterali del blocco, resta con la sua fase). Mai spezzato fra due pagine. Indicazione in testo, non icona (niente forbice nello sprite, niente Unicode al posto di icone); il fondo bianco sotto la parola arriva in stampa con print-color-adjust, altrimenti la linea passa sotto la parola.",
       "keywords": [
         "ritaglia",
         "ritagliare",
@@ -4074,7 +4081,7 @@
       "rulesRef": "design-rules.md#10-dati-di-ricamo-e-materiali",
       "id": "cutout-sheet",
       "title": "Foglio dei tagliandi",
-      "role": "La pagina che raccoglie i riquadri da ritagliare di un prodotto (una legenda coni per fase di ricamo, 4-9), in due colonne o una, con spazio per le forbici: sta su una pagina sua perche tagliando non si deve tagliare il retro.",
+      "role": "La pagina che raccoglie i riquadri da ritagliare di un prodotto (i fili da ordinare di un prodotto, o una legenda coni per fase di ricamo), in due colonne o una, con spazio per le forbici: sta su una pagina sua perche tagliando non si deve tagliare il retro.",
       "classes": {
         "base": "rg-cutout-sheet",
         "elements": [

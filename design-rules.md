@@ -330,7 +330,7 @@ Il tono è editoriale-tecnico: titoli netti, descrizioni concise, dettagli mater
 
 ## 11. Accessibilità e comportamento
 
-Target interattivi minimi 40×40 px; **44×44 su dispositivi touch** (`pointer: coarse`), dove anche i campi di testo salgono a 16 px perché iOS non ingrandisca la pagina al tocco (1.30.0, [forms](components/forms.md#touch-campi-a-16-px-e-bersagli-da-44-130)). Sul **tablet di reparto** (proposta 1.59.0, [floor](components/floor.md)) si lavora in piedi, col dito e di fretta: lì i bersagli sono di **un centimetro**, 56–64 px, e la barra delle azioni 76. Focus visibile nero/bianco ad alto contrasto. Contrasto testo conforme almeno a WCAG AA. Ordine di tabulazione coerente con l'ordine visivo. Animazioni brevi e funzionali, disattivabili con `prefers-reduced-motion`.
+Target interattivi minimi 40×40 px; **44×44 su dispositivi touch** (`pointer: coarse`), dove anche i campi di testo salgono a 16 px perché iOS non ingrandisca la pagina al tocco (1.30.0, [forms](components/forms.md#touch-campi-a-16-px-e-bersagli-da-44-130)). Sul **tablet di reparto** (proposta 1.59.0, [floor](components/floor.md)) si lavora in piedi, col dito e di fretta: lì i bersagli sono di **un centimetro**, 56–64 px, e la barra delle azioni 76. Una casella o un pallino con la sua parola (`rg-choice`) è alto 24 px col mouse, eccezione dichiarata per tabelle e righe fitte (proposta 1.71.0, [choice](components/choice.md)). Focus visibile nero/bianco ad alto contrasto. Contrasto testo conforme almeno a WCAG AA. Ordine di tabulazione coerente con l'ordine visivo. Animazioni brevi e funzionali, disattivabili con `prefers-reduced-motion`.
 
 ## 12. Eccezioni
 

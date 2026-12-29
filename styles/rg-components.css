@@ -93,21 +93,81 @@
 .rg-search, .rg-search:is(:disabled, [readonly]) { background-image: linear-gradient(var(--rg-search-lens), var(--rg-search-lens)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5l5 5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: var(--rg-space-3) 50%; background-size: var(--rg-space-4) var(--rg-space-4); background-blend-mode: lighten, normal; }
 .rg-search:focus-visible { --rg-search-lens: var(--rg-color-text-primary); }
 .rg-search:disabled { --rg-search-lens: var(--rg-color-neutral-400); }
-/* Etichette di controllo: 14 px come il controllo che accompagnano, non 16 del testo corrente. */
-.rg-choice { display: inline-flex; align-items: center; gap: var(--rg-space-2); font-size: var(--rg-font-size-sm); }
-/* Solo la casella e il pallino (v1.16.0). Il selettore era "input" nudo: un campo di testo dentro
-   una scelta («Altro: ___») usciva largo 16px, schiacciato a una fessura. */
-.rg-choice input[type="checkbox"], .rg-choice input[type="radio"] { width: 16px; height: 16px; accent-color: var(--rg-color-black); }
-.rg-choice:hover { text-decoration: underline; text-underline-offset: 3px; }
-.rg-toggle { display: inline-flex; align-items: center; gap: var(--rg-space-2); font-size: var(--rg-font-size-sm); cursor: pointer; }
+/* CASELLA E PALLINO (rg-choice) — ridisegnati nella 1.71.0 (proposta). Stesse classi, stesso HTML.
+   Prima erano quelli del browser: 16 px, coi margini suoi (partivano 5 px a destra delle etichette), l'aiuto
+   sotto la casella e non sotto il testo, la sottolineatura da link al passaggio, il testo nero anche da
+   spenti. Il campo resta quello vero, ridisegnato con appearance: none: tastiera, moduli e script non cambiano.
+   - 20 px, a filo delle etichette. L'INGOMBRO prima del testo non cambia: era 5 + 16 + 3 + 8, e 20 + 4 + 8.
+     I 4 px stanno sul campo e non nel gap, che separa anche i pezzi del testo («Libera il codice | 2026-0481»).
+   - Alto 24 (WCAG 2.5.8): sotto i 40 delle regole §11, eccezione dichiarata per righe fitte e tabelle; 44 al tocco.
+   - Se il testo va a capo la casella resta sulla prima riga; i pezzi di corpo diverso stanno sulla stessa linea.
+     Griglia e non flex: align-content centra la riga nei 24 (o 44) px senza allungare il testo che va a capo.
+   - Il selettore prende solo casella e pallino (v1.16.0): un campo di testo dentro una scelta («Altro: ___») no.
+   - Il segno non e mai solo colore: spunta disegnata, anello pieno contro tondo vuoto (lo stesso segno di
+     rg-floor-choice). Sono bordi: coi colori forzati restano. print-color-adjust: se no la spunta bianca, senza
+     il suo fondo, su carta sparirebbe. */
+.rg-choice, .rg-choice-card { --rg-choice-box: calc(var(--rg-space-4) + var(--rg-space-1)); --rg-choice-ring: calc(var(--rg-space-3) / 2); cursor: pointer; }
+.rg-choice { --rg-choice-height: var(--rg-space-6); display: inline-grid; grid-auto-flow: column; align-content: center; align-items: baseline; justify-content: start; gap: var(--rg-space-2); min-height: var(--rg-choice-height); font-size: var(--rg-font-size-sm); }
+.rg-choice input[type="checkbox"], .rg-choice input[type="radio"], .rg-choice-card > input { appearance: none; display: grid; place-content: center; align-self: start; width: var(--rg-choice-box); height: var(--rg-choice-box); margin: 0; background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-neutral-600); border-radius: 50%; cursor: inherit; print-color-adjust: exact; }
+.rg-choice input[type="checkbox"], .rg-choice input[type="radio"] { margin-inline-end: var(--rg-space-1); }
+.rg-choice input[type="checkbox"] { border-radius: var(--rg-radius-sm); }
+.rg-choice:hover input:is([type="checkbox"], [type="radio"]):not(:disabled) { border-color: var(--rg-color-black); }
+.rg-choice input[type="checkbox"]:is(:checked, :indeterminate) { background: var(--rg-color-black); border-color: var(--rg-color-black); }
+.rg-choice input[type="checkbox"]:checked::before { content: ""; width: var(--rg-choice-ring); height: calc(var(--rg-space-3) - var(--rg-border-hairline)); margin-top: calc(-1 * (var(--rg-border-strong) + var(--rg-border-hairline))); border: 0 var(--rg-border-style) var(--rg-color-white); border-width: 0 var(--rg-border-strong) var(--rg-border-strong) 0; transform: rotate(45deg); }
+.rg-choice input[type="checkbox"]:indeterminate::before { content: ""; width: calc(var(--rg-space-2) + var(--rg-border-strong)); height: 0; margin: 0; border: 0 var(--rg-border-style) var(--rg-color-white); border-top-width: var(--rg-border-strong); transform: none; }
+.rg-choice input[type="radio"]:checked, .rg-choice-card > input:checked { border-width: var(--rg-choice-ring); border-color: var(--rg-color-black); }
+.rg-choice input:is([type="checkbox"], [type="radio"]):focus-visible { outline: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-focus); outline-offset: var(--rg-border-strong); }
+/* In fila, il segno deve stare piu vicino alla SUA parola che a quella prima: 12 contro 28 px (20 fuori da un
+   rg-cluster). Il margine e in coda, cosi andando a capo la riga nuova parte a filo. */
+:is(.rg-cluster, .rg-form-row__group, .rg-form-row__actions) > .rg-choice:not(:last-child) { margin-inline-end: var(--rg-space-4); }
+/* «Altro: ___»: col campo di testo dentro, il segno si centra sul campo. */
+.rg-choice:has(> :is(.rg-input, .rg-select)) > input:is([type="checkbox"], [type="radio"]) { align-self: center; }
+/* SPENTO: testo grigio che si legge (neutral-600, 6:1), segno in 400. Il PERCHE lo scrive la pagina nell'aiuto. */
+.rg-choice:has(> input:is([type="checkbox"], [type="radio"]):disabled) { color: var(--rg-color-text-secondary); cursor: not-allowed; }
+.rg-choice input:is([type="checkbox"], [type="radio"]):disabled, .rg-choice-card > input:disabled { background: var(--rg-color-surface); border-color: var(--rg-color-neutral-400); }
+.rg-choice input[type="checkbox"]:disabled:is(:checked, :indeterminate) { background: var(--rg-color-neutral-400); }
+/* L'aiuto sta sotto il TESTO: rientra quanto casella e distanza, e le sta vicino. */
+.rg-field:has(> .rg-choice + .rg-field__help) { gap: var(--rg-space-1); }
+.rg-field > .rg-choice + .rg-field__help { padding-inline-start: var(--rg-space-8); }
+
+/* UNA FRA POCHE, SPIEGATA: rg-choice-cards (1.71.0, proposta). Da 2 a 4 opzioni con una spiegazione o una
+   conseguenza da confrontare. Un <label> con testo a sinistra e il radio VERO a destra: si tocca tutto il
+   riquadro, le frecce scelgono, il valore parte col modulo. Scelto = bordo doppio nero e anello pieno: la
+   seconda linea e un'ombra interna, quindi scegliendo non si sposta niente. Il peso del titolo non cambia.
+   NON E rg-floor-choice (tablet, 64 px, una parola) ne rg-segmented (cambia vista, non e un campo). */
+.rg-choice-cards { display: grid; gap: var(--rg-space-2); }
+.rg-choice-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: var(--rg-space-4); padding: var(--rg-space-3) var(--rg-space-4); background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-medium); border-radius: var(--rg-radius-md); }
+.rg-choice-card__text, .rg-toggle__text { display: grid; gap: var(--rg-space-1); min-width: 0; overflow-wrap: anywhere; }
+.rg-choice-card__title, .rg-toggle__title { font-size: var(--rg-font-size-sm); font-weight: var(--rg-weight-medium); }
+.rg-choice-card:hover { border-color: var(--rg-color-black); }
+.rg-choice-card:has(> input:checked) { background: var(--rg-color-neutral-50); border-color: var(--rg-color-black); box-shadow: inset 0 0 0 var(--rg-border-hairline) var(--rg-color-black); }
+/* Il fuoco e del RIQUADRO, non del tondo. */
+.rg-choice-card > input:focus-visible { outline: none; }
+.rg-choice-card:has(> input:focus-visible) { outline: var(--rg-border-strong) var(--rg-border-style) var(--rg-color-focus); outline-offset: var(--rg-border-strong); }
+.rg-choice-card:has(> input:disabled) { background: var(--rg-color-neutral-50); border-color: var(--rg-color-border); box-shadow: none; cursor: not-allowed; }
+.rg-choice-card:has(> input:disabled) .rg-choice-card__title { color: var(--rg-color-text-secondary); }
+
+.rg-toggle { position: relative; display: inline-flex; align-items: center; gap: var(--rg-space-2); font-size: var(--rg-font-size-sm); cursor: pointer; }
 .rg-toggle input { position: absolute; opacity: 0; }
-.rg-toggle__track { width: 38px; height: 22px; padding: 2px; background: var(--rg-color-neutral-200); border: 1px solid var(--rg-color-neutral-400); border-radius: var(--rg-radius-pill); }
+.rg-toggle__track { flex: none; width: 38px; height: 22px; padding: 2px; background: var(--rg-color-neutral-200); border: 1px solid var(--rg-color-neutral-400); border-radius: var(--rg-radius-pill); }
 .rg-toggle__track::after { content: ""; display: block; width: 16px; height: 16px; background: var(--rg-color-white); border: 1px solid var(--rg-color-neutral-600); border-radius: 50%; transition: transform var(--rg-motion-fast) var(--rg-motion-easing); }
 .rg-toggle:hover .rg-toggle__track { border-color: var(--rg-color-black); }
 .rg-toggle input:focus-visible + .rg-toggle__track { outline: 2px solid var(--rg-color-focus); outline-offset: 3px; }
 .rg-toggle input:checked + .rg-toggle__track { background: var(--rg-color-black); border-color: var(--rg-color-black); }
 .rg-toggle input:checked + .rg-toggle__track::after { transform: translateX(16px); }
 .rg-toggle input:disabled + .rg-toggle__track { opacity: .45; cursor: not-allowed; }
+.rg-toggle:has(> input:disabled) { color: var(--rg-color-text-secondary); cursor: not-allowed; }
+/* SI O NO, SPIEGATO: rg-toggle-list con righe rg-toggle--row (1.71.0, proposta). Testo e aiuto a sinistra,
+   interruttore a destra, un filetto fra le righe; si tocca tutta la riga. In un modulo l'interruttore vale
+   quando si preme il bottone, non prima: vedi components/choice.md.
+   La casella vera copre la riga (chi esplora col dito e il lettore di schermo la trova li) ma non prende i
+   clic, che passano all'etichetta: cosi un link dentro l'aiuto resta un link. */
+.rg-toggle-list { overflow: hidden; background: var(--rg-color-surface-raised); border: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border-medium); border-radius: var(--rg-radius-md); }
+.rg-toggle--row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--rg-space-4); min-height: var(--rg-space-12); padding: var(--rg-space-3) var(--rg-space-4); }
+.rg-toggle--row + .rg-toggle--row { border-top: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
+.rg-toggle--row > input { inset: 0; width: 100%; height: 100%; margin: 0; pointer-events: none; }
+.rg-toggle--row:has(> input:disabled) { background: var(--rg-color-neutral-50); }
+@media (forced-colors: active) { .rg-toggle input:checked + .rg-toggle__track::after { background: CanvasText; } }
 .rg-upload { min-height: 116px; display: grid; place-items: center; padding: var(--rg-space-6); text-align: center; background: var(--rg-color-white); border: 1px dashed var(--rg-color-neutral-600); border-radius: var(--rg-radius-md); }
 .rg-upload:hover { background: var(--rg-color-neutral-50); border-color: var(--rg-color-black); }
 .rg-segmented { display: inline-flex; padding: 2px; background: var(--rg-color-neutral-50); border: 1px solid var(--rg-color-border); border-radius: var(--rg-radius-md); }
@@ -2972,7 +3032,8 @@ a.rg-icon-button { text-decoration: none; }
   .rg-form-row :is(.rg-input, .rg-select) { height: calc(var(--rg-space-12) - var(--rg-space-1)); min-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
   .rg-button, .rg-button--small { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
   .rg-icon-button, .rg-icon-button--full, .rg-page { min-width: calc(var(--rg-space-12) - var(--rg-space-1)); min-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
-  .rg-segmented__item, .rg-chip, .rg-tab, .rg-topbar__back, .rg-breadcrumb a, .rg-table__toggle, .rg-list-row--link, .rg-action-menu__item, .rg-choice { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
+  .rg-segmented__item, .rg-chip, .rg-tab, .rg-topbar__back, .rg-breadcrumb a, .rg-table__toggle, .rg-list-row--link, .rg-action-menu__item, .rg-toggle { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
+  .rg-choice { --rg-choice-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
   .rg-disclosure--boxed > .rg-disclosure__trigger { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
   .rg-lookup__option { min-height: calc(var(--rg-space-12) - var(--rg-space-1)); }
   .rg-operation-row__slot { width: calc(var(--rg-space-12) - var(--rg-space-1)); height: calc(var(--rg-space-12) - var(--rg-space-1)); }
@@ -3529,7 +3590,7 @@ a.rg-icon-button { text-decoration: none; }
    DISTANZE (§5): la barra e una barra, 16 px ai lati e 12 sopra e sotto (come rg-toolbar); il pannello
    sospeso 16 ai lati e 12 sopra e sotto; le caselle hanno 4 px in piu dentro la lista, perche l'anello
    del focus non venga tagliato dallo scorrimento. Nessun fondo di hover sulle voci (arriverebbe al bordo
-   del pannello): l'hover sottolinea il valore, come rg-choice. */
+   del pannello): l'hover sottolinea il valore. */
 .rg-filter-bar { display: grid; gap: var(--rg-space-3); padding: var(--rg-space-3) var(--rg-space-4); background: var(--rg-color-surface-raised); border-block: var(--rg-border-hairline) var(--rg-border-style) var(--rg-color-border); }
 .rg-filter-bar__row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--rg-space-2); min-width: 0; }
 .rg-filter-bar__search { flex: 0 1 28ch; min-width: 16ch; }
@@ -4091,7 +4152,7 @@ a.rg-floor-neighbors__item:hover { border-color: var(--rg-color-black); }
    o dopo). Alta come gli input (64); tutta l'area si tocca.
    LA SCELTA ATTIVA si dice due volte: campitura nera e ANELLO pieno al posto del tondo vuoto. Il peso NO:
    tutte le opzioni sono in grassetto, se no scegliendo cambierebbero di larghezza e di riga. Il tondo e il radio stesso, ridisegnato con i soli bordi: con i colori forzati, dove la campitura
-   sparisce, resta. NON E rg-segmented (34 px, scelta di vista, aria-pressed) ne rg-choice (16 px).
+   sparisce, resta. NON E rg-segmented (34 px, scelta di vista, aria-pressed) ne rg-choice (20 px).
    flex 1 1 0 con min-width min-content: le opzioni sono larghe uguali finche le parole ci stanno intere, e
    vanno a capo quando non ci stanno; nessuna parola si spezza. */
 .rg-floor-choice { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 0; border: 0; }

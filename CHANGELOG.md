@@ -7,6 +7,35 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
+## 1.71.0 — proposta, numero da concordare
+
+**Minor.** Due componenti additivi e l'aspetto nuovo di `rg-choice`. Nessuna classe tolta o rinominata, nessun
+token nuovo, nessun HTML da cambiare. **`rg-choice` cambia aspetto ovunque è già usato.**
+
+Dalla finestra «Duplica parte»: «questi bottoni di selezione non mi fanno impazzire in generale» (Lorenzo, 29/12).
+
+### Nuovo
+
+- **`rg-choice-cards`** > **`rg-choice-card`** (`__text`, `__title`) — una fra 2–4 con una spiegazione: si tocca tutto
+  il riquadro, radio vero a destra. Scelto = bordo doppio nero e anello pieno.
+- **`rg-toggle-list`** > **`rg-toggle--row`** (`rg-toggle__text`, `rg-toggle__title`) — sì o no spiegati: testo a
+  sinistra, interruttore a destra, un filetto fra le righe.
+
+### Cambiato
+
+- **`rg-choice`** ridisegnato sul campo vero: 20 px invece di 16, a filo delle etichette, spunta e anello disegnati
+  dal DS, niente sottolineatura al passaggio, da spento testo grigio leggibile. L'ingombro prima del testo resta
+  32 px; una riga sola è alta 24 px invece di 21. Se il testo va a capo la casella resta sulla prima riga.
+  In fila (`rg-cluster`, `rg-form-row__group`) le voci sono più distanti: 28 px invece di 17.
+- **`rg-field__help` subito dopo un `rg-choice`**, dentro `rg-field`: rientra sotto il testo.
+- **`rg-toggle`**: 44 px al tocco (mancava), testo grigio da spento, la pista non si stringe più accanto a un testo
+  lungo, il campo nascosto è ancorato all'interruttore.
+
+### Documentazione
+
+- [choice](components/choice.md): «quale controllo per quale domanda», e la regola **l'interruttore in un modulo vale
+  quando si preme il bottone**. Vetrina: tavola 90.
+
 ## 1.70.0 — 2026-12-22
 
 **Minor.** Una variante facoltativa. Nessuna classe tolta o rinominata, nessun cambio per chi non la usa.

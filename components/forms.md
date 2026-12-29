@@ -11,7 +11,7 @@ Raccogliere dati affidabili riducendo ambiguità, errori e perdita di contesto t
 
 ## Uso e limiti
 
-Label sempre visibile sopra il campo. Placeholder solo come esempio, mai come label. Help text per formato, origine o conseguenze. Evitare select con molte opzioni: usare ricerca. Non usare toggle per azioni irreversibili.
+Label sempre visibile sopra il campo. Placeholder solo come esempio, mai come label. Help text per formato, origine o conseguenze. Evitare select con molte opzioni: usare ricerca. Una scelta fra poche, un sì o no, un elenco di spunte: il controllo lo dice la tabella di [choice](choice.md). Non usare toggle per azioni irreversibili.
 
 ## Struttura
 
@@ -514,6 +514,8 @@ pagina e un controller delegato su `.rg-autocomplete__input` prenderebbe anche l
 Interruttore on/off per uno stato **non irreversibile** (es. attivare debug, autofill). Contiene un
 `<input type="checkbox">` reale nascosto ma focusabile; lo stato è comunicato da posizione + pieno
 nero, non dal solo colore. Non usare per azioni distruttive: quelle richiedono un pulsante e conferma.
+Dentro un modulo vale quando si preme il bottone. Con una spiegazione: `rg-toggle--row`. Quale controllo per quale
+domanda, e la casella, il pallino e i riquadri: [choice](choice.md).
 
 ```html
 <label class="rg-toggle"><input type="checkbox" checked><span class="rg-toggle__track"></span><span>Debug attivo</span></label>

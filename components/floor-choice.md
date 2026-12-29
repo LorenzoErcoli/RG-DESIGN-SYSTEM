@@ -37,8 +37,8 @@ Nessuna classe. Gli stati li dà il radio nativo:
 - **Il peso non è un segno**: tutte le opzioni sono in grassetto, altrimenti scegliendone una cambierebbero di
   larghezza e di riga.
 - Richiede `:has()`, come il resto della famiglia.
-- **Non è** [`rg-segmented`](forms.md) (34 px, la vista di una pagina) **né** [`rg-choice`](forms.md) (il radio
-  d'ufficio da 16 px).
+- **Non è** [`rg-segmented`](forms.md) (34 px, la vista di una pagina) **né** [`rg-choice`](choice.md) (il radio
+  d'ufficio da 20 px).
 
 ## Struttura
 

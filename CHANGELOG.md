@@ -7,7 +7,7 @@ Versionamento semver. I consumatori si agganciano a un **tag**, mai a un branch.
 - **minor** — nuovi componenti, nuove varianti, nuovi token additivi: aggiornamento sicuro.
 - **patch** — correzioni che non cambiano il contratto.
 
-## 1.71.0 — proposta, numero da concordare
+## 1.71.0 — 2026-12-29
 
 **Minor.** Due componenti additivi e l'aspetto nuovo di `rg-choice`. Nessuna classe tolta o rinominata, nessun
 token nuovo, nessun HTML da cambiare. **`rg-choice` cambia aspetto ovunque è già usato.**

@@ -3,7 +3,7 @@
 ## Scopo
 
 Rispondere a una domanda chiusa: una fra poche, sì o no, più voci da un elenco. Ogni domanda ha il **suo**
-controllo, così si capisce che cosa si sta scegliendo prima di leggere. Dalla 1.71.0 (proposta): «questi bottoni
+controllo, così si capisce che cosa si sta scegliendo prima di leggere. Dalla 1.71.0: «questi bottoni
 di selezione non mi fanno impazzire in generale» (Lorenzo, 29/12).
 
 ## Quale controllo per quale domanda

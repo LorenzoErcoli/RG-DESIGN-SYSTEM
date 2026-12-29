@@ -494,7 +494,7 @@
         "conferma",
         "quale controllo"
       ],
-      "notes": "Dalla 1.16.0 la misura 16x16 vale solo per input[type=checkbox] e input[type=radio]: prima il selettore era 'input' nudo e un campo di testo dentro una scelta usciva largo 16px. 1.71.0 (proposta): ridisegnato sul campo vero con appearance none, 20 px, a filo delle etichette, stesso HTML; rg-field__help subito dopo rientra sotto il testo. Alto 24 col mouse (eccezione dichiarata), 44 al tocco. Una fra 2-4 SPIEGATA: rg-choice-card. Si/no spiegato: rg-toggle--row."
+      "notes": "Dalla 1.16.0 la misura 16x16 vale solo per input[type=checkbox] e input[type=radio]: prima il selettore era 'input' nudo e un campo di testo dentro una scelta usciva largo 16px. 1.71.0: ridisegnato sul campo vero con appearance none, 20 px, a filo delle etichette, stesso HTML; rg-field__help subito dopo rientra sotto il testo. Alto 24 col mouse (eccezione dichiarata), 44 al tocco. Una fra 2-4 SPIEGATA: rg-choice-card. Si/no spiegato: rg-toggle--row."
     },
     {
       "id": "choice-card",
@@ -557,7 +557,7 @@
       "doc": "components/choice.md",
       "specimenAnchor": "choice",
       "snippet": "<fieldset class=\"rg-form-row__group\"><legend class=\"rg-form-row__legend\">Fasi, tranne il ricamo</legend><div class=\"rg-choice-cards\"><label class=\"rg-choice-card\"><span class=\"rg-choice-card__text\"><span class=\"rg-choice-card__title\" id=\"fasi-comune\">Tutto il prodotto: una fase sola per le due parti</span><small class=\"rg-field__help\" id=\"fasi-comune-aiuto\">Si scrive e si conta una volta sola.</small></span><input type=\"radio\" name=\"fasi\" value=\"comune\" aria-labelledby=\"fasi-comune\" aria-describedby=\"fasi-comune-aiuto\" checked></label><label class=\"rg-choice-card\"><span class=\"rg-choice-card__text\"><span class=\"rg-choice-card__title\" id=\"fasi-uguali\">Parametri uguali: una fase per ogni parte, tenute uguali</span><small class=\"rg-field__help\" id=\"fasi-uguali-aiuto\">Un parametro cambiato su una parte cambia anche sull'altra.</small></span><input type=\"radio\" name=\"fasi\" value=\"uguali\" aria-labelledby=\"fasi-uguali\" aria-describedby=\"fasi-uguali-aiuto\"></label></div></fieldset>",
-      "notes": "1.71.0 (proposta). Dentro fieldset + legend. aria-labelledby sul titolo e aria-describedby sull'aiuto. Scelto = bordo doppio nero (ombra interna: niente salti) + anello pieno. Da 5 opzioni rg-select. Senza spiegazione rg-choice in fila. Tablet: rg-floor-choice.",
+      "notes": "1.71.0. Dentro fieldset + legend. aria-labelledby sul titolo e aria-describedby sull'aiuto. Scelto = bordo doppio nero (ombra interna: niente salti) + anello pieno. Da 5 opzioni rg-select. Senza spiegazione rg-choice in fila. Tablet: rg-floor-choice.",
       "keywords": [
         "scelta",
         "una fra due",
@@ -625,9 +625,9 @@
       ],
       "variants": [
         "in linea",
-        "riga con spiegazione (rg-toggle-list > rg-toggle--row, 1.71.0 proposta)"
+        "riga con spiegazione (rg-toggle-list > rg-toggle--row, 1.71.0)"
       ],
-      "notes": "In un modulo vale quando si preme il bottone, non prima. Mai per conferme o azioni irreversibili: rg-choice. La riga (1.71.0, proposta) vuole role=switch, aria-labelledby sul titolo e aria-describedby sull'aiuto; spento = disabled con il motivo nell'aiuto. 44 px al tocco dalla 1.71.0."
+      "notes": "In un modulo vale quando si preme il bottone, non prima. Mai per conferme o azioni irreversibili: rg-choice. La riga (1.71.0) vuole role=switch, aria-labelledby sul titolo e aria-describedby sull'aiuto; spento = disabled con il motivo nell'aiuto. 44 px al tocco dalla 1.71.0."
     },
     {
       "id": "segmented",

@@ -93,7 +93,7 @@
 .rg-search, .rg-search:is(:disabled, [readonly]) { background-image: linear-gradient(var(--rg-search-lens), var(--rg-search-lens)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5l5 5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: var(--rg-space-3) 50%; background-size: var(--rg-space-4) var(--rg-space-4); background-blend-mode: lighten, normal; }
 .rg-search:focus-visible { --rg-search-lens: var(--rg-color-text-primary); }
 .rg-search:disabled { --rg-search-lens: var(--rg-color-neutral-400); }
-/* CASELLA E PALLINO (rg-choice) — ridisegnati nella 1.71.0 (proposta). Stesse classi, stesso HTML.
+/* CASELLA E PALLINO (rg-choice) — ridisegnati nella 1.71.0. Stesse classi, stesso HTML.
    Prima erano quelli del browser: 16 px, coi margini suoi (partivano 5 px a destra delle etichette), l'aiuto
    sotto la casella e non sotto il testo, la sottolineatura da link al passaggio, il testo nero anche da
    spenti. Il campo resta quello vero, ridisegnato con appearance: none: tastiera, moduli e script non cambiano.
@@ -130,7 +130,7 @@
 .rg-field:has(> .rg-choice + .rg-field__help) { gap: var(--rg-space-1); }
 .rg-field > .rg-choice + .rg-field__help { padding-inline-start: var(--rg-space-8); }
 
-/* UNA FRA POCHE, SPIEGATA: rg-choice-cards (1.71.0, proposta). Da 2 a 4 opzioni con una spiegazione o una
+/* UNA FRA POCHE, SPIEGATA: rg-choice-cards (1.71.0). Da 2 a 4 opzioni con una spiegazione o una
    conseguenza da confrontare. Un <label> con testo a sinistra e il radio VERO a destra: si tocca tutto il
    riquadro, le frecce scelgono, il valore parte col modulo. Scelto = bordo doppio nero e anello pieno: la
    seconda linea e un'ombra interna, quindi scegliendo non si sposta niente. Il peso del titolo non cambia.
@@ -157,7 +157,7 @@
 .rg-toggle input:checked + .rg-toggle__track::after { transform: translateX(16px); }
 .rg-toggle input:disabled + .rg-toggle__track { opacity: .45; cursor: not-allowed; }
 .rg-toggle:has(> input:disabled) { color: var(--rg-color-text-secondary); cursor: not-allowed; }
-/* SI O NO, SPIEGATO: rg-toggle-list con righe rg-toggle--row (1.71.0, proposta). Testo e aiuto a sinistra,
+/* SI O NO, SPIEGATO: rg-toggle-list con righe rg-toggle--row (1.71.0). Testo e aiuto a sinistra,
    interruttore a destra, un filetto fra le righe; si tocca tutta la riga. In un modulo l'interruttore vale
    quando si preme il bottone, non prima: vedi components/choice.md.
    La casella vera copre la riga (chi esplora col dito e il lettore di schermo la trova li) ma non prende i
